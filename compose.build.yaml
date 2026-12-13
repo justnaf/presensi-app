@@ -1,0 +1,10 @@
+# Optional override for building the image locally (development / testing).
+# Production pulls the pre-built image from GitHub Container Registry.
+#
+#   docker compose -f compose.yaml -f compose.build.yaml build app
+#   docker compose -f compose.yaml -f compose.build.yaml up -d
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile

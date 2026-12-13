@@ -1,0 +1,88 @@
+name: presensi-pdm
+
+# Shared configuration for the application image. `app`, `queue` and
+# `scheduler` all run the same image with a different command.
+x-app: &app
+    # The image is built and published by GitHub Actions (see
+    # .github/workflows/docker-publish.yml). The VPS only pulls it, so no
+    # Node/Composer build ever runs on the server.
+    image: ${APP_IMAGE:-ghcr.io/justnaf/presensi-app:latest}
+    restart: unless-stopped
+    env_file:
+        - .env
+    environment:
+        # Phase 1: MySQL still runs on the host, reached through the Docker
+        # gateway. Phase 2: set DOCKER_DB_HOST=db in .env after starting the
+        # `db` profile.
+        DB_HOST: ${DOCKER_DB_HOST:-host.docker.internal}
+        TZ: ${TZ:-Asia/Jakarta}
+    extra_hosts:
+        - 'host.docker.internal:host-gateway'
+    volumes:
+        - storage:/var/www/html/storage
+    logging:
+        driver: json-file
+        options:
+            max-size: '10m'
+            max-file: '3'
+
+services:
+    app:
+        <<: *app
+        ports:
+            - '127.0.0.1:8080:8080'
+        healthcheck:
+            test: ['CMD', 'curl', '-fsS', 'http://127.0.0.1:8080/up']
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 40s
+
+    queue:
+        <<: *app
+        command:
+            ['php', 'artisan', 'queue:work', '--tries=3', '--sleep=3', '--max-time=3600', '--no-interaction']
+        stop_grace_period: 30s
+        depends_on:
+            app:
+                condition: service_healthy
+
+    scheduler:
+        <<: *app
+        command: ['php', 'artisan', 'schedule:work', '--no-interaction']
+        depends_on:
+            app:
+                condition: service_healthy
+
+    # Phase 2 only. Start with:
+    #   docker compose --profile database up -d db
+    # then set DOCKER_DB_HOST=db in .env and restart the app services.
+    db:
+        image: mariadb:11
+        profiles: ['database']
+        restart: unless-stopped
+        environment:
+            MARIADB_DATABASE: ${DB_DATABASE:-presensi}
+            MARIADB_USER: ${DB_USERNAME:-presensi}
+            MARIADB_PASSWORD: ${DB_PASSWORD:-presensi}
+            MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+            TZ: ${TZ:-Asia/Jakarta}
+        command:
+            - '--character-set-server=utf8mb4'
+            - '--collation-server=utf8mb4_unicode_ci'
+        volumes:
+            - db_data:/var/lib/mysql
+        # Uncomment temporarily only when another host process must reach the
+        # database (for example during a DB-first cutover).
+        # ports:
+        #     - '127.0.0.1:3306:3306'
+        healthcheck:
+            test: ['CMD', 'healthcheck.sh', '--connect', '--innodb_initialized']
+            interval: 10s
+            timeout: 5s
+            retries: 10
+            start_period: 30s
+
+volumes:
+    storage:
+    db_data:

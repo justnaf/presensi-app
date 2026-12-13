@@ -185,3 +185,174 @@ php artisan optimize               # config + route + view cache
 - Backup database SQLite: salin `database/database.sqlite` saat aplikasi berhenti, atau gunakan `sqlite3 database/database.sqlite ".backup backup.sqlite"`. Untuk event besar dengan banyak check-in bersamaan, gunakan MySQL/MariaDB.
 - Rate limit bawaan: check-in 20/menit, scan tiket 120/menit, registrasi 10/menit.
 - Membersihkan cache setelah deploy: `php artisan optimize:clear`.
+
+---
+
+## Deployment dengan Docker
+
+Produksi menjalankan image aplikasi (Nginx + PHP-FPM) yang **di-build oleh GitHub Actions** dan disimpan di GitHub Container Registry (GHCR). VPS hanya menarik image jadi (tidak perlu Node, Composer, atau RAM besar untuk build). Host hanya menjalankan reverse proxy Nginx yang menangani TLS/Cloudflare, lalu meneruskan ke container di `127.0.0.1:8080`.
+
+Service yang tersedia:
+
+| Service | Fungsi |
+| --- | --- |
+| `app` | Nginx + PHP-FPM, melayani aplikasi |
+| `queue` | `php artisan queue:work` |
+| `scheduler` | `php artisan schedule:work` |
+| `db` | MariaDB 11, hanya aktif lewat profile `database` (fase 2) |
+
+### 1. Build image di GitHub Actions
+
+Workflow `.github/workflows/docker-publish.yml` otomatis build dan push image ke GHCR:
+
+- push ke `main` → tag `latest`, `main`, dan `sha-<commit>`
+- push ke `develop` → tag `develop` dan `sha-<commit>`
+- tag `v*` → tag versi (mis. `v1.0.0`)
+- pull request → hanya build untuk validasi, tidak di-push
+
+Platform image saat ini `linux/amd64`. Jika VPS memakai ARM64, ubah `platforms` di workflow menjadi `linux/arm64` (atau keduanya, tapi build lebih lambat).
+
+### 2. Persiapan di server
+
+```bash
+# dari direktori proyek di server
+cp .env.docker.example .env
+# isi APP_KEY, APP_URL, DB_*, SESSION_SECURE_COOKIE, dan kredensial lain
+php -r "echo 'base64:'.base64_encode(random_bytes(32)).PHP_EOL;"   # APP_KEY baru
+```
+
+Login ke GHCR bila package masih **private** (buat Personal Access Token dengan scope `read:packages`):
+
+```bash
+echo "$GHCR_TOKEN" | docker login ghcr.io -u <username-github> --password-stdin
+```
+
+Alternatif: buka halaman package di GitHub → **Package settings** → ubah visibility menjadi **Public**, sehingga VPS bisa pull tanpa login.
+
+Tarik image (tidak ada proses build di VPS):
+
+```bash
+docker compose pull
+```
+
+Untuk deployment yang reproducible, pin versi di `.env`:
+
+```env
+APP_IMAGE=ghcr.io/justnaf/presensi-app:sha-1a2b3c4
+```
+
+Rollback cukup mengganti tag ke `sha-...` sebelumnya lalu `docker compose pull && docker compose up -d`.
+
+Ambil `APP_KEY` dari `.env` produksi lama bila ingin cookie/session lama tetap valid.
+
+### 3. Fase 1 — aplikasi container, MySQL masih di host
+
+1. Buat user MySQL untuk container dan batasi aksesnya ke subnet Docker (jangan buka 3306 ke publik):
+   ```sql
+   CREATE USER 'presensi'@'172.%' IDENTIFIED BY 'password-kuat';
+   GRANT ALL PRIVILEGES ON presensi.* TO 'presensi'@'172.%';
+   FLUSH PRIVILEGES;
+   ```
+2. Pastikan MySQL host menerima koneksi dari gateway Docker (`host.docker.internal`). Sesuaikan firewall, misalnya hanya mengizinkan `172.16.0.0/12` ke port 3306.
+3. Salin upload lama ke volume Docker:
+   ```bash
+   docker volume create presensi-pdm_storage
+   docker run --rm \
+     -v presensi-pdm_storage:/target \
+     -v "$PWD/storage/app/public:/source:ro" \
+     alpine sh -c 'cp -a /source/. /target/app/public/'
+   ```
+4. Jalankan stack:
+   ```bash
+   docker compose up -d
+   docker compose ps
+   docker compose logs -f app
+   ```
+5. Inisialisasi aplikasi (sekali saja):
+   ```bash
+   docker compose exec app php artisan migrate --force
+   docker compose exec app php artisan db:seed --force   # hanya database baru
+   docker compose exec app php artisan storage:link
+   docker compose exec app php artisan optimize
+   ```
+6. Ubah server block Nginx host agar meneruskan ke container:
+   ```nginx
+   location / {
+       proxy_pass http://127.0.0.1:8080;
+       proxy_set_header Host $host;
+       proxy_set_header X-Forwarded-Proto $scheme;
+       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+       proxy_set_header X-Real-IP $remote_addr;
+       client_max_body_size 10m;
+   }
+   ```
+   Pastikan Cloudflare memakai SSL mode **Full (strict)** dengan origin certificate di Nginx host.
+7. Uji: login, upload avatar, buat event, check-in dari HP, scanner, cetak QR, dan export Excel.
+
+**Rollback fase 1:** `docker compose down`, kembalikan server block Nginx ke konfigurasi lama, host app berjalan lagi. Data tidak tersentuh.
+
+### 4. Fase 2 — pindahkan MySQL ke container
+
+1. Backup database host:
+   ```bash
+   mysqldump --single-transaction --routines --triggers -u root -p presensi > backup.sql
+   ```
+2. Stop service aplikasi sementara:
+   ```bash
+   docker compose stop app queue scheduler
+   ```
+3. Jalankan database container:
+   ```bash
+   docker compose --profile database up -d db
+   ```
+4. Restore dump:
+   ```bash
+   docker compose exec -T db sh -c 'exec mysql -u root -p"$MARIADB_ROOT_PASSWORD" presensi' < backup.sql
+   ```
+5. Set `DOCKER_DB_HOST=db` di `.env`, lalu:
+   ```bash
+   docker compose up -d
+   docker compose exec app php artisan optimize
+   ```
+6. Verifikasi jumlah user/event/attendance, lalu hentikan MySQL host. Simpan dump lama sebagai cadangan.
+
+**Rollback fase 2:** stop container `db`, start MySQL host, set `DOCKER_DB_HOST=host.docker.internal`, dan start ulang service aplikasi.
+
+### 5. Update aplikasi
+
+```bash
+git pull                      # jika ada perubahan compose/konfigurasi
+docker compose pull           # ambil image terbaru dari GHCR
+docker compose up -d --force-recreate
+docker compose exec app php artisan migrate --force
+docker compose exec app php artisan optimize
+```
+
+Queue worker selalu di-recreate agar memuat kode baru. Untuk rollback, set `APP_IMAGE` ke tag `sha-` sebelumnya lalu jalankan ulang `docker compose pull && docker compose up -d`.
+
+### 6. Build image secara lokal (opsional)
+
+Jika ingin menguji image tanpa GitHub Actions:
+
+```bash
+docker compose -f compose.yaml -f compose.build.yaml build app
+docker compose -f compose.yaml -f compose.build.yaml up -d
+```
+
+### 7. Backup & pemantauan
+
+```bash
+# database (fase 2)
+docker compose exec -T db sh -c 'exec mysqldump -u root -p"$MARIADB_ROOT_PASSWORD" presensi' > backup-$(date +%F).sql
+
+# upload
+docker run --rm -v presensi-pdm_storage:/source:ro -v "$PWD/backup:/backup" \
+  alpine tar czf /backup/storage-$(date +%F).tgz -C /source .
+
+# kesehatan container
+curl -fsS https://domain-anda.com/health
+docker compose ps
+docker compose logs --tail=100 app queue scheduler
+```
+
+Jadwalkan backup harian (cron host) dan simpan di luar server. Untuk event besar dengan banyak check-in bersamaan, pastikan MySQL container memakai disk yang cukup dan `pm.max_children` PHP-FPM disesuaikan dengan RAM server.
