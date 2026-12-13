@@ -246,7 +246,7 @@ const navigationItems = computed(() => [
         <!-- Comprehensive Modern Footer -->
         <footer class="relative mt-auto border-t border-line/80 bg-surface dark:border-line/80 dark:bg-canvas">
             <!-- Subtle gradient decorative line -->
-            <div class="h-1 w-full bg-brand opacity-80"></div>
+            <div class="h-1 w-full bg-brand-solid opacity-80"></div>
 
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">

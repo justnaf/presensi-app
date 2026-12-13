@@ -44,7 +44,7 @@ const widths: Record<string, string> = {
     <AppShell variant="sidebar">
         <a
             href="#main-content"
-            class="sr-only rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+            class="sr-only rounded-lg bg-brand-solid px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
         >
             Lewati ke konten utama
         </a>

@@ -349,7 +349,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <button
                             v-if="selectedEvent.static_qrs && selectedEvent.static_qrs.length > 0"
                             @click="printAllQrCodes(selectedEvent.static_qrs, selectedEvent)"
-                            class="inline-flex items-center gap-2 rounded-[10px] bg-institutional px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-sm hover:brightness-110"
+                            class="inline-flex items-center gap-2 rounded-[10px] bg-institutional-solid px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-sm hover:brightness-110"
                         >
                             <Printer class="h-4 w-4" />
                             Cetak Semua ({{ selectedEvent.static_qrs.length }})

@@ -274,7 +274,7 @@ const stats = [
                         class="group ui-transition relative rounded-[10px] border border-line bg-surface p-7 duration-300 hover:-translate-y-1.5 hover:shadow-sm"
                     >
                         <!-- Top Icon Box -->
-                        <div class="mb-6 inline-flex h-13 w-13 items-center justify-center rounded-[10px] bg-brand text-white">
+                        <div class="mb-6 inline-flex h-13 w-13 items-center justify-center rounded-[10px] bg-brand-solid text-white">
                             <component :is="feature.icon" class="h-6 w-6" />
                         </div>
 
@@ -408,7 +408,7 @@ const stats = [
         <section class="relative overflow-hidden py-16 sm:py-20">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div
-                    class="relative overflow-hidden rounded-[10px] bg-brand px-6 py-12 shadow-sm sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between"
+                    class="relative overflow-hidden rounded-[10px] bg-brand-solid px-6 py-12 shadow-sm sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between"
                 >
                     <div class="relative z-10 max-w-xl">
                         <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">Siap Ikuti Kegiatan Dakwah PDM?</h2>

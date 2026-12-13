@@ -101,7 +101,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                         <Link
                             v-else
                             :href="route('scanner')"
-                            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-institutional px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-institutional-solid px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110"
                         >
                             <QrCode class="h-4 w-4" />
                             Absen Sekarang

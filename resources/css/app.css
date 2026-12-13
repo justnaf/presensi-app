@@ -89,7 +89,9 @@
     --color-canvas: var(--canvas);
     --color-line: var(--line);
     --color-brand: var(--brand);
+    --color-brand-solid: var(--brand-solid);
     --color-institutional: var(--institutional);
+    --color-institutional-solid: var(--institutional-solid);
     --color-tint: var(--tint);
     --color-body: var(--body);
     --color-accent-green: var(--accent-green);
@@ -213,7 +215,9 @@
     --canvas: #f9f9f9;
     --line: #e5e5e5;
     --brand: #007a38;
+    --brand-solid: #007a38;
     --institutional: #1b3a7c;
+    --institutional-solid: #1b3a7c;
     --tint: #eef9f2;
     --body: #444444;
     --accent-green: #009c48;
@@ -267,7 +271,9 @@
     --canvas: #0b1626;
     --line: #1e3350;
     --brand: #7ee2a8;
+    --brand-solid: #007a38;
     --institutional: #9db4ff;
+    --institutional-solid: #1b3a7c;
     --tint: rgb(0 156 72 / 0.18);
     --body: #e4e7ec;
     --accent-green: #009c48;

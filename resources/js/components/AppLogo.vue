@@ -3,7 +3,7 @@ import AppLogoIcon from '@/components/AppLogoIcon.vue';
 </script>
 
 <template>
-    <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand text-white">
+    <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-solid text-white">
         <AppLogoIcon class="size-5 brightness-0 invert" />
     </div>
     <div class="ml-1 grid flex-1 text-left text-sm">

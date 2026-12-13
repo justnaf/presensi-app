@@ -65,7 +65,7 @@ function cycleTheme() {
                     <!-- Brand Icon & Header -->
                     <div class="flex flex-col items-center gap-3 text-center">
                         <Link :href="route('home')" class="group ui-transition flex flex-col items-center gap-2 hover:scale-[1.02]">
-                            <div class="flex size-14 items-center justify-center rounded-[10px] bg-brand">
+                            <div class="flex size-14 items-center justify-center rounded-[10px] bg-brand-solid">
                                 <AppLogoIcon class="size-9 brightness-0 invert" />
                             </div>
                             <span class="text-[11px] font-semibold tracking-[0.08em] text-brand uppercase">SINTESA PDM</span>

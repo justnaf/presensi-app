@@ -116,7 +116,7 @@ const formatEventCardDate = (dateString: string) => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-6">
             <!-- Welcome Header Banner -->
-            <div class="relative overflow-hidden rounded-[10px] bg-brand p-6 text-white shadow-sm sm:p-8">
+            <div class="relative overflow-hidden rounded-[10px] bg-brand-solid p-6 text-white shadow-sm sm:p-8">
                 <div class="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
                     <div class="space-y-2">
                         <div
@@ -205,7 +205,7 @@ const formatEventCardDate = (dateString: string) => {
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-muted-foreground dark:text-muted-foreground">Hak Akses (Roles)</span>
                         <div
-                            class="flex h-10 w-10 items-center justify-center rounded-[10px] bg-institutional/10 text-institutional transition-colors group-hover:bg-institutional group-hover:text-white dark:bg-institutional/15 dark:text-institutional"
+                            class="flex h-10 w-10 items-center justify-center rounded-[10px] bg-institutional/10 text-institutional transition-colors group-hover:bg-institutional-solid group-hover:text-white dark:bg-institutional/15 dark:text-institutional"
                         >
                             <Shield class="h-5 w-5" />
                         </div>
