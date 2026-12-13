@@ -35,9 +35,7 @@ function cycleTheme() {
 </script>
 
 <template>
-    <header
-        class="sticky top-0 z-30 flex h-[60px] shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur-sm md:px-6"
-    >
+    <header class="sticky top-0 z-30 flex h-[60px] shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 md:px-6">
         <div class="flex min-w-0 items-center gap-2">
             <SidebarTrigger class="-ml-1 shrink-0 text-muted-foreground hover:text-brand" />
             <Breadcrumbs v-if="breadcrumbs.length > 0" :breadcrumbs="breadcrumbs" />

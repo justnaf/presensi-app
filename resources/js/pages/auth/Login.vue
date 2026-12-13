@@ -104,7 +104,7 @@ const submit = () => {
                 <!-- Submit Button -->
                 <Button
                     type="submit"
-                    class="ui-transition ui-press mt-2 h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-md shadow-brand/20 hover:bg-accent-green-hover hover:shadow-lg hover:shadow-accent-green/25"
+                    class="ui-transition ui-press mt-2 h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                     :tabindex="4"
                     :disabled="form.processing"
                 >

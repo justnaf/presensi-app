@@ -262,9 +262,9 @@ const breadcrumbs: BreadcrumbItem[] = [
         <!-- Modal Dialog -->
         <teleport to="body">
             <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div @click="closeModal" class="fixed inset-0 bg-surface/60 backdrop-blur-xs transition-opacity"></div>
+                <div @click="closeModal" class="fixed inset-0 bg-black/40 transition-opacity"></div>
                 <div
-                    class="ui-transition relative w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-2xl dark:border-line dark:bg-surface"
+                    class="ui-transition relative w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between border-b border-line pb-4 dark:border-line">
                         <h3 class="text-lg font-bold text-brand dark:text-white">{{ modalTitle }}</h3>

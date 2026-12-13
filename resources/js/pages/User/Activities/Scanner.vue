@@ -80,10 +80,10 @@ onUnmounted(() => {
         </div>
 
         <!-- Scanner Container -->
-        <div class="relative mx-auto w-full max-w-sm overflow-hidden rounded-[10px] border-4 border-white bg-black shadow-lg dark:border-line">
+        <div class="relative mx-auto w-full max-w-sm overflow-hidden rounded-[10px] border-4 border-white bg-black shadow-sm dark:border-line">
             <div id="qr-reader"></div>
             <!-- Animated Scan Line -->
-            <div class="scan-line absolute top-0 h-1 w-full bg-red-500/80 shadow-[0_0_10px_theme(colors.red.500)]"></div>
+            <div class="scan-line absolute top-0 h-1 w-full bg-red-500/80"></div>
         </div>
 
         <!-- Status Message -->

@@ -158,7 +158,7 @@ onMounted(() => {
             <div v-else class="flex h-60 w-full items-center justify-center bg-canvas text-muted-foreground">
                 <Calendar class="size-10" aria-hidden="true" />
             </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent dark:from-surface dark:via-surface/60"></div>
+            <div class="absolute inset-0 bg-canvas/70"></div>
         </div>
 
         <!-- Konten Utama -->
@@ -205,7 +205,7 @@ onMounted(() => {
             <!-- Peta Lokasi (hanya tampil jika ada koordinat) -->
             <div v-if="event.latitude && event.longitude" class="mt-8">
                 <h2 class="text-lg font-bold text-brand dark:text-foreground">Lokasi di Peta</h2>
-                <div id="map-container" class="z-0 mt-2 h-64 w-full rounded-lg shadow-md"></div>
+                <div id="map-container" class="z-0 mt-2 h-64 w-full rounded-lg shadow-sm"></div>
             </div>
 
             <!-- Tentang Event -->

@@ -329,7 +329,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <button
                             type="submit"
                             :disabled="form.processing"
-                            class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-accent-green px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-accent-green-hover hover:shadow-md disabled:opacity-50"
+                            class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-accent-green px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-accent-green-hover hover:shadow-sm disabled:opacity-50"
                         >
                             <Plus class="h-4 w-4" />
                             Buat QR Code
@@ -349,7 +349,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <button
                             v-if="selectedEvent.static_qrs && selectedEvent.static_qrs.length > 0"
                             @click="printAllQrCodes(selectedEvent.static_qrs, selectedEvent)"
-                            class="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-institutional to-brand px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-md hover:brightness-110"
+                            class="inline-flex items-center gap-2 rounded-[10px] bg-institutional px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:shadow-sm hover:brightness-110"
                         >
                             <Printer class="h-4 w-4" />
                             Cetak Semua ({{ selectedEvent.static_qrs.length }})

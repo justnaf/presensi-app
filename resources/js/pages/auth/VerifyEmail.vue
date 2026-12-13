@@ -30,7 +30,7 @@ const submit = () => {
         <form @submit.prevent="submit" class="space-y-5 text-center">
             <Button
                 type="submit"
-                class="ui-transition ui-press h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-md shadow-brand/20 hover:bg-accent-green-hover"
+                class="ui-transition ui-press h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                 :disabled="form.processing"
             >
                 <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />

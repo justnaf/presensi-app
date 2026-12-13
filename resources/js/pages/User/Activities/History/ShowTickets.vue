@@ -55,7 +55,7 @@ onMounted(() => {
     <MobileLayout>
         <div class="flex flex-col items-center justify-center p-4">
             <!-- Digital Ticket Card -->
-            <div class="w-full max-w-sm overflow-hidden rounded-[10px] bg-surface shadow-lg dark:bg-secondary">
+            <div class="w-full max-w-sm overflow-hidden rounded-[10px] bg-surface shadow-sm dark:bg-secondary">
                 <!-- Ticket Header -->
                 <div class="bg-accent-green p-5 text-center text-white">
                     <p class="text-sm tracking-wider uppercase">Event E-Ticket</p>
@@ -65,7 +65,7 @@ onMounted(() => {
                 <!-- QR Code Section -->
                 <div class="flex flex-col items-center bg-canvas p-6 dark:bg-secondary/50">
                     <p class="mb-4 text-center text-sm text-body dark:text-muted-foreground">Pindai kode QR ini di pintu masuk</p>
-                    <div class="rounded-lg bg-surface p-4 shadow-md">
+                    <div class="rounded-lg bg-surface p-4 shadow-sm">
                         <canvas id="qrcode-canvas"></canvas>
                     </div>
                 </div>

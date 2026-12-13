@@ -72,7 +72,7 @@ const submit = () => {
                             <User class="h-10 w-10" />
                         </div>
                         <div
-                            class="backdrop-blur-2xs absolute inset-0 flex flex-col items-center justify-center bg-surface/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                            class="absolute inset-0 flex flex-col items-center justify-center bg-surface/60 opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                         >
                             <Camera class="h-5 w-5 text-white" />
                             <span class="mt-1 text-[10px] font-semibold text-white">Unggah</span>
@@ -211,7 +211,7 @@ const submit = () => {
             <!-- Submit Button -->
             <Button
                 type="submit"
-                class="ui-transition ui-press mt-2 h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-md shadow-brand/20 hover:bg-accent-green-hover hover:shadow-lg hover:shadow-accent-green/25"
+                class="ui-transition ui-press mt-2 h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                 :disabled="form.processing"
             >
                 <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />

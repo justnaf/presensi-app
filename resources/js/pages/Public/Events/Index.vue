@@ -63,7 +63,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
             <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                 <!-- Pill Badge -->
                 <div
-                    class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-institutional shadow-xs backdrop-blur-md dark:border-institutional/30 dark:bg-tint dark:text-brand"
+                    class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-institutional shadow-xs dark:border-institutional/30 dark:bg-tint dark:text-brand"
                 >
                     <Compass class="h-3.5 w-3.5 text-institutional dark:text-institutional" />
                     <span>Jadwal &amp; Agenda Kegiatan PDM</span>
@@ -71,11 +71,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
 
                 <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand sm:text-5xl dark:text-white">
                     Eksplorasi Seluruh
-                    <span
-                        class="bg-gradient-to-r from-brand via-institutional to-accent-green bg-clip-text text-transparent dark:from-institutional dark:via-accent-green dark:to-accent-green"
-                    >
-                        Kegiatan Dakwah
-                    </span>
+                    <span class="text-brand"> Kegiatan Dakwah </span>
                 </h1>
                 <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-body sm:text-lg dark:text-muted-foreground">
                     Temukan kajian akbar, pelatihan kepemimpinan, rapat kerja, dan musyawarah cabang maupun daerah. Daftarkan diri dan dapatkan
@@ -93,7 +89,6 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                         <div>
                             <div class="flex items-center gap-2">
                                 <span class="relative flex h-3 w-3">
-                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75"></span>
                                     <span class="relative inline-flex h-3 w-3 rounded-full bg-accent-green"></span>
                                 </span>
                                 <h2 class="text-2xl font-bold tracking-tight text-brand sm:text-3xl dark:text-white">Sedang Berlangsung</h2>
@@ -110,7 +105,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                                 <SplideSlide v-for="event in ongoingEvents" :key="event.id">
                                     <Link
                                         :href="route('kegiatan.show', { kegiatan: event.id })"
-                                        class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-line dark:bg-surface"
+                                        class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-sm dark:border-line dark:bg-surface"
                                     >
                                         <div class="relative aspect-[16/10] w-full overflow-hidden bg-secondary dark:bg-secondary">
                                             <img
@@ -123,7 +118,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                                             />
                                             <div
                                                 v-else
-                                                class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-canvas to-canvas text-muted-foreground dark:from-brand dark:to-brand"
+                                                class="flex h-full w-full items-center justify-center bg-canvas text-muted-foreground dark:from-brand dark:to-brand"
                                             >
                                                 <Calendar class="h-10 w-10 text-muted-foreground" />
                                             </div>
@@ -131,7 +126,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                                             <!-- Mode Badge -->
                                             <div class="absolute top-3.5 right-3.5">
                                                 <span
-                                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md"
+                                                    class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-surface/80 px-3 py-1 text-xs font-semibold text-white"
                                                 >
                                                     <Ticket v-if="event.attendance_mode === 'ticketing'" class="h-3.5 w-3.5 text-institutional" />
                                                     <QrCode v-else class="h-3.5 w-3.5 text-accent-green" />
@@ -200,7 +195,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                             <SplideSlide v-for="event in upcomingBarcodeEvents" :key="event.id">
                                 <Link
                                     :href="route('kegiatan.show', { kegiatan: event.id })"
-                                    class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-line dark:bg-surface"
+                                    class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-sm dark:border-line dark:bg-surface"
                                 >
                                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-secondary dark:bg-secondary">
                                         <img
@@ -213,14 +208,14 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                                         />
                                         <div
                                             v-else
-                                            class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-canvas to-canvas text-muted-foreground dark:from-brand dark:to-brand"
+                                            class="flex h-full w-full items-center justify-center bg-canvas text-muted-foreground dark:from-brand dark:to-brand"
                                         >
                                             <Calendar class="h-10 w-10 text-muted-foreground" />
                                         </div>
 
                                         <div class="absolute top-3.5 right-3.5">
                                             <span
-                                                class="inline-flex items-center gap-1.5 rounded-full border border-accent-green/30 bg-accent-green/90 px-3 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-md"
+                                                class="inline-flex items-center gap-1.5 rounded-full border border-accent-green/30 bg-accent-green/90 px-3 py-1 text-xs font-semibold text-white shadow-xs"
                                             >
                                                 <QrCode class="h-3.5 w-3.5" />
                                                 <span>Scan Lokasi</span>
@@ -278,7 +273,7 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                             <SplideSlide v-for="event in upcomingTicketingEvents" :key="event.id">
                                 <Link
                                     :href="route('kegiatan.show', { kegiatan: event.id })"
-                                    class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-line dark:bg-surface"
+                                    class="group ui-transition block overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-xs duration-300 hover:-translate-y-1.5 hover:shadow-sm dark:border-line dark:bg-surface"
                                 >
                                     <div class="relative aspect-[16/10] w-full overflow-hidden bg-secondary dark:bg-secondary">
                                         <img
@@ -291,14 +286,14 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
                                         />
                                         <div
                                             v-else
-                                            class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-canvas to-canvas text-muted-foreground dark:from-brand dark:to-brand"
+                                            class="flex h-full w-full items-center justify-center bg-canvas text-muted-foreground dark:from-brand dark:to-brand"
                                         >
                                             <Calendar class="h-10 w-10 text-muted-foreground" />
                                         </div>
 
                                         <div class="absolute top-3.5 right-3.5">
                                             <span
-                                                class="inline-flex items-center gap-1.5 rounded-full border border-institutional/30 bg-accent-green/90 px-3 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-md"
+                                                class="inline-flex items-center gap-1.5 rounded-full border border-institutional/30 bg-accent-green/90 px-3 py-1 text-xs font-semibold text-white shadow-xs"
                                             >
                                                 <Ticket class="h-3.5 w-3.5" />
                                                 <span>E-Tiket</span>

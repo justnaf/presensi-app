@@ -106,7 +106,6 @@ const breadcrumbs: BreadcrumbItem[] = [
                         class="inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1 text-xs font-semibold text-institutional dark:bg-tint dark:text-institutional"
                     >
                         <span class="relative flex h-2 w-2">
-                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-institutional opacity-75"></span>
                             <span class="relative inline-flex h-2 w-2 rounded-full bg-institutional"></span>
                         </span>
                         Scanner Aktif

@@ -8,8 +8,7 @@ import { Calendar, ChevronRight, QrCode, Sparkles, Ticket } from 'lucide-vue-nex
     <Head title="Beranda Pengguna - SINTESA" />
     <MobileLayout>
         <!-- Welcome Hero Card -->
-        <div class="relative overflow-hidden rounded-[10px] bg-gradient-to-tr from-brand via-brand to-brand p-6 text-white shadow-xl">
-            <div class="pointer-events-none absolute -top-12 -right-12 h-36 w-36 rounded-full bg-accent-green/20 blur-2xl"></div>
+        <div class="relative overflow-hidden rounded-[10px] bg-brand p-6 text-white shadow-sm">
             <div class="relative z-10">
                 <div
                     class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white"
@@ -31,10 +30,10 @@ import { Calendar, ChevronRight, QrCode, Sparkles, Ticket } from 'lucide-vue-nex
                 <!-- Scan QR -->
                 <Link
                     :href="route('scanner')"
-                    class="group ui-transition flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-accent-green hover:shadow-md dark:border-line dark:bg-surface"
+                    class="group ui-transition flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-accent-green hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div
-                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-gradient-to-tr from-institutional to-accent-green text-white shadow-sm transition-transform group-hover:scale-110"
+                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-institutional text-white shadow-sm transition-transform group-hover:scale-110"
                     >
                         <QrCode class="h-6 w-6" />
                     </div>
@@ -45,10 +44,10 @@ import { Calendar, ChevronRight, QrCode, Sparkles, Ticket } from 'lucide-vue-nex
                 <!-- E-Tiket Saya -->
                 <Link
                     :href="route('histories.my-tickets')"
-                    class="group ui-transition flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-institutional hover:shadow-md dark:border-line dark:bg-surface"
+                    class="group ui-transition flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-institutional hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div
-                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-gradient-to-tr from-brand to-accent-green text-white shadow-sm transition-transform group-hover:scale-110"
+                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-accent-green text-white shadow-sm transition-transform group-hover:scale-110"
                     >
                         <Ticket class="h-6 w-6" />
                     </div>
@@ -59,10 +58,10 @@ import { Calendar, ChevronRight, QrCode, Sparkles, Ticket } from 'lucide-vue-nex
                 <!-- Cari Kegiatan -->
                 <Link
                     :href="route('activities.index')"
-                    class="group ui-transition col-span-2 flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-accent-green/40 hover:shadow-md sm:col-span-1 dark:border-line dark:bg-surface"
+                    class="group ui-transition col-span-2 flex flex-col items-center justify-center rounded-[10px] border border-line/80 bg-surface p-4 text-center shadow-2xs duration-200 hover:-translate-y-1 hover:border-accent-green/40 hover:shadow-sm sm:col-span-1 dark:border-line dark:bg-surface"
                 >
                     <div
-                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-gradient-to-tr from-institutional to-brand text-white shadow-sm transition-transform group-hover:scale-110"
+                        class="flex h-12 w-12 items-center justify-center rounded-[10px] bg-institutional text-white shadow-sm transition-transform group-hover:scale-110"
                     >
                         <Calendar class="h-6 w-6" />
                     </div>

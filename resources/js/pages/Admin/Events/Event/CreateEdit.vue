@@ -679,7 +679,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                     <button
                         type="submit"
                         :disabled="form.processing"
-                        class="inline-flex items-center gap-2 rounded-[10px] bg-accent-green px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-green-hover hover:shadow-md disabled:opacity-50"
+                        class="inline-flex items-center gap-2 rounded-[10px] bg-accent-green px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-green-hover hover:shadow-sm disabled:opacity-50"
                     >
                         {{ isUpdating ? 'Perbarui Event' : 'Simpan Event' }}
                     </button>

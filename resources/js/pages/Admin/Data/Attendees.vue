@@ -135,7 +135,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <a
                             :href="exportUrl"
                             target="_blank"
-                            class="inline-flex items-center gap-2 rounded-[10px] bg-gradient-to-r from-brand to-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:from-institutional hover:to-accent-green hover:shadow-md"
+                            class="inline-flex items-center gap-2 rounded-[10px] bg-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:from-institutional hover:to-accent-green hover:shadow-sm"
                         >
                             <FileSpreadsheet class="h-4 w-4" />
                             Export Excel

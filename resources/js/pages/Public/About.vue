@@ -63,7 +63,7 @@ onMounted(() => {
         <section class="mesh-gradient-hero relative isolate overflow-hidden py-16 text-center sm:py-24">
             <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
                 <div
-                    class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-institutional shadow-xs backdrop-blur-md dark:border-institutional/30 dark:bg-tint dark:text-brand"
+                    class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-institutional shadow-xs dark:border-institutional/30 dark:bg-tint dark:text-brand"
                 >
                     <Info class="h-3.5 w-3.5 text-institutional dark:text-institutional" />
                     <span>Profil &amp; Kontak Resmi</span>
@@ -71,11 +71,7 @@ onMounted(() => {
 
                 <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-brand sm:text-5xl dark:text-white">
                     Mengenal Lebih Dekat
-                    <span
-                        class="bg-gradient-to-r from-brand via-institutional to-accent-green bg-clip-text text-transparent dark:from-institutional dark:via-accent-green dark:to-accent-green"
-                    >
-                        SINTESA PDM
-                    </span>
+                    <span class="text-brand"> SINTESA PDM </span>
                 </h1>
                 <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-body sm:text-lg dark:text-muted-foreground">
                     Inovasi teknologi digital untuk mendukung tata kelola kegiatan, dakwah berkemajuan, serta kemudahan pelayanan warga persyarikatan
@@ -91,7 +87,7 @@ onMounted(() => {
                 <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
                     <div class="flex items-center justify-center lg:col-span-5">
                         <div
-                            class="relative flex w-full max-w-md items-center justify-center rounded-[10px] border border-line bg-surface p-8 shadow-xl"
+                            class="relative flex w-full max-w-md items-center justify-center rounded-[10px] border border-line bg-surface p-8 shadow-sm"
                         >
                             <img
                                 loading="eager"
@@ -143,7 +139,7 @@ onMounted(() => {
                 </div>
 
                 <!-- MAP & CONTACT SECTION -->
-                <div class="mt-24 rounded-[10px] border border-line/80 bg-surface p-6 shadow-xl sm:p-10 dark:border-line dark:bg-surface">
+                <div class="mt-24 rounded-[10px] border border-line/80 bg-surface p-6 shadow-sm sm:p-10 dark:border-line dark:bg-surface">
                     <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
                         <!-- Left Info -->
                         <div class="space-y-6 lg:col-span-5">
@@ -192,7 +188,7 @@ onMounted(() => {
 
                         <!-- Right Leaflet Map -->
                         <div class="lg:col-span-7">
-                            <div class="relative overflow-hidden rounded-[10px] border border-line shadow-md dark:border-line">
+                            <div class="relative overflow-hidden rounded-[10px] border border-line shadow-sm dark:border-line">
                                 <div id="contact-map" class="z-0 h-96 w-full"></div>
                             </div>
                         </div>
@@ -215,7 +211,7 @@ onMounted(() => {
                         <div
                             v-for="person in teamMembers"
                             :key="person.name"
-                            class="group ui-transition relative rounded-[10px] border border-line bg-surface p-8 text-center duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                            class="group ui-transition relative rounded-[10px] border border-line bg-surface p-8 text-center duration-300 hover:-translate-y-1.5 hover:shadow-sm"
                         >
                             <div
                                 class="ui-transition relative mx-auto h-36 w-36 overflow-hidden rounded-full ring-4 ring-institutional/20 duration-300 group-hover:ring-institutional"

@@ -116,18 +116,13 @@ const formatEventCardDate = (dateString: string) => {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="flex h-full flex-1 flex-col gap-6">
             <!-- Welcome Header Banner -->
-            <div class="relative overflow-hidden rounded-[10px] bg-brand p-6 text-white shadow-xl sm:p-8">
-                <!-- Ambient Glow Behind Header -->
-                <div class="pointer-events-none absolute -top-16 -right-16 h-56 w-56 rounded-full bg-accent-green/20 blur-3xl"></div>
-                <div class="pointer-events-none absolute -bottom-16 -left-16 h-56 w-56 rounded-full bg-institutional/20 blur-3xl"></div>
-
+            <div class="relative overflow-hidden rounded-[10px] bg-brand p-6 text-white shadow-sm sm:p-8">
                 <div class="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
                     <div class="space-y-2">
                         <div
                             class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white"
                         >
                             <span class="relative flex h-2 w-2">
-                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75"></span>
                                 <span class="relative inline-flex h-2 w-2 rounded-full bg-accent-green"></span>
                             </span>
                             <span>Sistem SINTESA Aktif &amp; Siap</span>
@@ -163,7 +158,7 @@ const formatEventCardDate = (dateString: string) => {
                 <!-- Total Pengguna -->
                 <Link
                     :href="route('admin.users.index')"
-                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-institutional/40 hover:shadow-lg dark:border-line dark:bg-surface"
+                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-institutional/40 hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-muted-foreground dark:text-muted-foreground">Total Pengguna</span>
@@ -184,7 +179,7 @@ const formatEventCardDate = (dateString: string) => {
                 <!-- Total Institusi -->
                 <Link
                     :href="route('admin.institutions.index')"
-                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-accent-green/40 hover:shadow-lg dark:border-line dark:bg-surface"
+                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-accent-green/40 hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-muted-foreground dark:text-muted-foreground">Institusi &amp; AUM</span>
@@ -205,7 +200,7 @@ const formatEventCardDate = (dateString: string) => {
                 <!-- Total Roles -->
                 <Link
                     :href="route('admin.roles.index')"
-                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-institutional/30 hover:shadow-lg dark:border-line dark:bg-surface"
+                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-institutional/30 hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-muted-foreground dark:text-muted-foreground">Hak Akses (Roles)</span>
@@ -225,7 +220,7 @@ const formatEventCardDate = (dateString: string) => {
 
                 <!-- Agenda Bulan Ini -->
                 <div
-                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lg dark:border-line dark:bg-surface"
+                    class="group ui-transition relative overflow-hidden rounded-[10px] border border-line/80 bg-surface p-5 shadow-2xs duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-muted-foreground dark:text-muted-foreground">Agenda Bulan Ini</span>

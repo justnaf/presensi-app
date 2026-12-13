@@ -132,7 +132,7 @@ const navigationItems = computed(() => [
                     <template v-if="$page.props.auth.user">
                         <Link
                             :href="route('dashboard')"
-                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md hover:shadow-brand/20"
+                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                         >
                             <span>Dashboard</span>
                             <ArrowRight class="h-3.5 w-3.5" />
@@ -147,7 +147,7 @@ const navigationItems = computed(() => [
                         </Link>
                         <Link
                             :href="route('register')"
-                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md hover:shadow-brand/20"
+                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                         >
                             <span>Daftar Akun</span>
                             <ArrowRight class="h-3.5 w-3.5" />
@@ -158,9 +158,9 @@ const navigationItems = computed(() => [
 
             <!-- Mobile Slide-Over Menu -->
             <div class="lg:hidden" v-if="isMobileMenuOpen">
-                <div class="fixed inset-0 z-40 bg-surface/50 backdrop-blur-sm transition-opacity" @click="isMobileMenuOpen = false"></div>
+                <div class="fixed inset-0 z-40 bg-surface/50 transition-opacity" @click="isMobileMenuOpen = false"></div>
                 <div
-                    class="ui-transition fixed inset-y-0 right-0 z-50 w-full max-w-xs overflow-y-auto border-l border-line bg-surface p-6 shadow-2xl dark:border-line dark:bg-canvas"
+                    class="ui-transition fixed inset-y-0 right-0 z-50 w-full max-w-xs overflow-y-auto border-l border-line bg-surface p-6 shadow-sm dark:border-line dark:bg-canvas"
                 >
                     <div class="flex items-center justify-between border-b border-line pb-4 dark:border-line">
                         <Link href="/" class="flex items-center" @click="isMobileMenuOpen = false">
@@ -246,7 +246,7 @@ const navigationItems = computed(() => [
         <!-- Comprehensive Modern Footer -->
         <footer class="relative mt-auto border-t border-line/80 bg-surface dark:border-line/80 dark:bg-canvas">
             <!-- Subtle gradient decorative line -->
-            <div class="h-1 w-full bg-gradient-to-r from-brand via-institutional to-gold opacity-80"></div>
+            <div class="h-1 w-full bg-brand opacity-80"></div>
 
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
@@ -261,7 +261,6 @@ const navigationItems = computed(() => [
                         </p>
                         <div class="flex items-center gap-2 pt-2 text-xs font-medium text-accent-green dark:text-brand">
                             <span class="relative flex h-2.5 w-2.5">
-                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75"></span>
                                 <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-green"></span>
                             </span>
                             <span>Digitalisasi Dakwah Berkemajuan</span>

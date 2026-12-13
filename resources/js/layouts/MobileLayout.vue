@@ -34,7 +34,7 @@ const navigation = computed(() => [
 
 <template>
     <div class="flex min-h-screen flex-col bg-canvas font-sans text-body">
-        <header class="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur-sm">
+        <header class="sticky top-0 z-30 border-b border-line bg-surface/95">
             <div class="flex h-[60px] items-center justify-between px-4">
                 <Link :href="route('dashboard')" class="flex min-w-0 items-center gap-2">
                     <AppLogo />

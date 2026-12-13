@@ -163,7 +163,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <!-- Add Button -->
                         <Link
                             :href="route('admin.events.create')"
-                            class="ui-transition ui-press inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md"
+                            class="ui-transition ui-press inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-sm"
                         >
                             <Plus class="h-4 w-4" />
                             <span>Tambah Event</span>

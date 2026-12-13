@@ -163,7 +163,7 @@ onMounted(() => initMap());
     </Head>
     <PublicLayout>
         <!-- START: Jumbotron Section -->
-        <div class="bg-canvas0 relative isolate overflow-hidden px-6 py-14 text-center shadow-2xl sm:px-16 sm:py-12 dark:bg-surface"></div>
+        <div class="bg-canvas0 relative isolate overflow-hidden px-6 py-14 text-center shadow-sm sm:px-16 sm:py-12 dark:bg-surface"></div>
         <!-- END: Jumbotron Section -->
         <div class="bg-canvas dark:bg-canvas">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -177,7 +177,7 @@ onMounted(() => initMap());
                                 v-if="event.poster_image"
                                 :src="`/storage/${event.poster_image}`"
                                 :alt="event.name"
-                                class="aspect-[3/4] w-full rounded-[10px] object-cover shadow-lg"
+                                class="aspect-[3/4] w-full rounded-[10px] object-cover shadow-sm"
                             />
                             <div v-else class="flex aspect-[3/4] w-full items-center justify-center rounded-[10px] bg-canvas text-muted-foreground">
                                 <Calendar class="size-12" aria-hidden="true" />
@@ -240,7 +240,7 @@ onMounted(() => initMap());
                         </div>
                         <div v-if="event.latitude && event.longitude" class="mt-8">
                             <h2 class="text-lg font-bold text-brand dark:text-foreground">Lokasi di Peta</h2>
-                            <div id="map-container" class="z-0 mt-4 h-80 w-full rounded-lg shadow-md"></div>
+                            <div id="map-container" class="z-0 mt-4 h-80 w-full rounded-lg shadow-sm"></div>
                         </div>
                         <div class="mt-12">
                             <div class="border-b border-line dark:border-line">
@@ -329,7 +329,7 @@ onMounted(() => initMap());
             </div>
         </div>
 
-        <footer class="sticky bottom-0 z-10 border-t border-line bg-surface/80 p-4 backdrop-blur-sm dark:border-line dark:bg-secondary/80">
+        <footer class="sticky bottom-0 z-10 border-t border-line bg-surface/80 p-4 dark:border-line dark:bg-secondary/80">
             <div class="mx-auto flex max-w-7xl items-center justify-end">
                 <div
                     v-if="isRegistered"

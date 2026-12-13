@@ -187,7 +187,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                         <button
                             @click="openCreateModal"
                             type="button"
-                            class="ui-transition ui-press inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md"
+                            class="ui-transition ui-press inline-flex items-center justify-center gap-1.5 rounded-[10px] bg-accent-green px-4 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-sm"
                         >
                             <Plus class="h-4 w-4" />
                             <span>Tambah Role</span>
@@ -278,9 +278,9 @@ const breadcrumbs: BreadcrumbItem[] = [
         <!-- Modal Form Roles -->
         <teleport to="body">
             <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div @click="closeModal" class="fixed inset-0 bg-surface/60 backdrop-blur-xs transition-opacity"></div>
+                <div @click="closeModal" class="fixed inset-0 bg-black/40 transition-opacity"></div>
                 <div
-                    class="ui-transition relative max-h-[90vh] w-full max-w-xl overflow-hidden rounded-[10px] border border-line bg-surface shadow-2xl dark:border-line dark:bg-surface"
+                    class="ui-transition relative max-h-[90vh] w-full max-w-xl overflow-hidden rounded-[10px] border border-line bg-surface shadow-sm dark:border-line dark:bg-surface"
                 >
                     <form @submit.prevent="submit" class="flex max-h-[90vh] flex-col">
                         <div class="flex items-center justify-between border-b border-line p-6 dark:border-line">

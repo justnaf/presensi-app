@@ -304,9 +304,9 @@ const breadcrumbs: BreadcrumbItem[] = [
         <!-- Modal Lihat Profil Pengguna -->
         <teleport to="body">
             <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div @click="closeModal" class="fixed inset-0 bg-surface/60 backdrop-blur-xs transition-opacity"></div>
+                <div @click="closeModal" class="fixed inset-0 bg-black/40 transition-opacity"></div>
                 <div
-                    class="ui-transition relative w-full max-w-md overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-2xl dark:border-line dark:bg-surface"
+                    class="ui-transition relative w-full max-w-md overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-sm dark:border-line dark:bg-surface"
                 >
                     <div class="flex items-center justify-between border-b border-line pb-4 dark:border-line">
                         <h3 class="text-base font-bold text-brand dark:text-white">Detail Profil Pengguna</h3>
@@ -324,7 +324,7 @@ const breadcrumbs: BreadcrumbItem[] = [
                             decoding="async"
                             v-if="selectedUser?.avatar"
                             :src="`/storage/${selectedUser.avatar}`"
-                            class="h-24 w-24 rounded-full object-cover shadow-md ring-4 ring-institutional/20"
+                            class="h-24 w-24 rounded-full object-cover shadow-sm ring-4 ring-institutional/20"
                         />
                         <div
                             v-else
@@ -385,9 +385,9 @@ const breadcrumbs: BreadcrumbItem[] = [
         <!-- Modal Edit Role Pengguna -->
         <teleport to="body">
             <div v-if="isEditModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div @click="closeModal" class="fixed inset-0 bg-surface/60 backdrop-blur-xs transition-opacity"></div>
+                <div @click="closeModal" class="fixed inset-0 bg-black/40 transition-opacity"></div>
                 <div
-                    class="ui-transition relative w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface shadow-2xl dark:border-line dark:bg-surface"
+                    class="ui-transition relative w-full max-w-lg overflow-hidden rounded-[10px] border border-line bg-surface shadow-sm dark:border-line dark:bg-surface"
                 >
                     <form @submit.prevent="submitEdit" class="flex flex-col">
                         <div class="flex items-center justify-between border-b border-line p-6 dark:border-line">

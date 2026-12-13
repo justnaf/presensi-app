@@ -111,7 +111,7 @@ const isSubmitDisabled = computed(() => {
     <Head title="Konfirmasi Kehadiran" />
     <div class="flex min-h-screen items-center justify-center bg-secondary p-4 font-sans dark:bg-surface">
         <div class="w-full max-w-md">
-            <div class="space-y-6 rounded-[10px] bg-surface p-8 shadow-2xl dark:bg-secondary">
+            <div class="space-y-6 rounded-[10px] bg-surface p-8 shadow-sm dark:bg-secondary">
                 <!-- Header -->
                 <div class="text-center">
                     <h1 class="text-2xl font-bold text-brand dark:text-foreground">Konfirmasi Kehadiran</h1>
