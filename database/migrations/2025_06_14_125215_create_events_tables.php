@@ -80,10 +80,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('events_categories');
-        Schema::dropIfExists('events');
         Schema::dropIfExists('event_attendance');
         Schema::dropIfExists('event_attendees');
         Schema::dropIfExists('event_rundowns');
+        Schema::dropIfExists('events');
+        Schema::dropIfExists('event_categories');
     }
 };

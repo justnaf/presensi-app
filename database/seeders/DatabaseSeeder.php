@@ -3,11 +3,10 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class DatabaseSeeder extends Seeder
 {
@@ -16,26 +15,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        $adminUser = User::create([
-            'username' => 'snafcat',
-            'name' => 'Naufal',
-            'email' => 'naufalaf86@gmail.com',
-            'password' => Hash::make('123'),
-        ]);
-        $penggunaUser = User::create([
-            'username' => 'larrry_Ap',
-            'name' => 'Larry',
-            'email' => 'larrry.ap@example.com',
-            'password' => Hash::make('123'),
-        ]);
-        // User::factory(10)->create();
-        $admin = Role::create(['name' => 'Administrator']);
-        $penggunaRole = Role::create(['name' => 'Pengguna']);
+        $adminRole = Role::firstOrCreate(['name' => 'Administrator']);
+        $userRole = Role::firstOrCreate(['name' => 'Pengguna']);
 
         $permissions = [
-
             // Manajemen Dasar (Admin)
             'view roles',
             'create roles',
@@ -64,7 +47,6 @@ class DatabaseSeeder extends Seeder
             'scan attendance',
             'present qr-code',
             'manage static qrs',
-
         ];
 
         $userPermissions = [
@@ -72,16 +54,57 @@ class DatabaseSeeder extends Seeder
             'view activities',
         ];
 
-        foreach ($permissions as $perm) {
-            Permission::firstOrCreate(['name' => $perm]);
+        foreach ([...$permissions, ...$userPermissions] as $permission) {
+            Permission::firstOrCreate(['name' => $permission]);
         }
-        foreach ($userPermissions as $userperm) {
-            Permission::firstOrCreate(['name' => $userperm]);
+
+        $adminRole->syncPermissions(Permission::all());
+        $userRole->syncPermissions($userPermissions);
+
+        $this->seedAdmin($adminRole);
+
+        if (app()->environment('local')) {
+            $demo = User::firstOrCreate(
+                ['email' => 'pengguna@example.com'],
+                [
+                    'username' => 'pengguna',
+                    'name' => 'Pengguna Demo',
+                    'password' => Hash::make('password'),
+                ],
+            );
+            $demo->assignRole($userRole);
         }
-        // Sync all permissions to the admin role
-        $penggunaRole->syncPermissions($userPermissions);
-        $admin->syncPermissions(Permission::all());
-        $adminUser->assignRole($admin);
-        $penggunaUser->assignRole($penggunaRole);
+    }
+
+    /**
+     * Create the administrator from environment values instead of hard-coded
+     * credentials. In local environments a weak default is used for convenience;
+     * everywhere else the seeder skips it unless SEED_ADMIN_PASSWORD is set.
+     */
+    private function seedAdmin(Role $adminRole): void
+    {
+        $password = env('SEED_ADMIN_PASSWORD');
+
+        if (blank($password)) {
+            if (! app()->environment('local')) {
+                $this->command?->warn('Skipping admin user: set SEED_ADMIN_PASSWORD to create one.');
+
+                return;
+            }
+
+            $password = 'password';
+            $this->command?->warn('SEED_ADMIN_PASSWORD not set, using the local default password.');
+        }
+
+        $admin = User::firstOrCreate(
+            ['email' => env('SEED_ADMIN_EMAIL', 'admin@example.com')],
+            [
+                'username' => env('SEED_ADMIN_USERNAME', 'admin'),
+                'name' => env('SEED_ADMIN_NAME', 'Administrator'),
+                'password' => Hash::make($password),
+            ],
+        );
+
+        $admin->assignRole($adminRole);
     }
 }

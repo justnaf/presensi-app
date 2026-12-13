@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import { Head, useForm } from '@inertiajs/vue3';
-import { LoaderCircle } from 'lucide-vue-next';
+import { ArrowRight, KeyRound, LoaderCircle, Lock, Mail } from 'lucide-vue-next';
 
 interface Props {
     token: string;
@@ -31,51 +31,87 @@ const submit = () => {
 </script>
 
 <template>
-    <AuthLayout title="Reset password" description="Please enter your new password below">
-        <Head title="Reset password" />
+    <AuthLayout title="Atur Ulang Password" description="Silakan buat password baru untuk akun SINTESA Anda">
+        <Head title="Reset Password - SINTESA PDM" />
 
-        <form @submit.prevent="submit">
-            <div class="grid gap-6">
-                <div class="grid gap-2">
-                    <Label for="email">Email</Label>
-                    <Input id="email" type="email" name="email" autocomplete="email" v-model="form.email" class="mt-1 block w-full" readonly />
-                    <InputError :message="form.errors.email" class="mt-2" />
+        <form @submit.prevent="submit" class="space-y-4">
+            <!-- Email (Readonly) -->
+            <div class="space-y-1.5">
+                <Label for="email" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    Alamat Email
+                </Label>
+                <div class="relative">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <Mail class="h-4 w-4" />
+                    </div>
+                    <Input
+                        id="email"
+                        type="email"
+                        name="email"
+                        autocomplete="email"
+                        v-model="form.email"
+                        readonly
+                        class="h-10.5 rounded-xl bg-slate-50 pl-9.5 text-sm dark:bg-slate-800"
+                    />
                 </div>
+                <InputError :message="form.errors.email" />
+            </div>
 
-                <div class="grid gap-2">
-                    <Label for="password">Password</Label>
+            <!-- Password Baru -->
+            <div class="space-y-1.5">
+                <Label for="password" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    Password Baru
+                </Label>
+                <div class="relative">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <Lock class="h-4 w-4" />
+                    </div>
                     <Input
                         id="password"
                         type="password"
                         name="password"
                         autocomplete="new-password"
                         v-model="form.password"
-                        class="mt-1 block w-full"
                         autofocus
-                        placeholder="Password"
+                        placeholder="Minimal 8 karakter"
+                        class="h-10.5 rounded-xl pl-9.5 text-sm"
                     />
-                    <InputError :message="form.errors.password" />
                 </div>
+                <InputError :message="form.errors.password" />
+            </div>
 
-                <div class="grid gap-2">
-                    <Label for="password_confirmation"> Confirm Password </Label>
+            <!-- Konfirmasi Password Baru -->
+            <div class="space-y-1.5">
+                <Label for="password_confirmation" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
+                    Konfirmasi Password Baru
+                </Label>
+                <div class="relative">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <KeyRound class="h-4 w-4" />
+                    </div>
                     <Input
                         id="password_confirmation"
                         type="password"
                         name="password_confirmation"
                         autocomplete="new-password"
                         v-model="form.password_confirmation"
-                        class="mt-1 block w-full"
-                        placeholder="Confirm password"
+                        placeholder="Ulangi password baru"
+                        class="h-10.5 rounded-xl pl-9.5 text-sm"
                     />
-                    <InputError :message="form.errors.password_confirmation" />
                 </div>
-
-                <Button type="submit" class="mt-4 w-full" :disabled="form.processing">
-                    <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
-                    Reset password
-                </Button>
+                <InputError :message="form.errors.password_confirmation" />
             </div>
+
+            <!-- Submit Button -->
+            <Button
+                type="submit"
+                class="mt-2 h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-indigo-600 active:scale-[0.99]"
+                :disabled="form.processing"
+            >
+                <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />
+                <span>Simpan Password Baru</span>
+                <ArrowRight v-if="!form.processing" class="h-4 w-4" />
+            </Button>
         </form>
     </AuthLayout>
 </template>

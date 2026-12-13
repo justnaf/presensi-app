@@ -26,6 +26,7 @@ class EventAttendance extends Model
         'event_id',
         'user_id',
         'attendee_id',
+        'scanned_by',
         'scanned_barcode_value',
         'scanned_at',
         'location',
@@ -33,6 +34,7 @@ class EventAttendance extends Model
         'origin_institution',
         'longitude',
         'latitude',
+        'distance_meters',
     ];
 
     /**
@@ -44,6 +46,7 @@ class EventAttendance extends Model
         'scanned_at' => 'datetime',
         'longitude' => 'decimal:7',
         'latitude' => 'decimal:7',
+        'distance_meters' => 'decimal:2',
     ];
 
     /**
@@ -70,5 +73,13 @@ class EventAttendance extends Model
     public function eventAttendee(): BelongsTo
     {
         return $this->belongsTo(EventAttendee::class, 'attendee_id');
+    }
+
+    /**
+     * Operator (admin) that scanned this attendance, if any.
+     */
+    public function scannedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'scanned_by');
     }
 }

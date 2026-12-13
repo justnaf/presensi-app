@@ -8,11 +8,12 @@ use App\Models\EventAttendance;
 use App\Models\EventAttendee;
 use App\Models\EventStaticQr;
 use App\Models\Institution; // 1. Import the Institution model
+use App\Support\Geo;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -41,6 +42,7 @@ class PublicController extends Controller
     {
         return Inertia::render('Public/About');
     }
+
     /**
      * Menampilkan halaman indeks semua event publik.
      */
@@ -74,6 +76,7 @@ class PublicController extends Controller
             'upcomingTicketingEvents' => $upcomingTicketingEvents,
         ]);
     }
+
     public function showActivities(Event $kegiatan): Response
     {
         // Abort if the event is still a draft
@@ -99,6 +102,7 @@ class PublicController extends Controller
             'isRegistered' => $isRegistered,
         ]);
     }
+
     /**
      * Shows the check-in form after a user scans a static QR code.
      */
@@ -107,13 +111,17 @@ class PublicController extends Controller
         $validated = $request->validate(['code' => 'required|string|uuid']);
         $staticQr = EventStaticQr::where('code', $validated['code'])->first();
 
-        if (!$staticQr) {
+        if (! $staticQr) {
             return $this->flashRedirect('route', 'home', [], 'error', 'QR Code tidak valid atau tidak ditemukan.');
+        }
+
+        if ($staticQr->expires_at && $staticQr->expires_at->isPast()) {
+            return $this->flashRedirect('route', 'home', [], 'error', 'QR Code sudah kedaluwarsa. Silakan hubungi panitia.');
         }
 
         $event = Event::find($staticQr->event_id);
 
-        if (!$event || !in_array($event->status, ['registration', 'ongoing'])) {
+        if (! $event || ! in_array($event->status, ['registration', 'ongoing'])) {
             return $this->flashRedirect('route', 'home', [], 'error', 'Event ini tidak aktif atau pendaftaran telah ditutup.');
         }
 
@@ -141,44 +149,87 @@ class PublicController extends Controller
     {
         // 1. Correctly validate all fields sent from the form
         $validated = $request->validate([
-            'name' => 'required_if:is_guest,true|string|max:255|nullable',
-            'is_guest' => 'required|boolean',
+            'name' => 'nullable|string|max:255',
+            'is_guest' => 'nullable|boolean',
             'code' => 'required|string|uuid|exists:event_static_qrs,code',
-            'event_id' => 'required|exists:events,id',
+            'event_id' => 'nullable|exists:events,id',
             'institution_id' => 'nullable|exists:institutions,id',
-            'latitude' => 'required|numeric',
-            'longitude' => 'required|numeric',
+            'latitude' => 'required|numeric|between:-90,90',
+            'longitude' => 'required|numeric|between:-180,180',
         ]);
 
-        $staticQr = EventStaticQr::where('code', $validated['code'])->first();
+        // 2. Resolve the event from the scanned QR code itself. Never trust the
+        // client-provided event_id: a valid code from event A must not be usable
+        // to check in to event B.
+        $staticQr = EventStaticQr::with('event')->where('code', $validated['code'])->first();
+
+        if (! $staticQr || ! $staticQr->event) {
+            return $this->redirectBackWithError('QR Code tidak valid atau event tidak ditemukan.');
+        }
+
+        if ($staticQr->expires_at && $staticQr->expires_at->isPast()) {
+            return $this->redirectBackWithError('QR Code sudah kedaluwarsa. Silakan hubungi panitia.');
+        }
+
+        $event = $staticQr->event;
+
+        if (! in_array($event->status, ['registration', 'ongoing'], true)) {
+            return $this->redirectBackWithError('Event ini tidak aktif atau pendaftaran telah ditutup.');
+        }
+
+        if ($event->attendance_mode !== 'barcode') {
+            return $this->redirectBackWithError('Metode absensi untuk event ini tidak valid.');
+        }
+
+        if (! empty($validated['event_id']) && (int) $validated['event_id'] !== $event->id) {
+            return $this->redirectBackWithError('QR Code tidak cocok dengan event yang dipilih.');
+        }
+
         $user = Auth::user();
 
-        // Security re-check to prevent race conditions
-        if ($user && EventAttendance::where('event_id', $validated['event_id'])->where('user_id', $user->id)->exists()) {
+        // Guests must provide a name; authenticated users always use their account.
+        if (! $user && blank($validated['name'] ?? null)) {
+            throw ValidationException::withMessages([
+                'name' => 'Nama lengkap wajib diisi untuk check-in tamu.',
+            ]);
+        }
+
+        // Security re-check to prevent duplicate attendance for signed-in users.
+        if ($user && EventAttendance::where('event_id', $event->id)->where('user_id', $user->id)->exists()) {
             return $this->redirectBackWithError('Anda sudah tercatat hadir.');
         }
 
-        // --- START: Refactored Logic ---
-        $attendeeName = '';
+        // 3. Enforce the event geofence on the server side.
+        if ($event->latitude === null || $event->longitude === null) {
+            return $this->redirectBackWithError('Lokasi event belum diatur. Hubungi panitia.');
+        }
+
+        $distanceMeters = Geo::distanceMeters(
+            (float) $validated['latitude'],
+            (float) $validated['longitude'],
+            (float) $event->latitude,
+            (float) $event->longitude,
+        );
+
+        $radiusMeters = (int) config('presensi.attendance_radius_meters', 200);
+
+        if ($distanceMeters > $radiusMeters) {
+            return $this->redirectBackWithError(sprintf(
+                'Anda berada di luar radius lokasi event (%.0f m dari titik lokasi, maksimal %d m).',
+                $distanceMeters,
+                $radiusMeters,
+            ));
+        }
+
+        // 4. Build the attendance payload. Signed-in users can never spoof their
+        // identity by submitting is_guest = true.
+        $attendeeName = $user?->name ?? $validated['name'];
         $attendeeInstitution = null;
 
-        if ($validated['is_guest']) {
-            // Logic for guest users
-            $attendeeName = $validated['name'];
-            if (!empty($validated['institution_id'])) {
-                $institution = Institution::find($validated['institution_id']);
-                $attendeeInstitution = $institution?->name;
-            }
-        } elseif ($user) {
-            // Logic for authenticated users
-            $attendeeName = $user->name;
-            // You could optionally fetch the user's institution here if they have one
-            // $attendeeInstitution = $user->institution?->name;
-        } else {
-            // Fallback case if something goes wrong (e.g., user logs out mid-process)
-            return $this->redirectBackWithError('Sesi Anda tidak valid. Silakan coba lagi.');
+        if (! $user && ! empty($validated['institution_id'])) {
+            $institution = Institution::find($validated['institution_id']);
+            $attendeeInstitution = $institution?->name;
         }
-        // --- END: Refactored Logic ---
 
         try {
             $scannedValue = sprintf(
@@ -188,13 +239,14 @@ class PublicController extends Controller
             );
 
             EventAttendance::create([
-                'event_id' => $validated['event_id'],
+                'event_id' => $event->id,
                 'user_id' => $user?->id,
                 'scanned_barcode_value' => $scannedValue,
-                'name' => $attendeeName, // Use the prepared name
-                'origin_institution' => $attendeeInstitution, // Use the prepared institution
+                'name' => $attendeeName,
+                'origin_institution' => $attendeeInstitution,
                 'latitude' => $validated['latitude'],
                 'longitude' => $validated['longitude'],
+                'distance_meters' => round($distanceMeters, 2),
             ]);
 
             return $this->flashRedirect('route', 'home', [], 'success', 'Check-in berhasil! Selamat datang.');

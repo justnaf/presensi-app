@@ -98,59 +98,94 @@ const breadcrumbs: BreadcrumbItem[] = [
 <template>
     <Head title="Scanner Kehadiran" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="py-12">
-            <div class="mx-auto max-w-xl sm:px-6 lg:px-8">
-                <div class="overflow-hidden bg-white p-6 text-center shadow-sm sm:rounded-lg dark:bg-gray-800">
-                    <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200">Scanner Absensi</h2>
+        <div class="flex flex-col gap-6 p-4 sm:p-6 md:p-8">
+            <div class="mx-auto w-full max-w-2xl">
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-6 text-center shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+                    <!-- Badge & Heading -->
+                    <div class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                        <span class="relative flex h-2 w-2">
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-indigo-500"></span>
+                        </span>
+                        Scanner Aktif
+                    </div>
 
-                    <div class="mx-auto my-6 max-w-sm">
-                        <label for="event-select" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
-                            >Pilih Event untuk Dipindai</label
-                        >
+                    <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        Scanner Kehadiran Event
+                    </h1>
+                    <p class="mx-auto mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
+                        Pindai barcode atau QR Code tiket peserta secara langsung menggunakan kamera perangkat Anda.
+                    </p>
+
+                    <!-- Event Selector -->
+                    <div class="mx-auto mt-6 max-w-md text-left">
+                        <label for="event-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                            Pilih Event untuk Dipindai
+                        </label>
                         <select
                             v-model="selectedEvent"
                             id="event-select"
-                            class="block w-full rounded-md border-gray-300 p-2 text-gray-900 shadow-sm dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300"
+                            class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
                         >
                             <option :value="null">-- Silakan Pilih Event --</option>
                             <option v-for="event in events" :key="event.id" :value="event">{{ event.name }}</option>
                         </select>
                     </div>
 
-                    <div v-if="selectedEvent">
-                        <div id="qr-reader" class="mx-auto w-full max-w-sm rounded-lg border-2 border-gray-300 dark:border-gray-600"></div>
+                    <!-- Scanner Viewport -->
+                    <div v-if="selectedEvent" class="mt-8">
+                        <div class="relative mx-auto max-w-md overflow-hidden rounded-2xl border-2 border-slate-200/80 bg-slate-50 p-2 shadow-inner dark:border-slate-700 dark:bg-slate-800/50">
+                            <div id="qr-reader" class="w-full overflow-hidden rounded-xl"></div>
+                        </div>
 
-                        <div class="mt-6 min-h-[80px]">
+                        <!-- Feedback Alerts -->
+                        <div class="mt-6 min-h-[90px]">
                             <transition
                                 enter-active-class="transition ease-out duration-200"
                                 enter-from-class="transform opacity-0 scale-95"
                                 enter-to-class="transform opacity-100 scale-100"
                             >
-                                <div v-if="scanResult.success" class="flex flex-col items-center justify-center text-green-500">
-                                    <CheckCircle class="h-12 w-12" />
-                                    <p class="mt-2 font-bold">{{ scanResult.message }}</p>
-                                    <p class="text-lg text-gray-800 dark:text-gray-200">{{ scanResult.name }}</p>
+                                <div
+                                    v-if="scanResult.success"
+                                    class="flex flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-emerald-50/80 p-4 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                >
+                                    <CheckCircle class="h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+                                    <p class="mt-2 text-sm font-semibold">{{ scanResult.message }}</p>
+                                    <p class="text-base font-bold text-slate-900 dark:text-white">{{ scanResult.name }}</p>
                                 </div>
-                                <div v-else-if="scanResult.error" class="flex flex-col items-center justify-center text-red-500">
-                                    <XCircle class="h-12 w-12" />
-                                    <p class="mt-2 font-bold">{{ scanResult.message }}</p>
-                                    <p v-if="scanResult.name" class="text-lg text-gray-800 dark:text-gray-200">{{ scanResult.name }}</p>
+                                <div
+                                    v-else-if="scanResult.error"
+                                    class="flex flex-col items-center justify-center rounded-2xl border border-rose-200/80 bg-rose-50/80 p-4 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                                >
+                                    <XCircle class="h-10 w-10 text-rose-600 dark:text-rose-400" />
+                                    <p class="mt-2 text-sm font-semibold">{{ scanResult.message }}</p>
+                                    <p v-if="scanResult.name" class="text-base font-bold text-slate-900 dark:text-white">{{ scanResult.name }}</p>
                                 </div>
-                                <div v-else class="flex flex-col items-center justify-center text-gray-400">
-                                    <CameraOff class="h-12 w-12" />
-                                    <p class="mt-2 text-sm">Arahkan kamera ke QR Code tiket</p>
+                                <div
+                                    v-else
+                                    class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-4 text-slate-400 dark:border-slate-800 dark:bg-slate-800/30"
+                                >
+                                    <CameraOff class="h-8 w-8 text-slate-400" />
+                                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                                        Arahkan kamera ke barcode atau QR Code tiket peserta
+                                    </p>
                                 </div>
                             </transition>
                         </div>
                     </div>
 
+                    <!-- Placeholder when no event is selected -->
                     <div
                         v-else
-                        class="mt-8 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-12 text-center dark:border-gray-600"
+                        class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/50 p-10 text-center dark:border-slate-800 dark:bg-slate-900/40"
                     >
-                        <Users class="h-16 w-16 text-gray-400" />
-                        <h3 class="mt-2 text-lg font-medium text-gray-900 dark:text-gray-100">Pilih Event untuk Memulai</h3>
-                        <p class="mt-1 text-sm text-gray-500">Kamera pemindai akan aktif setelah event dipilih.</p>
+                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+                            <Users class="h-7 w-7" />
+                        </div>
+                        <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">Pilih Event untuk Memulai</h3>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            Kamera scanner akan otomatis aktif setelah Anda memilih salah satu event di atas.
+                        </p>
                     </div>
                 </div>
             </div>

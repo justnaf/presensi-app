@@ -4,7 +4,7 @@ import useSweetAlert from '@/composables/useSweetAlert';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem } from '@/types';
 import { Head, router, useForm } from '@inertiajs/vue3';
-import { List, Plus, Printer, Trash2 } from 'lucide-vue-next';
+import { List, Plus, Printer, RefreshCw, Trash2 } from 'lucide-vue-next';
 import QRCode from 'qrcode';
 import { h, ref, watch } from 'vue';
 import { renderToString } from 'vue/server-renderer';
@@ -16,6 +16,7 @@ interface StaticQr {
     id: number;
     label: string;
     code: string;
+    expires_at?: string | null;
 }
 interface EventInfo {
     id: number;
@@ -36,7 +37,10 @@ const { confirmDelete } = useSweetAlert();
 
 const selectedEventId = ref(props.filters.event_id || '');
 
-const form = useForm({ label: '' });
+const form = useForm({ label: '', expires_at: '' });
+
+const escapeHtml = (value: string): string =>
+    value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string);
 
 //----------------------------------------------------------------
 // FUNGSI
@@ -59,9 +63,31 @@ const generateQr = (qr: StaticQr) => {
 
 const deleteQr = (qr: StaticQr) => {
     confirmDelete(() => {
-        router.delete(route('admin.events.static-qrs.destroy', { static_qr: qr.id }), {
+        router.delete(route('admin.events.static-qrs.destroy', { staticQr: qr.id }), {
             preserveScroll: true,
         });
+    });
+};
+
+const regenerateQr = (qr: StaticQr) => {
+    router.post(
+        route('admin.events.static-qrs.regenerate', { staticQr: qr.id }),
+        {},
+        {
+            preserveScroll: true,
+        },
+    );
+};
+
+const isExpired = (qr: StaticQr): boolean => {
+    return !!qr.expires_at && new Date(qr.expires_at).getTime() < Date.now();
+};
+
+const formatExpiry = (qr: StaticQr): string => {
+    if (!qr.expires_at) return 'Tanpa kedaluwarsa';
+    return new Date(qr.expires_at).toLocaleString('id-ID', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
     });
 };
 
@@ -77,11 +103,11 @@ const printQrCode = async (qr: StaticQr, event: EventInfo) => {
         <div class="ticket">
             <div class="header">
                 <div class="logo">${appLogoHtml}</div>
-                <h1>${event.name}</h1>
+                <h1>${escapeHtml(event.name)}</h1>
             </div>
             <div class="main-content">
                 <img src="${qrCodeUrl}" alt="QR Code" />
-                <h2>${qr.label}</h2>
+                <h2>${escapeHtml(qr.label)}</h2>
             </div>
         </div>
     `,
@@ -112,11 +138,11 @@ const printAllQrCodes = async (qrs: StaticQr[], event: EventInfo) => {
         <div class="ticket">
             <div class="header">
                 <div class="logo">${appLogoHtml}</div>
-                <h1>${event.name}</h1>
+                <h1>${escapeHtml(event.name)}</h1>
             </div>
             <div class="main-content">
                 <img src="${qrCodeUrls[index]}" alt="QR Code" />
-                <h2>${qr.label}</h2>
+                <h2>${escapeHtml(qr.label)}</h2>
             </div>
         </div>
     `,
@@ -132,7 +158,7 @@ const openPrintWindow = (content: string, title: string, isBulk: boolean = false
     const printContent = `
         <html>
             <head>
-                <title>${title}</title>
+                <title>${escapeHtml(title)}</title>
                 <style>
                     @page {
                         size: A6;
@@ -212,128 +238,195 @@ const breadcrumbs: BreadcrumbItem[] = [
 </script>
 
 <template>
-
     <Head title="Manajemen QR Code Statis" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="py-12">
-            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                <!-- Dropdown Pemilihan Event -->
-                <div
-                    class="mb-8 overflow-hidden bg-white p-6 shadow-sm sm:rounded-lg dark:bg-gray-800">
-                    <label for="event-select"
-                        class="block text-sm font-medium text-gray-700 dark:text-gray-300">Pilih
-                        Event untuk Dikelola</label>
-                    <select v-model="selectedEventId"
-                        id="event-select"
-                        class="mt-1 block w-full rounded-md border-gray-300 p-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
-                        <option value="">-- Silakan Pilih
-                            Event --</option>
-                        <option v-for="event in events"
-                            :key="event.id"
-                            :value="event.id">{{ event.name
-                            }}</option>
-                    </select>
-                </div>
-
-                <!-- Konten ditampilkan setelah event dipilih -->
-                <div v-if="selectedEvent" class="space-y-8">
-                    <!-- Form Tambah QR -->
+        <div class="flex flex-col gap-6 p-4 sm:p-6 md:p-8">
+            <!-- Header Card & Event Selector -->
+            <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div class="flex flex-col gap-2">
                     <div
-                        class="overflow-hidden bg-white p-6 shadow-sm sm:rounded-lg dark:bg-gray-800">
-                        <h3
-                            class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                            Buat QR Code Baru untuk: {{
-                                selectedEvent.name }}</h3>
-                        <form @submit.prevent="submitNewQr"
-                            class="mt-4 flex items-end gap-4">
-                            <div class="flex-grow">
-                                <label for="label"
-                                    class="mb-2 block text-sm font-medium">Label
-                                    QR Code</label>
-                                <input v-model="form.label"
-                                    id="label" type="text"
-                                    placeholder="Contoh: Pintu Masuk Barat"
-                                    class="mt-1 block w-full rounded-md p-2 dark:bg-gray-700"
-                                    required />
-                                <p v-if="form.errors.label"
-                                    class="mt-1 text-sm text-red-500">
-                                    {{ form.errors.label }}
-                                </p>
-                            </div>
-                            <button type="submit"
-                                :disabled="form.processing"
-                                class="inline-flex items-center gap-2 rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">
-                                <Plus class="h-4 w-4" />
-                                Buat
-                            </button>
-                        </form>
+                        class="inline-flex items-center gap-1.5 self-start rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400"
+                    >
+                        <List class="h-3.5 w-3.5" />
+                        Check-in Pos / Pintu Masuk
                     </div>
-
-                    <!-- Daftar QR Code -->
-                    <div
-                        class="overflow-hidden bg-white p-6 shadow-sm sm:rounded-lg dark:bg-gray-800">
-                        <div
-                            class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                            <h2
-                                class="text-xl font-bold text-gray-800 dark:text-gray-200">
-                                Daftar QR Code</h2>
-                            <!-- Tombol Cetak Semua -->
-                            <button
-                                v-if="selectedEvent.static_qrs && selectedEvent.static_qrs.length > 0"
-                                @click="printAllQrCodes(selectedEvent.static_qrs, selectedEvent)"
-                                class="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700">
-                                <Printer class="h-4 w-4" />
-                                Cetak Semua
-                            </button>
-                        </div>
-
-                        <div v-if="!selectedEvent.static_qrs || selectedEvent.static_qrs.length === 0"
-                            class="mt-6 text-center text-gray-500">
-                            Belum ada QR Code dibuat.
-                        </div>
-                        <div v-else
-                            class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                            <div v-for="qr in selectedEvent.static_qrs"
-                                :key="qr.id"
-                                class="flex flex-col items-center rounded-lg border p-4 dark:border-gray-700">
-                                <h4
-                                    class="text-lg font-semibold dark:text-white">
-                                    {{ qr.label }}</h4>
-                                <canvas
-                                    :id="`qr-canvas-${qr.id}`"
-                                    @vue:mounted="() => generateQr(qr)"></canvas>
-                                <p
-                                    class="mt-2 text-center font-mono text-xs break-all text-gray-400">
-                                    {{ qr.code }}</p>
-                                <div
-                                    class="mt-4 flex w-full justify-between">
-                                    <button
-                                        @click="printQrCode(qr, selectedEvent)"
-                                        class="text-sm text-blue-600 hover:underline">Cetak</button>
-                                    <button
-                                        @click="deleteQr(qr)"
-                                        class="text-red-600 hover:text-red-500">
-                                        <Trash2
-                                            class="h-4 w-4" />
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Pesan Awal -->
-                <div v-else
-                    class="mt-8 flex flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 p-12 text-center dark:border-gray-600">
-                    <List class="h-16 w-16 text-gray-400" />
-                    <h3
-                        class="mt-2 text-lg font-medium text-gray-900 dark:text-gray-100">
-                        Pilih Event untuk Memulai</h3>
-                    <p class="mt-1 text-sm text-gray-500">
-                        Pilih event dari dropdown di atas
-                        untuk mengelola QR Code statisnya.
+                    <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Manajemen QR Code Statis</h1>
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Buat dan cetak QR Code statis untuk ditempel pada meja registrasi atau gerbang masuk acara.
                     </p>
                 </div>
+
+                <div class="mt-6 max-w-md border-t border-slate-100 pt-6 dark:border-slate-800/80">
+                    <label for="event-select" class="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                        Pilih Event untuk Dikelola
+                    </label>
+                    <select
+                        v-model="selectedEventId"
+                        id="event-select"
+                        class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
+                    >
+                        <option value="">-- Silakan Pilih Event --</option>
+                        <option v-for="event in events" :key="event.id" :value="event.id">{{ event.name }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Content when event is selected -->
+            <div v-if="selectedEvent" class="space-y-6">
+                <!-- Create New QR Card -->
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <h2 class="text-base font-bold text-slate-900 dark:text-white">
+                        Buat QR Code Baru: <span class="text-indigo-600 dark:text-indigo-400">{{ selectedEvent.name }}</span>
+                    </h2>
+                    <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        Beri label identifikasi (misal: "Pintu Masuk Utama", "Meja Registrasi A").
+                    </p>
+
+                    <form @submit.prevent="submitNewQr" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+                        <div class="flex-grow">
+                            <label for="label" class="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                                Label QR Code
+                            </label>
+                            <input
+                                v-model="form.label"
+                                id="label"
+                                type="text"
+                                placeholder="Contoh: Meja Registrasi Barat"
+                                class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
+                                required
+                            />
+                            <p v-if="form.errors.label" class="mt-1.5 text-xs text-rose-500">
+                                {{ form.errors.label }}
+                            </p>
+                        </div>
+                        <div class="sm:w-64">
+                            <label for="expires_at" class="block text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+                                Kedaluwarsa (opsional)
+                            </label>
+                            <input
+                                v-model="form.expires_at"
+                                id="expires_at"
+                                type="datetime-local"
+                                class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
+                            />
+                            <p v-if="form.errors.expires_at" class="mt-1.5 text-xs text-rose-500">
+                                {{ form.errors.expires_at }}
+                            </p>
+                        </div>
+                        <button
+                            type="submit"
+                            :disabled="form.processing"
+                            class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 px-5 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:from-indigo-500 hover:to-indigo-600 hover:shadow-md disabled:opacity-50"
+                        >
+                            <Plus class="h-4 w-4" />
+                            Buat QR Code
+                        </button>
+                    </form>
+                </div>
+
+                <!-- QR Codes List Card -->
+                <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white">Daftar QR Code Tersedia</h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Cetak kode untuk dipajang di lokasi kehadiran.</p>
+                        </div>
+
+                        <!-- Print All Button -->
+                        <button
+                            v-if="selectedEvent.static_qrs && selectedEvent.static_qrs.length > 0"
+                            @click="printAllQrCodes(selectedEvent.static_qrs, selectedEvent)"
+                            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:from-blue-500 hover:to-indigo-500 hover:shadow-md"
+                        >
+                            <Printer class="h-4 w-4" />
+                            Cetak Semua ({{ selectedEvent.static_qrs.length }})
+                        </button>
+                    </div>
+
+                    <div
+                        v-if="!selectedEvent.static_qrs || selectedEvent.static_qrs.length === 0"
+                        class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 p-8 text-center dark:border-slate-800"
+                    >
+                        <p class="text-sm font-medium text-slate-500 dark:text-slate-400">Belum ada QR Code yang dibuat untuk event ini.</p>
+                        <p class="mt-1 text-xs text-slate-400">Gunakan form di atas untuk membuat QR Code pertama.</p>
+                    </div>
+
+                    <div v-else class="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        <div
+                            v-for="qr in selectedEvent.static_qrs"
+                            :key="qr.id"
+                            class="flex flex-col items-center rounded-2xl border border-slate-200/80 bg-slate-50/50 p-5 transition hover:border-slate-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-slate-700"
+                        >
+                            <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                                {{ qr.label }}
+                            </h3>
+
+                            <span
+                                :class="[
+                                    'mt-1 inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase',
+                                    isExpired(qr)
+                                        ? 'bg-rose-100 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400'
+                                        : 'bg-emerald-100 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400',
+                                ]"
+                            >
+                                {{ isExpired(qr) ? 'Kedaluwarsa' : 'Aktif' }}
+                            </span>
+                            <p class="mt-1 text-center text-[11px] text-slate-500 dark:text-slate-400">
+                                {{ formatExpiry(qr) }}
+                            </p>
+
+                            <!-- High-contrast white container for QR canvas -->
+                            <div class="mt-3 flex items-center justify-center rounded-xl border border-slate-200 bg-white p-3 shadow-2xs">
+                                <canvas :id="`qr-canvas-${qr.id}`" @vue:mounted="() => generateQr(qr)" class="max-w-full"></canvas>
+                            </div>
+
+                            <p class="mt-3 text-center font-mono text-xs break-all text-slate-400 dark:text-slate-500">
+                                {{ qr.code }}
+                            </p>
+
+                            <div class="mt-4 flex w-full items-center justify-between border-t border-slate-200/60 pt-3 dark:border-slate-700/60">
+                                <button
+                                    @click="printQrCode(qr, selectedEvent)"
+                                    class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/50"
+                                >
+                                    <Printer class="h-3.5 w-3.5" />
+                                    Cetak Tiket
+                                </button>
+                                <button
+                                    @click="regenerateQr(qr)"
+                                    class="inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-amber-600 transition hover:bg-amber-50 dark:text-amber-400 dark:hover:bg-amber-950/50"
+                                    title="Rotasi kode QR (membuat QR lama tidak berlaku)"
+                                >
+                                    <RefreshCw class="h-3.5 w-3.5" />
+                                    Rotasi
+                                </button>
+                                <button
+                                    @click="deleteQr(qr)"
+                                    class="inline-flex items-center gap-1 rounded-lg p-1.5 text-rose-500 transition hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/50"
+                                    title="Hapus QR Code"
+                                >
+                                    <Trash2 class="h-4 w-4" />
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State when no event is selected -->
+            <div
+                v-else
+                class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-slate-50/50 p-12 text-center dark:border-slate-800 dark:bg-slate-900/40"
+            >
+                <div
+                    class="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400"
+                >
+                    <List class="h-8 w-8" />
+                </div>
+                <h3 class="mt-4 text-base font-semibold text-slate-900 dark:text-white">Pilih Event untuk Memulai</h3>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                    Pilih event dari dropdown di atas untuk mengelola daftar QR Code statisnya.
+                </p>
             </div>
         </div>
     </AppLayout>

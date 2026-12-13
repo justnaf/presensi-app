@@ -2,22 +2,22 @@
 
 namespace App\Http\Controllers\Admin\Data;
 
-use App\Http\Controllers\Controller;
-use App\Exports\EventAttendanceExport; // Kita akan buat file ini
+use App\Exports\EventAttendanceExport;
+use App\Http\Controllers\Controller; // Kita akan buat file ini
 use App\Models\Event;
 use App\Models\EventAttendance;
 use Illuminate\Http\Request;
-use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
-use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class EventAttendanceController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('permission:view attendance');
-        $this->middleware('permission:export attendance');
+        $this->middleware('permission:view attendance', ['only' => ['index']]);
+        $this->middleware('permission:export attendance', ['only' => ['export']]);
     }
 
     /**
@@ -33,12 +33,12 @@ class EventAttendanceController extends Controller
 
         $attendanceQuery = EventAttendance::query();
 
-        if (!empty($filters['event_id'])) {
+        if (! empty($filters['event_id'])) {
             $attendanceQuery->where('event_id', $filters['event_id'])
                 // Eager load relasi yang dibutuhkan
                 ->with([
                     'user:id,name,email,avatar',
-                    'user.institutions:id,name' // Ambil data institusi dari user
+                    'user.institutions:id,name', // Ambil data institusi dari user
                 ])
                 ->latest('scanned_at');
         } else {
@@ -57,7 +57,8 @@ class EventAttendanceController extends Controller
         $request->validate(['event_id' => 'required|exists:events,id']);
         $eventId = $request->event_id;
         $event = Event::find($eventId);
-        $fileName = 'kehadiran-' . Str::slug($event->name) . '.xlsx';
+        $fileName = 'kehadiran-'.Str::slug($event->name).'.xlsx';
+
         return Excel::download(new EventAttendanceExport($eventId), $fileName);
     }
 }

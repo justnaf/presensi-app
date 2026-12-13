@@ -9,14 +9,28 @@ const scannerInstance = ref<Html5QrcodeScanner | null>(null);
 const scanError = ref<string | null>(null);
 
 const onScanSuccess = (decodedText: string) => {
-    // Stop the scanner immediately after a successful scan
+    // Only follow same-origin links (the app's own check-in page). A QR code
+    // pointing to an external site must never redirect the user away.
+    let target: URL;
+
+    try {
+        target = new URL(decodedText, window.location.origin);
+    } catch {
+        scanError.value = 'QR Code tidak valid.';
+        return;
+    }
+
+    if (target.origin !== window.location.origin) {
+        scanError.value = 'QR Code tidak valid: tautan mengarah ke situs lain.';
+        return;
+    }
+
+    // Stop the scanner immediately after a valid scan
     if (scannerInstance.value) {
         scannerInstance.value.clear();
     }
 
-    // Redirect the user to the URL from the QR code
-    // The browser will handle the navigation
-    window.location.href = decodedText;
+    window.location.href = target.toString();
 };
 
 const onScanFailure = (error: any) => {

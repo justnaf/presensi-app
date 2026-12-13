@@ -1,9 +1,18 @@
 <script setup lang="ts">
-import PublicLayout from '@/layouts/PublicLayout.vue'; // Gunakan layout publik
+import PublicLayout from '@/layouts/PublicLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import { Splide, SplideSlide, SplideTrack } from '@splidejs/vue-splide';
-import '@splidejs/vue-splide/css'; // Impor CSS Splide
-import { QrCode, Ticket } from 'lucide-vue-next';
+import '@splidejs/vue-splide/css';
+import {
+    ArrowRight,
+    Calendar,
+    CalendarDays,
+    Clock,
+    Compass,
+    QrCode,
+    Sparkles,
+    Ticket,
+} from 'lucide-vue-next';
 
 //================================================================
 // TIPE LOKAL
@@ -47,157 +56,245 @@ const formatEventDate = (startDateStr: string, endDateStr: string): string => {
     const options: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'long', year: 'numeric' };
     const startDate = new Date(startDateStr);
     const endDate = new Date(endDateStr);
-    if (startDate.getTime() === endDate.getTime()) return startDate.toLocaleDateString('id-ID', options);
+    if (startDate.toDateString() === endDate.toDateString()) {
+        return startDate.toLocaleDateString('id-ID', options);
+    }
     return `${startDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })} - ${endDate.toLocaleDateString('id-ID', options)}`;
 };
 </script>
 
 <template>
-    <Head title="Semua Kegiatan" />
+    <Head title="Semua Kegiatan - SINTESA PDM Kota Magelang" />
 
     <PublicLayout>
-        <!-- START: Jumbotron Section -->
-        <div class="relative isolate overflow-hidden bg-gray-500 px-6 py-24 text-center shadow-2xl sm:px-16 sm:py-32 dark:bg-gray-900">
-            <h2 class="mx-auto max-w-2xl text-3xl font-bold tracking-tight text-white sm:text-4xl">Semua Kegiatan</h2>
-            <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-gray-300">
-                Jelajahi semua kegiatan yang sedang berlangsung dan yang akan datang. Temukan acara yang paling menarik bagi Anda.
-            </p>
-            <div
-                class="absolute -top-24 left-1/2 -z-10 h-[50rem] w-[50rem] -translate-x-1/2 [mask-image:radial-gradient(closest-side,white,transparent)]"
-                aria-hidden="true"
-            >
-                <svg viewBox="0 0 1024 1024" class="absolute left-1/2 -translate-x-1/2 -translate-y-1/2">
-                    <circle cx="512" cy="512" r="512" fill="url(#8d958450-c69f-4251-94bc-4e091a323369)" fill-opacity="0.7"></circle>
-                    <defs>
-                        <radialGradient id="8d958450-c69f-4251-94bc-4e091a323369">
-                            <stop stop-color="#7775D6"></stop>
-                            <stop offset="1" stop-color="#E935C1"></stop>
-                        </radialGradient>
-                    </defs>
-                </svg>
+        <!-- START: HERO / HEADER SECTION -->
+        <section class="mesh-gradient-hero relative isolate overflow-hidden py-16 text-center sm:py-24">
+            <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <!-- Pill Badge -->
+                <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs backdrop-blur-md dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-300">
+                    <Compass class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                    <span>Jadwal &amp; Agenda Kegiatan PDM</span>
+                </div>
+
+                <h1 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl dark:text-white">
+                    Eksplorasi Seluruh
+                    <span class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-teal-300 dark:to-emerald-400">
+                        Kegiatan Dakwah
+                    </span>
+                </h1>
+                <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                    Temukan kajian akbar, pelatihan kepemimpinan, rapat kerja, dan musyawarah cabang maupun daerah. Daftarkan diri dan dapatkan e-tiket resmi.
+                </p>
             </div>
-        </div>
-        <!-- END: Jumbotron Section -->
-        <div class="bg-white dark:bg-gray-900">
-            <div class="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
-                <!-- Bagian Sedang Berlangsung -->
+        </section>
+        <!-- END: HERO SECTION -->
+
+        <div class="bg-slate-50/50 py-16 sm:py-24 dark:bg-slate-950/50">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <!-- SECTION 1: Sedang Berlangsung -->
                 <section class="mb-20">
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Sedang Berlangsung</h2>
-                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Ikuti kegiatan yang sedang berjalan saat ini.</p>
+                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="relative flex h-3 w-3">
+                                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                    <span class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
+                                </span>
+                                <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                                    Sedang Berlangsung
+                                </h2>
+                            </div>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                Kegiatan yang sedang aktif saat ini. Anda dapat langsung hadir dan melakukan presensi.
+                            </p>
+                        </div>
+                    </div>
+
                     <div v-if="ongoingEvents.length > 0" class="mt-8">
                         <Splide :options="splideOptions" :has-track="false">
                             <SplideTrack>
                                 <SplideSlide v-for="event in ongoingEvents" :key="event.id">
-                                    <Link :href="route('kegiatan.show', { kegiatan: event.id })" class="group block">
-                                        <div class="relative overflow-hidden rounded-2xl">
+                                    <Link
+                                        :href="route('kegiatan.show', { kegiatan: event.id })"
+                                        class="group block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                                    >
+                                        <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                                             <img
                                                 v-if="event.poster_image"
                                                 :src="`/storage/${event.poster_image}`"
-                                                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                                                :alt="event.name"
+                                                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                             />
-                                            <div
-                                                v-else
-                                                class="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800"
-                                            >
-                                                <img
-                                                    src="https://placehold.co/600x450/e2e8f0/a0aec0?text=Event"
-                                                    class="h-full w-full object-cover opacity-50"
-                                                />
+                                            <div v-else class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-slate-200 to-indigo-100 text-slate-400 dark:from-slate-800 dark:to-slate-900">
+                                                <Calendar class="h-10 w-10 text-slate-400" />
                                             </div>
-                                            <div
-                                                class="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold text-gray-800 backdrop-blur-sm dark:bg-black/50 dark:text-white"
-                                            >
-                                                <Ticket v-if="event.attendance_mode === 'ticketing'" class="h-4 w-4" />
-                                                <QrCode v-else class="h-4 w-4" />
-                                                <span class="capitalize">{{ event.attendance_mode }}</span>
+
+                                            <!-- Mode Badge -->
+                                            <div class="absolute top-3.5 right-3.5">
+                                                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-slate-900/80 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                                                    <Ticket v-if="event.attendance_mode === 'ticketing'" class="h-3.5 w-3.5 text-indigo-400" />
+                                                    <QrCode v-else class="h-3.5 w-3.5 text-teal-400" />
+                                                    <span class="capitalize">{{ event.attendance_mode }}</span>
+                                                </span>
+                                            </div>
+
+                                            <!-- Live Pill -->
+                                            <div class="absolute top-3.5 left-3.5">
+                                                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/90 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-xs">
+                                                    LIVE
+                                                </span>
                                             </div>
                                         </div>
-                                        <h3 class="mt-4 text-lg leading-6 font-semibold text-gray-900 group-hover:text-indigo-600 dark:text-gray-100">
-                                            {{ event.name }}
-                                        </h3>
-                                        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                            {{ formatEventDate(event.start_date, event.end_date) }}
-                                        </p>
+
+                                        <div class="p-5">
+                                            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                                <Clock class="h-3.5 w-3.5 text-indigo-500" />
+                                                <span>{{ formatEventDate(event.start_date, event.end_date) }}</span>
+                                            </div>
+                                            <h3 class="mt-2 text-base font-bold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400 line-clamp-1">
+                                                {{ event.name }}
+                                            </h3>
+                                            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-indigo-600 dark:border-slate-800 dark:text-indigo-400">
+                                                <span>Lihat Detail</span>
+                                                <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                                            </div>
+                                        </div>
                                     </Link>
                                 </SplideSlide>
                             </SplideTrack>
                         </Splide>
                     </div>
-                    <p v-else class="mt-8 text-center text-gray-500">Tidak ada event yang sedang berlangsung.</p>
+                    <div v-else class="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                        Tidak ada kegiatan yang sedang berlangsung saat ini.
+                    </div>
                 </section>
 
-                <!-- Bagian Upcoming Barcode -->
+                <!-- SECTION 2: Kegiatan Terdekat (Barcode/QR) -->
                 <section class="mb-20">
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Kegiatan Terdekat</h2>
-                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Absensi langsung di lokasi dengan memindai QR Code.</p>
+                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <QrCode class="h-6 w-6 text-teal-600 dark:text-teal-400" />
+                                <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                                    Kegiatan Terdekat (Presensi QR Lokasi)
+                                </h2>
+                            </div>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                Absensi langsung di lokasi acara tanpa perlu registrasi tiket terlebih dahulu.
+                            </p>
+                        </div>
+                    </div>
+
                     <div v-if="upcomingBarcodeEvents.length > 0" class="mt-8">
                         <Splide :options="splideOptions">
                             <SplideSlide v-for="event in upcomingBarcodeEvents" :key="event.id">
-                                <Link :href="route('kegiatan.show', { kegiatan: event.id })" class="group block">
-                                    <div class="relative overflow-hidden rounded-2xl">
+                                <Link
+                                    :href="route('kegiatan.show', { kegiatan: event.id })"
+                                    class="group block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                                >
+                                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                                         <img
                                             v-if="event.poster_image"
                                             :src="`/storage/${event.poster_image}`"
-                                            class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                                            :alt="event.name"
+                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                         />
-                                        <div
-                                            v-else
-                                            class="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800"
-                                        >
-                                            <img
-                                                src="https://placehold.co/600x450/e2e8f0/a0aec0?text=Event"
-                                                class="h-full w-full object-cover opacity-50"
-                                            />
+                                        <div v-else class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-slate-200 to-indigo-100 text-slate-400 dark:from-slate-800 dark:to-slate-900">
+                                            <Calendar class="h-10 w-10 text-slate-400" />
+                                        </div>
+
+                                        <div class="absolute top-3.5 right-3.5">
+                                            <span class="inline-flex items-center gap-1.5 rounded-full border border-teal-500/30 bg-teal-500/90 px-3 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-md">
+                                                <QrCode class="h-3.5 w-3.5" />
+                                                <span>Scan Lokasi</span>
+                                            </span>
                                         </div>
                                     </div>
-                                    <h3 class="mt-4 text-lg leading-6 font-semibold text-gray-900 group-hover:text-indigo-600 dark:text-gray-100">
-                                        {{ event.name }}
-                                    </h3>
-                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        {{ formatEventDate(event.start_date, event.end_date) }}
-                                    </p>
+
+                                    <div class="p-5">
+                                        <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                            <Clock class="h-3.5 w-3.5 text-indigo-500" />
+                                            <span>{{ formatEventDate(event.start_date, event.end_date) }}</span>
+                                        </div>
+                                        <h3 class="mt-2 text-base font-bold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400 line-clamp-1">
+                                            {{ event.name }}
+                                        </h3>
+                                        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-indigo-600 dark:border-slate-800 dark:text-indigo-400">
+                                            <span>Lihat Jadwal</span>
+                                            <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                                        </div>
+                                    </div>
                                 </Link>
                             </SplideSlide>
                         </Splide>
                     </div>
-                    <p v-else class="mt-8 text-center text-gray-500">Tidak ada kegiatan barcode yang akan datang.</p>
+                    <div v-else class="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                        Tidak ada agenda scan QR lokasi terdekat saat ini.
+                    </div>
                 </section>
 
-                <!-- Bagian Ticketing -->
+                <!-- SECTION 3: Pendaftaran E-Tiket -->
                 <section>
-                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl dark:text-white">Pesan Tiket Dahulu</h2>
-                    <p class="mt-2 text-lg text-gray-600 dark:text-gray-400">Daftar sekarang dan dapatkan e-tiket Anda.</p>
+                    <div class="flex items-center justify-between border-b border-slate-200/80 pb-4 dark:border-slate-800">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <Ticket class="h-6 w-6 text-indigo-600 dark:text-indigo-400" />
+                                <h2 class="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
+                                    Pendaftaran E-Tiket (Kuota Peserta)
+                                </h2>
+                            </div>
+                            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                                Daftarkan nama Anda sekarang dan dapatkan bukti tiket elektronik untuk check-in.
+                            </p>
+                        </div>
+                    </div>
+
                     <div v-if="upcomingTicketingEvents.length > 0" class="mt-8">
                         <Splide :options="splideOptions">
                             <SplideSlide v-for="event in upcomingTicketingEvents" :key="event.id">
-                                <Link :href="route('kegiatan.show', { kegiatan: event.id })" class="group block">
-                                    <div class="relative overflow-hidden rounded-2xl">
+                                <Link
+                                    :href="route('kegiatan.show', { kegiatan: event.id })"
+                                    class="group block overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                                >
+                                    <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
                                         <img
                                             v-if="event.poster_image"
                                             :src="`/storage/${event.poster_image}`"
-                                            class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+                                            :alt="event.name"
+                                            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                         />
-                                        <div
-                                            v-else
-                                            class="flex aspect-[4/3] w-full items-center justify-center rounded-2xl bg-gray-100 dark:bg-gray-800"
-                                        >
-                                            <img
-                                                src="https://placehold.co/600x450/e2e8f0/a0aec0?text=Event"
-                                                class="h-full w-full object-cover opacity-50"
-                                            />
+                                        <div v-else class="flex h-full w-full items-center justify-center bg-gradient-to-tr from-slate-200 to-indigo-100 text-slate-400 dark:from-slate-800 dark:to-slate-900">
+                                            <Calendar class="h-10 w-10 text-slate-400" />
+                                        </div>
+
+                                        <div class="absolute top-3.5 right-3.5">
+                                            <span class="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-600/90 px-3 py-1 text-xs font-semibold text-white shadow-xs backdrop-blur-md">
+                                                <Ticket class="h-3.5 w-3.5" />
+                                                <span>E-Tiket</span>
+                                            </span>
                                         </div>
                                     </div>
-                                    <h3 class="mt-4 text-lg leading-6 font-semibold text-gray-900 group-hover:text-indigo-600 dark:text-gray-100">
-                                        {{ event.name }}
-                                    </h3>
-                                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                        {{ formatEventDate(event.start_date, event.end_date) }}
-                                    </p>
+
+                                    <div class="p-5">
+                                        <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+                                            <Clock class="h-3.5 w-3.5 text-indigo-500" />
+                                            <span>{{ formatEventDate(event.start_date, event.end_date) }}</span>
+                                        </div>
+                                        <h3 class="mt-2 text-base font-bold text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400 line-clamp-1">
+                                            {{ event.name }}
+                                        </h3>
+                                        <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs font-semibold text-indigo-600 dark:border-slate-800 dark:text-indigo-400">
+                                            <span>Daftar Sekarang</span>
+                                            <ArrowRight class="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+                                        </div>
+                                    </div>
                                 </Link>
                             </SplideSlide>
                         </Splide>
                     </div>
-                    <p v-else class="mt-8 text-center text-gray-500">Tidak ada kegiatan ticketing yang akan datang.</p>
+                    <div v-else class="mt-8 rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                        Belum ada kegiatan ticketing yang membuka pendaftaran saat ini.
+                    </div>
                 </section>
             </div>
         </div>

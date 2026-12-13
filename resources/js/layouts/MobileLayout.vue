@@ -33,7 +33,7 @@ const navigation = computed(() => [
     { name: 'Aktivitas', href: route('activities.index'), icon: ClipboardList, current: page.url.startsWith('/activities') },
     { name: 'Ticket', href: route('histories.my-tickets'), icon: Ticket, current: page.url.startsWith('/histories') },
     { name: 'QR Scanner', href: route('scanner'), icon: QrCode, current: page.url.startsWith('/scanner') },
-    { name: 'Profil', href: '#', icon: User, current: false },
+    { name: 'Profil', href: route('profile.edit'), icon: User, current: page.url.startsWith('/settings') },
 ]);
 </script>
 
@@ -63,7 +63,9 @@ const navigation = computed(() => [
                 </div>
             </div>
             <nav v-if="showHeaderNav" class="mt-4 border-t pt-2 dark:border-gray-700">
-                <Link href="#" class="block rounded-md px-2 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
+                <Link
+                    :href="route('profile.edit')"
+                    class="block rounded-md px-2 py-2 text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-700"
                     >Profil Saya</Link
                 >
                 <Link

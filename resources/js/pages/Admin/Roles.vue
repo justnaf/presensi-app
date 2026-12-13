@@ -7,6 +7,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 import useSweetAlert from '@/composables/useSweetAlert';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { type BreadcrumbItem, FlashProps } from '@/types';
+import { Edit, Plus, Search, Shield, Trash2, X } from 'lucide-vue-next';
 
 //================================================================
 // DEFINISI TIPE LOKAL
@@ -84,9 +85,17 @@ const isUpdating = ref(false);
 const modalTitle = ref('');
 const nameInput = ref<HTMLInputElement | null>(null);
 
+const checkAll = computed({
+    get: () => form.permissions.length === props.permissions.length,
+    set: (val: boolean) => {
+        form.permissions = val ? [...props.permissions] : [];
+    },
+});
+
 const openCreateModal = () => {
     isUpdating.value = false;
     form.reset();
+    form.clearErrors();
     modalTitle.value = 'Tambah Role Baru';
     isModalOpen.value = true;
     nextTick(() => nameInput.value?.focus());
@@ -94,10 +103,11 @@ const openCreateModal = () => {
 
 const openEditModal = (role: Role) => {
     isUpdating.value = true;
+    form.clearErrors();
     form.id = role.id;
     form.name = role.name;
     form.permissions = role.permissions.map((p) => p.name);
-    modalTitle.value = 'Edit Role';
+    modalTitle.value = 'Edit Hak Akses Role';
     isModalOpen.value = true;
     nextTick(() => nameInput.value?.focus());
 };
@@ -108,17 +118,23 @@ const closeModal = () => {
 };
 
 const closeOnEscape = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && isModalOpen.value) closeModal();
+    if (e.key === 'Escape' && isModalOpen.value) {
+        closeModal();
+    }
 };
 
 onMounted(() => document.addEventListener('keydown', closeOnEscape));
 onUnmounted(() => document.removeEventListener('keydown', closeOnEscape));
 
 //----------------------------------------------------------------
-// Aksi CRUD
+// CRUD ACTIONS
 //----------------------------------------------------------------
 const submit = () => {
-    const options = { onSuccess: () => closeModal(), onError: () => nameInput.value?.focus() };
+    const options = {
+        onSuccess: () => closeModal(),
+        onError: () => nameInput.value?.focus(),
+    };
+
     if (isUpdating.value) {
         form.put(route('admin.roles.update', form.id!), options);
     } else {
@@ -128,178 +144,214 @@ const submit = () => {
 
 const handleDelete = (role: Role) => {
     confirmDelete(() => {
-        router.delete(route('admin.roles.destroy', role.id), { preserveScroll: true });
+        router.delete(route('admin.roles.destroy', role.id), {
+            preserveScroll: true,
+        });
     });
 };
 
-const checkAll = computed({
-    get: () => (props.permissions ? form.permissions.length === props.permissions.length : false),
-    set: (value: boolean) => {
-        form.permissions = value ? props.permissions.slice() : [];
-    },
-});
-
-//----------------------------------------------------------------
-// DATA LAIN
-//----------------------------------------------------------------
-const breadcrumbs: BreadcrumbItem[] = [{ title: 'Manajemen Roles', href: route('admin.roles.index') }];
+const breadcrumbs: BreadcrumbItem[] = [
+    { title: 'Dashboard', href: route('admin.dashboard') },
+    { title: 'Manajemen Roles', href: route('admin.roles.index') },
+];
 </script>
 
 <template>
-    <Head title="Roles & Permissions" />
+    <Head title="Manajemen Roles - SINTESA PDM" />
 
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="py-12">
-            <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-                <div class="overflow-hidden bg-white p-6 shadow-sm sm:rounded-lg dark:bg-gray-800">
-                    <!-- Header -->
-                    <div class="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-                        <h2 class="text-2xl font-bold text-gray-800 dark:text-gray-200">Manajemen Roles</h2>
-                        <div class="flex w-full items-center gap-2 sm:w-auto">
+        <div class="flex flex-col gap-6 p-4 sm:p-6 md:p-8">
+            <div class="rounded-3xl border border-slate-200/80 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <!-- Header -->
+                <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                        <h2 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Daftar Hak Akses (Roles)</h2>
+                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            Kelola level peran sistem dan konfigurasi izin akses per pengguna.
+                        </p>
+                    </div>
+
+                    <div class="flex w-full flex-col items-stretch gap-2.5 sm:w-auto sm:flex-row sm:items-center">
+                        <div class="relative w-full sm:w-64">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                                <Search class="h-4 w-4" />
+                            </div>
                             <input
                                 v-model="search"
                                 type="text"
-                                placeholder="Cari role..."
-                                class="block w-full rounded-md border-gray-300 bg-white p-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 sm:w-64 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300 dark:focus:border-indigo-600 dark:focus:ring-indigo-600"
+                                placeholder="Cari nama role..."
+                                class="h-10 w-full rounded-xl border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-800 shadow-2xs transition-colors focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200 dark:focus:bg-slate-900"
                             />
-                            <button
-                                @click="openCreateModal"
-                                type="button"
-                                class="inline-flex items-center rounded-md border border-transparent bg-gray-800 px-4 py-2 text-xs font-semibold tracking-widest text-white uppercase transition duration-150 ease-in-out hover:bg-gray-700 focus:outline-none active:bg-gray-900 dark:bg-gray-200 dark:text-gray-800 dark:hover:bg-white"
+                        </div>
+
+                        <button
+                            @click="openCreateModal"
+                            type="button"
+                            class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all hover:from-indigo-500 hover:to-indigo-600 hover:shadow-md active:scale-95"
+                        >
+                            <Plus class="h-4 w-4" />
+                            <span>Tambah Role</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Table Container -->
+                <div class="mt-6 overflow-x-auto rounded-2xl border border-slate-200/80 shadow-2xs dark:border-slate-800">
+                    <table class="w-full text-left text-xs text-slate-600 dark:text-slate-400">
+                        <thead class="bg-slate-50 text-[11px] font-bold tracking-wider text-slate-700 uppercase dark:bg-slate-800/80 dark:text-slate-300">
+                            <tr>
+                                <th scope="col" class="px-5 py-3.5">Nama Role</th>
+                                <th scope="col" class="px-5 py-3.5">Permissions Terpasang</th>
+                                <th scope="col" class="px-5 py-3.5 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 bg-white dark:divide-slate-800 dark:bg-slate-900">
+                            <tr v-if="roles.data.length === 0">
+                                <td colspan="3" class="px-6 py-10 text-center text-slate-500">
+                                    <Shield class="mx-auto h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                    <p class="mt-2 font-medium">Tidak ada data role ditemukan.</p>
+                                </td>
+                            </tr>
+                            <tr
+                                v-for="role in roles.data"
+                                :key="role.id"
+                                class="transition-colors hover:bg-slate-50/80 dark:hover:bg-slate-800/50"
                             >
-                                Tambah Role
-                            </button>
-                        </div>
-                    </div>
+                                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">
+                                    {{ role.name }}
+                                </td>
+                                <td class="px-5 py-3.5">
+                                    <div class="flex flex-wrap gap-1">
+                                        <span
+                                            v-for="permission in role.permissions"
+                                            :key="permission.name"
+                                            class="rounded-lg border border-indigo-200/60 bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-700 dark:border-indigo-800/60 dark:bg-indigo-950/60 dark:text-indigo-300"
+                                        >
+                                            {{ permission.name }}
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="space-x-2 px-5 py-3.5 text-right whitespace-nowrap">
+                                    <button
+                                        @click="openEditModal(role)"
+                                        class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 hover:text-indigo-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:text-indigo-400"
+                                    >
+                                        <Edit class="h-3.5 w-3.5" />
+                                        <span>Edit</span>
+                                    </button>
+                                    <button
+                                        @click="handleDelete(role)"
+                                        class="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50/50 px-2.5 py-1 text-xs font-semibold text-red-600 shadow-2xs hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/50 dark:text-red-400"
+                                    >
+                                        <Trash2 class="h-3.5 w-3.5" />
+                                        <span>Hapus</span>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                    <!-- Tabel Roles -->
-                    <div class="relative overflow-x-auto shadow-md sm:rounded-lg">
-                        <table class="w-full text-left text-sm text-gray-500 dark:text-gray-400">
-                            <thead class="bg-gray-50 text-xs text-gray-700 uppercase dark:bg-gray-700 dark:text-gray-400">
-                                <tr>
-                                    <th scope="col" class="px-6 py-3">Nama Role</th>
-                                    <th scope="col" class="px-6 py-3">Permissions</th>
-                                    <th scope="col" class="px-6 py-3"><span class="sr-only">Actions</span></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr v-if="roles.data.length === 0">
-                                    <td colspan="3" class="px-6 py-4 text-center">Tidak ada data ditemukan.</td>
-                                </tr>
-                                <tr
-                                    v-for="role in roles.data"
-                                    :key="role.id"
-                                    class="border-b bg-white hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-600"
-                                >
-                                    <td class="px-6 py-4 font-medium text-gray-900 dark:text-white">{{ role.name }}</td>
-                                    <td class="px-6 py-4">
-                                        <div class="flex flex-wrap gap-1">
-                                            <span
-                                                v-for="permission in role.permissions"
-                                                :key="permission.name"
-                                                class="rounded bg-blue-100 px-2 py-1 text-xs font-medium text-blue-800 dark:bg-blue-900 dark:text-blue-300"
-                                            >
-                                                {{ permission.name }}
-                                            </span>
-                                        </div>
-                                    </td>
-                                    <td class="space-x-2 px-6 py-4 text-right">
-                                        <button @click="openEditModal(role)" class="font-medium text-blue-600 hover:underline dark:text-blue-500">
-                                            Edit
-                                        </button>
-                                        <button @click="handleDelete(role)" class="font-medium text-red-600 hover:underline dark:text-red-500">
-                                            Hapus
-                                        </button>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Pagination -->
-                    <div v-if="roles.links.length > 3" class="mt-6">
-                        <div class="-mb-1 flex flex-wrap">
-                            <template v-for="(link, key) in roles.links" :key="key">
-                                <div v-if="!link.url" class="mr-1 mb-1 rounded border px-4 py-3 text-sm text-gray-400" v-html="link.label" />
-                                <Link
-                                    v-else
-                                    class="mr-1 mb-1 rounded border px-4 py-3 text-sm hover:bg-white focus:border-indigo-500 focus:text-indigo-500 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
-                                    :class="{ 'bg-white font-bold dark:bg-gray-700': link.active }"
-                                    :href="link.url"
-                                >
-                                    <span v-html="link.label"
-                                /></Link>
-                            </template>
-                        </div>
-                    </div>
+                <!-- Pagination -->
+                <div v-if="roles.links.length > 3" class="mt-6 flex flex-wrap items-center justify-end gap-1.5">
+                    <template v-for="(link, key) in roles.links" :key="key">
+                        <div
+                            v-if="!link.url"
+                            class="rounded-xl border border-slate-200/60 px-3 py-1.5 text-xs text-slate-400 dark:border-slate-800 dark:text-slate-600"
+                            v-html="link.label"
+                        />
+                        <Link
+                            v-else
+                            class="rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors"
+                            :class="[
+                                link.active
+                                    ? 'border-indigo-600 bg-indigo-600 text-white shadow-xs'
+                                    : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700',
+                            ]"
+                            :href="link.url"
+                        >
+                            <span v-html="link.label" />
+                        </Link>
+                    </template>
                 </div>
             </div>
         </div>
 
-        <!-- Modal Form -->
+        <!-- Modal Form Roles -->
         <teleport to="body">
             <div v-if="isModalOpen" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-                <div @click="closeModal" class="absolute inset-0 bg-gray-900/50"></div>
-                <div class="relative w-full max-w-2xl transform overflow-hidden rounded-lg bg-white shadow-xl transition-all dark:bg-gray-800">
-                    <form @submit.prevent="submit" class="flex h-full flex-col">
-                        <div class="bg-white p-6 dark:bg-gray-800">
-                            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ modalTitle }}</h2>
+                <div @click="closeModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"></div>
+                <div class="relative max-h-[90vh] w-full max-w-xl overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-900">
+                    <form @submit.prevent="submit" class="flex max-h-[90vh] flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-100 p-6 dark:border-slate-800">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">{{ modalTitle }}</h3>
+                            <button @click="closeModal" type="button" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600 dark:hover:bg-slate-800">
+                                <X class="h-5 w-5" />
+                            </button>
                         </div>
-                        <div class="flex-1 space-y-6 overflow-y-auto p-6">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nama Role</label>
+
+                        <div class="flex-1 space-y-5 overflow-y-auto p-6">
+                            <div class="space-y-1.5">
+                                <label for="name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Nama Role</label>
                                 <input
                                     id="name"
                                     ref="nameInput"
                                     v-model="form.name"
                                     type="text"
-                                    class="mt-1 block w-full rounded-md border-gray-300 p-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300"
+                                    placeholder="Contoh: Panitia Event"
+                                    class="h-10.5 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-800 shadow-2xs focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-800 dark:bg-slate-800 dark:text-slate-200"
                                     required
                                 />
-                                <p v-if="form.errors.name" class="mt-2 text-sm text-red-600">{{ form.errors.name }}</p>
+                                <p v-if="form.errors.name" class="text-xs text-red-600 dark:text-red-400">{{ form.errors.name }}</p>
                             </div>
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Permissions</label>
-                                <div class="mt-2 rounded-md border border-gray-200 dark:border-gray-600">
-                                    <div class="border-b border-gray-200 p-2 dark:border-gray-600">
-                                        <label class="flex items-center">
+
+                            <div class="space-y-2">
+                                <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Izin Akses (Permissions)</label>
+                                <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/50">
+                                    <div class="border-b border-slate-200/80 bg-slate-100/70 px-4 py-2.5 dark:border-slate-800 dark:bg-slate-800/60">
+                                        <label class="flex cursor-pointer items-center space-x-2 text-xs font-bold text-slate-700 dark:text-slate-200">
                                             <input
                                                 type="checkbox"
                                                 v-model="checkAll"
-                                                class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                                class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                                             />
-                                            <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">Pilih Semua</span>
+                                            <span>Pilih Semua Izin</span>
                                         </label>
                                     </div>
-                                    <div class="grid grid-cols-2 gap-2 p-4 sm:grid-cols-3">
-                                        <label v-for="permission in permissions" :key="permission" class="flex items-center">
+                                    <div class="grid grid-cols-1 gap-2 p-4 sm:grid-cols-2">
+                                        <label
+                                            v-for="permission in permissions"
+                                            :key="permission"
+                                            class="flex cursor-pointer items-center space-x-2 rounded-lg p-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                                        >
                                             <input
                                                 type="checkbox"
                                                 :value="permission"
                                                 v-model="form.permissions"
-                                                class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500"
+                                                class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
                                             />
-                                            <span class="ml-2 text-sm text-gray-600 dark:text-gray-400">{{ permission }}</span>
+                                            <span>{{ permission }}</span>
                                         </label>
                                     </div>
                                 </div>
-                                <p v-if="form.errors.permissions" class="mt-2 text-sm text-red-600">{{ form.errors.permissions }}</p>
+                                <p v-if="form.errors.permissions" class="text-xs text-red-600 dark:text-red-400">{{ form.errors.permissions }}</p>
                             </div>
                         </div>
-                        <div class="flex justify-end gap-4 bg-gray-50 p-6 dark:bg-gray-800">
+
+                        <div class="flex items-center justify-end gap-3 border-t border-slate-100 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900">
                             <button
                                 type="button"
                                 @click="closeModal"
-                                class="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 dark:border-gray-500 dark:bg-gray-600 dark:text-gray-300"
+                                class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-2xs hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                             >
                                 Batal
                             </button>
                             <button
                                 type="submit"
                                 :disabled="form.processing"
-                                class="inline-flex items-center rounded-md border border-transparent bg-gray-800 px-4 py-2 text-xs font-semibold tracking-widest text-white uppercase transition hover:bg-gray-700 active:bg-gray-900 dark:bg-gray-200 dark:text-gray-800"
+                                class="rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:from-indigo-500 hover:to-indigo-600 disabled:opacity-50"
                             >
-                                {{ isUpdating ? 'Perbarui' : 'Simpan' }}
+                                {{ isUpdating ? 'Perbarui Role' : 'Simpan Role' }}
                             </button>
                         </div>
                     </form>

@@ -8,15 +8,15 @@ import { Link, usePage } from '@inertiajs/vue3';
 const sidebarNavItems: NavItem[] = [
     {
         title: 'Profile',
-        href: '/admin/settings/profile',
+        href: route('profile.edit'),
     },
     {
         title: 'Password',
-        href: '/admin/settings/password',
+        href: route('password.edit'),
     },
     {
         title: 'Appearance',
-        href: '/admin/settings/appearance',
+        href: route('appearance'),
     },
 ];
 

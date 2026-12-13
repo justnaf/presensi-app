@@ -4,11 +4,11 @@ namespace App\Exports;
 
 use App\Models\EventAttendance;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
-use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 
-class EventAttendanceExport implements FromCollection, WithHeadings, WithMapping, ShouldAutoSize
+class EventAttendanceExport implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping
 {
     protected int $eventId;
 
@@ -30,6 +30,8 @@ class EventAttendanceExport implements FromCollection, WithHeadings, WithMapping
             'Waktu Kehadiran',
             'Longitude',
             'Latitude',
+            'Jarak (m)',
+            'Petugas',
         ];
     }
 
@@ -39,14 +41,14 @@ class EventAttendanceExport implements FromCollection, WithHeadings, WithMapping
     public function collection()
     {
         return EventAttendance::where('event_id', $this->eventId)
-            ->with(['event:id,name', 'user.institutions:id,name'])
+            ->with(['event:id,name', 'user.institutions:id,name', 'scannedBy:id,name'])
             ->get();
     }
 
     /**
      * Memetakan data untuk setiap baris di Excel.
      *
-     * @param EventAttendance $attendance
+     * @param  EventAttendance  $attendance
      */
     public function map($attendance): array
     {
@@ -61,6 +63,8 @@ class EventAttendanceExport implements FromCollection, WithHeadings, WithMapping
             $attendance->scanned_at->format('d M Y, H:i:s'),
             $attendance->longitude,
             $attendance->latitude,
+            $attendance->distance_meters,
+            $attendance->scannedBy?->name ?? 'Check-in Mandiri',
         ];
     }
 }

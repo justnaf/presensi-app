@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Admin\Events;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\RedirectsWithFlash;
 use App\Models\Event;
-use App\Models\EventAttendee;
 use App\Models\EventAttendance;
+use App\Models\EventAttendee;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -45,42 +48,65 @@ class ScannerController extends Controller
             'ticket_code' => 'required|string',
         ]);
 
+        if (! in_array($event->status, ['registration', 'ongoing'], true)) {
+            return response()->json([
+                'message' => 'Event ini tidak menerima absensi saat ini.',
+            ], 422);
+        }
+
         $ticketCode = $validated['ticket_code'];
 
-        // 1. Find the ticket for this specific event
-        $attendee = EventAttendee::where('ticket_code', $ticketCode)
-            ->where('event_id', $event->id)
-            ->with('user:id,name')
-            ->first();
+        try {
+            // The transaction + unique constraint guarantee that two concurrent
+            // scans of the same ticket cannot both create an attendance row.
+            $result = DB::transaction(function () use ($event, $ticketCode) {
+                $attendee = EventAttendee::where('ticket_code', $ticketCode)
+                    ->where('event_id', $event->id)
+                    ->with('user:id,name')
+                    ->lockForUpdate()
+                    ->first();
 
-        if (!$attendee) {
-            return response()->json(['message' => 'Tiket tidak valid untuk event ini.'], 404);
-        }
+                if (! $attendee) {
+                    return ['status' => 404, 'message' => 'Tiket tidak valid untuk event ini.'];
+                }
 
-        // 2. Check if this ticket has already been used for attendance
-        $isAlreadyScanned = EventAttendance::where('event_id', $event->id)
-            ->where('attendee_id', $attendee->id)
-            ->exists();
+                $isAlreadyScanned = EventAttendance::where('event_id', $event->id)
+                    ->where('attendee_id', $attendee->id)
+                    ->lockForUpdate()
+                    ->exists();
 
-        if ($isAlreadyScanned) {
+                if ($isAlreadyScanned) {
+                    return [
+                        'status' => 409,
+                        'message' => 'Tiket ini sudah pernah digunakan.',
+                        'attendee_name' => $attendee->user->name,
+                    ];
+                }
+
+                EventAttendance::create([
+                    'event_id' => $event->id,
+                    'user_id' => $attendee->user_id,
+                    'attendee_id' => $attendee->id,
+                    'scanned_by' => Auth::id(),
+                    'scanned_barcode_value' => $ticketCode,
+                    'name' => $attendee->user->name,
+                ]);
+
+                return [
+                    'status' => 200,
+                    'message' => 'Check-in Berhasil!',
+                    'attendee_name' => $attendee->user->name,
+                ];
+            });
+        } catch (UniqueConstraintViolationException $e) {
             return response()->json([
                 'message' => 'Tiket ini sudah pernah digunakan.',
-                'attendee_name' => $attendee->user->name
-            ], 409); // 409 Conflict
+            ], 409);
         }
 
-        // 3. If valid, record the attendance
-        EventAttendance::create([
-            'event_id' => $event->id,
-            'user_id' => $attendee->user_id,
-            'attendee_id' => $attendee->id,
-            'scanned_barcode_value' => $ticketCode, // Save the scanned code
-            'name' => $attendee->user->name,
-        ]);
+        $status = $result['status'];
+        unset($result['status']);
 
-        return response()->json([
-            'message' => 'Check-in Berhasil!',
-            'attendee_name' => $attendee->user->name,
-        ]);
+        return response()->json($result, $status);
     }
 }

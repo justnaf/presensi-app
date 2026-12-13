@@ -139,9 +139,7 @@ const isSubmitDisabled = computed(() => {
                 <div v-if="user && !isGuest" class="rounded-lg bg-indigo-50 p-4 text-center dark:bg-indigo-900/50">
                     <p class="text-sm text-indigo-800 dark:text-indigo-300">Anda akan check-in sebagai:</p>
                     <p class="text-lg font-semibold text-indigo-900 dark:text-indigo-200">{{ user.name }}</p>
-                    <button @click="isGuest = true" class="mt-2 text-xs text-indigo-600 hover:underline dark:text-indigo-400">
-                        Bukan Anda? Check-in sebagai tamu.
-                    </button>
+                    <p class="mt-1 text-xs text-indigo-600 dark:text-indigo-400">Identitas mengikuti akun yang sedang login.</p>
                 </div>
 
                 <form @submit.prevent="submit" class="space-y-6">

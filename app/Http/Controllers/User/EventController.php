@@ -5,7 +5,9 @@ namespace App\Http\Controllers\User;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\Traits\RedirectsWithFlash;
 use App\Models\Event;
+use App\Models\EventAttendance;
 use App\Models\EventAttendee;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +15,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
-use App\Models\EventAttendance;
 
 class EventController extends Controller
 {
@@ -83,7 +84,6 @@ class EventController extends Controller
         ]);
     }
 
-
     /**
      * Mendaftarkan pengguna ke event bertiket.
      */
@@ -110,14 +110,36 @@ class EventController extends Controller
         // 4. Proses Pendaftaran
         try {
             DB::transaction(function () use ($event) {
+                // Lock the event row so concurrent registrations cannot exceed
+                // the quota between the count and the insert.
+                $event = Event::whereKey($event->id)->lockForUpdate()->firstOrFail();
+
+                if ($event->max_attendees > 0) {
+                    $registered = EventAttendee::where('event_id', $event->id)
+                        ->lockForUpdate()
+                        ->count();
+
+                    if ($registered >= $event->max_attendees) {
+                        throw new \RuntimeException('QUOTA_FULL');
+                    }
+                }
+
                 EventAttendee::create([
                     'event_id' => $event->id,
                     'user_id' => Auth::id(),
-                    'ticket_code' => 'EVT' . $event->id . 'U' . Auth::id() . '-' . strtoupper(Str::random(12)),
+                    'ticket_code' => 'EVT'.$event->id.'U'.Auth::id().'-'.strtoupper(Str::random(12)),
                 ]);
             });
 
-            return $this->redirectSuccess('acitivities.index', 'Pendaftaran berhasil! Tiket Anda sudah diterbitkan.', ['event' => $event->id]);
+            return $this->redirectSuccess('activities.index', 'Pendaftaran berhasil! Tiket Anda sudah diterbitkan.', ['event' => $event->id]);
+        } catch (UniqueConstraintViolationException $e) {
+            return $this->redirectBackWithError('Anda sudah terdaftar di event ini.');
+        } catch (\RuntimeException $e) {
+            if ($e->getMessage() === 'QUOTA_FULL') {
+                return $this->redirectBackWithError('Mohon maaf, kuota untuk event ini sudah penuh.');
+            }
+
+            return $this->redirectError($e, 'Terjadi kesalahan saat pendaftaran. Silakan coba lagi.');
         } catch (\Exception $e) {
             return $this->redirectError($e, 'Terjadi kesalahan saat pendaftaran. Silakan coba lagi.');
         }

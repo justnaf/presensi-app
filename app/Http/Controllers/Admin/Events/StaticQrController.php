@@ -37,7 +37,7 @@ class StaticQrController extends Controller
             ->get();
 
         $selectedEvent = null;
-        if (!empty($filters['event_id'])) {
+        if (! empty($filters['event_id'])) {
             // Jika event dipilih, muat event tersebut beserta QR statisnya
             $selectedEvent = Event::with('staticQrs')->find($filters['event_id']);
         }
@@ -56,6 +56,7 @@ class StaticQrController extends Controller
     {
         $validated = $request->validate([
             'label' => 'required|string|max:255',
+            'expires_at' => 'nullable|date|after:now',
         ]);
 
         try {
@@ -63,11 +64,27 @@ class StaticQrController extends Controller
                 'event_id' => $event->id,
                 'label' => $validated['label'],
                 'code' => Str::uuid()->toString(),
+                'expires_at' => $validated['expires_at'] ?? null,
             ]);
+
             // Redirect kembali ke halaman yang sama dengan event_id yang sudah dipilih
             return back()->with('success', 'QR Code statis berhasil dibuat.');
         } catch (\Exception $e) {
             return $this->redirectError($e, 'Gagal membuat QR Code.');
+        }
+    }
+
+    /**
+     * Rotate the code of an existing static QR so old prints become invalid.
+     */
+    public function regenerate(EventStaticQr $staticQr): RedirectResponse
+    {
+        try {
+            $staticQr->update(['code' => Str::uuid()->toString()]);
+
+            return back()->with('success', 'Kode QR berhasil dirotasi. QR Code lama tidak berlaku lagi.');
+        } catch (\Exception $e) {
+            return $this->redirectError($e, 'Gagal merotasi QR Code.');
         }
     }
 
@@ -78,6 +95,7 @@ class StaticQrController extends Controller
     {
         try {
             $staticQr->delete();
+
             return back()->with('success', 'QR Code berhasil dihapus.');
         } catch (\Exception $e) {
             return $this->redirectError($e, 'Gagal menghapus QR Code.');
