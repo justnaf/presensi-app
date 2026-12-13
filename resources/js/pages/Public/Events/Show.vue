@@ -162,9 +162,6 @@ onMounted(() => initMap());
         <meta name="twitter:card" content="summary_large_image" />
     </Head>
     <PublicLayout>
-        <!-- START: Jumbotron Section -->
-        <div class="bg-canvas0 relative isolate overflow-hidden px-6 py-14 text-center shadow-sm sm:px-16 sm:py-12 dark:bg-surface"></div>
-        <!-- END: Jumbotron Section -->
         <div class="bg-canvas dark:bg-canvas">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 gap-12 lg:grid-cols-3">
