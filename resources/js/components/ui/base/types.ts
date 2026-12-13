@@ -13,7 +13,7 @@ export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'dan
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /** Semantic colour of a {@link BaseBadge}. */
-export type BadgeVariant = 'primary' | 'institutional' | 'gold' | 'neutral' | 'warning' | 'danger';
+export type BadgeVariant = 'primary' | 'institutional' | 'gold' | 'orange' | 'neutral' | 'warning' | 'danger';
 
 /** Internal padding of a {@link BaseCard}. */
 export type CardPadding = 'none' | 'sm' | 'md' | 'lg';

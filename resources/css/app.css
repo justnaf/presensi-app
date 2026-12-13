@@ -97,6 +97,9 @@
     --color-gold: var(--gold);
     --color-gold-surface: var(--gold-surface);
     --color-gold-ink: var(--gold-ink);
+    --color-orange: var(--orange);
+    --color-orange-surface: var(--orange-surface);
+    --color-orange-ink: var(--orange-ink);
 }
 
 /*
@@ -207,17 +210,20 @@
 /* Light — 60% white/neutral, 30% green+institutional, 10% accent. */
 :root {
     --surface: #ffffff;
-    --canvas: #f8fafc;
-    --line: #e2e8f0;
-    --brand: #005a2b;
-    --institutional: #2c368b;
-    --tint: rgb(4 165 79 / 0.08);
-    --body: #334155;
-    --accent-green: #04a54f;
-    --accent-green-hover: #038b42;
-    --gold: #fdb813;
-    --gold-surface: rgb(253 184 19 / 0.14);
-    --gold-ink: #92400e;
+    --canvas: #f9f9f9;
+    --line: #e5e5e5;
+    --brand: #007a38;
+    --institutional: #1b3a7c;
+    --tint: #eef9f2;
+    --body: #444444;
+    --accent-green: #009c48;
+    --accent-green-hover: #007a38;
+    --gold: #ffeb3b;
+    --gold-surface: rgb(255 235 59 / 0.18);
+    --gold-ink: #6f4e00;
+    --orange: #ff6b00;
+    --orange-surface: rgb(255 107 0 / 0.1);
+    --orange-ink: #b34700;
 
     --background: var(--canvas);
     --foreground: var(--body);
@@ -227,22 +233,22 @@
     --popover-foreground: var(--body);
     --primary: var(--accent-green);
     --primary-foreground: #ffffff;
-    --secondary: #f1f5f9;
+    --secondary: #f4f4f4;
     --secondary-foreground: var(--body);
-    --muted: #f1f5f9;
-    --muted-foreground: #64748b;
+    --muted: #f4f4f4;
+    --muted-foreground: #777777;
     --accent: var(--tint);
     --accent-foreground: var(--brand);
-    --destructive: #dc2626;
+    --destructive: #d32f2f;
     --destructive-foreground: #ffffff;
     --border: var(--line);
     --input: var(--line);
     --ring: var(--institutional);
-    --chart-1: #04a54f;
-    --chart-2: #2c368b;
-    --chart-3: #005a2b;
-    --chart-4: #fdb813;
-    --chart-5: #64748b;
+    --chart-1: #009c48;
+    --chart-2: #1b3a7c;
+    --chart-3: #007a38;
+    --chart-4: #ff6b00;
+    --chart-5: #777777;
     --radius: 0.625rem;
     --sidebar-background: var(--surface);
     --sidebar-foreground: var(--body);
@@ -257,18 +263,21 @@
 
 /* Dark — green/blue-tinted neutrals with accessible brand tints. */
 .dark {
-    --surface: #111a16;
-    --canvas: #0b1210;
-    --line: #1f2b25;
-    --brand: #6ee7a8;
-    --institutional: #8b94ee;
-    --tint: rgb(4 165 79 / 0.16);
-    --body: #e2e8f0;
-    --accent-green: #04a54f;
-    --accent-green-hover: #038b42;
-    --gold: #fdb813;
-    --gold-surface: rgb(253 184 19 / 0.16);
-    --gold-ink: #fcd34d;
+    --surface: #112033;
+    --canvas: #0b1626;
+    --line: #1e3350;
+    --brand: #7ee2a8;
+    --institutional: #9db4ff;
+    --tint: rgb(0 156 72 / 0.18);
+    --body: #e4e7ec;
+    --accent-green: #009c48;
+    --accent-green-hover: #007a38;
+    --gold: #ffeb3b;
+    --gold-surface: rgb(255 235 59 / 0.16);
+    --gold-ink: #ffe066;
+    --orange: #ff8534;
+    --orange-surface: rgb(255 107 0 / 0.16);
+    --orange-ink: #ffb27a;
 
     --background: var(--canvas);
     --foreground: var(--body);
@@ -278,10 +287,10 @@
     --popover-foreground: var(--body);
     --primary: var(--accent-green);
     --primary-foreground: #ffffff;
-    --secondary: #182420;
+    --secondary: #17283d;
     --secondary-foreground: var(--body);
-    --muted: #182420;
-    --muted-foreground: #94a3b8;
+    --muted: #17283d;
+    --muted-foreground: #9aa8ba;
     --accent: var(--tint);
     --accent-foreground: var(--brand);
     --destructive: #f87171;
@@ -289,11 +298,11 @@
     --border: var(--line);
     --input: var(--line);
     --ring: var(--institutional);
-    --chart-1: #04a54f;
-    --chart-2: #8b94ee;
-    --chart-3: #6ee7a8;
-    --chart-4: #fdb813;
-    --chart-5: #94a3b8;
+    --chart-1: #009c48;
+    --chart-2: #9db4ff;
+    --chart-3: #7ee2a8;
+    --chart-4: #ff6b00;
+    --chart-5: #9aa8ba;
     --sidebar-background: var(--surface);
     --sidebar-foreground: var(--body);
     --sidebar-primary: var(--accent-green);

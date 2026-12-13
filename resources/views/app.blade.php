@@ -22,15 +22,15 @@
         {{-- Paint the canvas before the bundle loads to avoid a flash/shift. --}}
         <style>
             html {
-                background-color: #f8fafc;
+                background-color: #f9f9f9;
             }
 
             html.dark {
-                background-color: #0b1210;
+                background-color: #0b1626;
             }
 
             html.dark #app-splash {
-                background-color: #0b1210 !important;
+                background-color: #0b1626 !important;
             }
         </style>
 
@@ -67,7 +67,7 @@
                 justify-content: center;
                 flex-direction: column;
                 gap: 0.75rem;
-                background: #f8fafc;
+                background: #f9f9f9;
                 font-family: ui-sans-serif, system-ui, sans-serif;
             "
         >
@@ -76,7 +76,7 @@
                     width: 44px;
                     height: 44px;
                     border-radius: 12px;
-                    background: #005a2b;
+                    background: #1b3a7c;
                     display: flex;
                     align-items: center;
                     justify-content: center;
@@ -87,7 +87,7 @@
             >
                 S
             </div>
-            <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b">
+            <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #777777">
                 Presensi PDM
             </p>
         </div>

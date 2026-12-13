@@ -63,8 +63,8 @@ const statusBadge = computed(() => (status: EventStatus) => {
         default:
             return {
                 text: 'Pendaftaran Dibuka',
-                class: 'bg-institutional/15 text-institutional dark:text-brand border-institutional/30',
-                dotClass: 'bg-institutional',
+                class: 'bg-orange-surface text-orange-ink border-orange/30',
+                dotClass: 'bg-orange',
             };
     }
 });

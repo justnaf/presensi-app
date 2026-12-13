@@ -22,7 +22,7 @@ createInertiaApp({
         document.getElementById('app-splash')?.remove();
     },
     progress: {
-        color: '#04A54F',
+        color: '#009C48',
     },
 });
 
