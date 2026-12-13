@@ -13,9 +13,24 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\PublicController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\EventController as UserEventController;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'welcome'])->name('home');
+Route::get('/health', function () {
+    try {
+        DB::select('select 1');
+    } catch (Throwable $e) {
+        report($e);
+
+        return response()->json(['status' => 'error'], 503);
+    }
+
+    return response()->json([
+        'status' => 'ok',
+        'time' => now()->toIso8601String(),
+    ]);
+})->name('health');
 Route::get('/tentang-kami', [PublicController::class, 'about'])->name('tentang.kami');
 Route::get('/kegiatan', [PublicController::class, 'indexActivities'])->name('kegiatan');
 Route::get('/kegiatan/{kegiatan}', [PublicController::class, 'showActivities'])->name('kegiatan.show');

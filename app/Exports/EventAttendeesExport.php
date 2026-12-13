@@ -3,11 +3,13 @@
 namespace App\Exports;
 
 use App\Models\EventAttendee;
-use Maatwebsite\Excel\Concerns\FromCollection;
+use Illuminate\Database\Eloquent\Builder;
+use Maatwebsite\Excel\Concerns\FromQuery;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class EventAttendeesExport implements FromCollection, WithHeadings, WithMapping
+class EventAttendeesExport implements FromQuery, WithChunkReading, WithHeadings, WithMapping
 {
     protected int $eventId;
 
@@ -17,6 +19,17 @@ class EventAttendeesExport implements FromCollection, WithHeadings, WithMapping
     public function __construct(int $eventId)
     {
         $this->eventId = $eventId;
+    }
+
+    /**
+     * Query the data lazily so large attendee lists are not loaded at once.
+     */
+    public function query(): Builder
+    {
+        return EventAttendee::query()
+            ->where('event_id', $this->eventId)
+            ->with('user:id,name')
+            ->orderBy('id');
     }
 
     /**
@@ -32,20 +45,9 @@ class EventAttendeesExport implements FromCollection, WithHeadings, WithMapping
     }
 
     /**
-     * Mengambil data peserta dari database.
-     */
-    public function collection()
-    {
-        return EventAttendee::where('event_id', $this->eventId)
-            ->with('user:id,name') // Eager load untuk efisiensi
-            ->select('id', 'user_id', 'ticket_code', 'registered_at')
-            ->get();
-    }
-
-    /**
      * Memetakan setiap baris data ke format yang diinginkan.
      *
-     * @param EventAttendee $attendee
+     * @param  EventAttendee  $attendee
      */
     public function map($attendee): array
     {
@@ -55,5 +57,10 @@ class EventAttendeesExport implements FromCollection, WithHeadings, WithMapping
             // Format tanggal agar mudah dibaca di Excel
             $attendee->registered_at->format('d-m-Y H:i:s'),
         ];
+    }
+
+    public function chunkSize(): int
+    {
+        return 500;
     }
 }

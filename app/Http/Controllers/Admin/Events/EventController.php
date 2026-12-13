@@ -74,7 +74,7 @@ class EventController extends Controller
         try {
             DB::transaction(function () use ($eventData, $rundownsData) {
                 $event = Event::create($eventData);
-                if (!empty($rundownsData)) {
+                if (! empty($rundownsData)) {
                     $event->rundowns()->createMany($rundownsData);
                 }
             });
@@ -82,13 +82,14 @@ class EventController extends Controller
             if (isset($eventData['poster_image'])) {
                 Storage::disk('public')->delete($eventData['poster_image']);
             }
+
             // `return` di sini akan menghentikan eksekusi dan mengirim respons error
             return $this->redirectError($e, 'Failed to create event.');
         }
 
         // FIX: Pindahkan redirect sukses ke sini, di luar blok try...catch.
         // Baris ini hanya akan tercapai jika transaksi berhasil.
-        return $this->redirectSuccess('admin.events.index',  "Event created successfully.");
+        return $this->redirectSuccess('admin.events.index', 'Event created successfully.');
     }
 
     /**
@@ -123,11 +124,12 @@ class EventController extends Controller
                     'title' => $rundown->title,
                     'description' => $rundown->description,
                     // Format to YYYY-MM-DDTHH:mm for <input type="datetime-local">
-                    'start_time' => $rundown->start_time->format('Y-m-d\TH:i'),
-                    'end_time' => $rundown->end_time->format('Y-m-d\TH:i'),
+                    'start_time' => $rundown->start_time?->format('Y-m-d\TH:i'),
+                    'end_time' => $rundown->end_time?->format('Y-m-d\TH:i'),
                 ];
             }),
         ];
+
         return Inertia::render('Admin/Events/Event/CreateEdit', [
             'event' => $eventDataForForm,
             'categories' => EventCategory::all(['id', 'name']),
@@ -154,7 +156,7 @@ class EventController extends Controller
             DB::transaction(function () use ($event, $eventData, $rundownsData) {
                 $event->update($eventData);
                 $event->rundowns()->delete();
-                if (!empty($rundownsData)) {
+                if (! empty($rundownsData)) {
                     $event->rundowns()->createMany($rundownsData);
                 }
             });
@@ -163,7 +165,7 @@ class EventController extends Controller
         }
 
         // FIX: Pindahkan redirect sukses ke sini.
-        return $this->redirectSuccess('admin.events.index',  'Event updated successfully.');
+        return $this->redirectSuccess('admin.events.index', 'Event updated successfully.');
     }
 
     /**
@@ -176,6 +178,7 @@ class EventController extends Controller
                 Storage::disk('public')->delete($event->poster_image);
             }
             $event->delete();
+
             return $this->redirectSuccess('admin.events.index', 'Event deleted successfully.');
         } catch (\Exception $e) {
             return $this->redirectError($e, 'Failed to delete event.');
@@ -185,7 +188,7 @@ class EventController extends Controller
     /**
      * Update only the status of a specific event.
      */
-    public function updateStatus(Request $request, Event $event): \Illuminate\Http\RedirectResponse
+    public function updateStatus(Request $request, Event $event): RedirectResponse
     {
         $validated = $request->validate([
             'status' => 'required|in:draft,registration,ongoing,completed',
@@ -193,6 +196,7 @@ class EventController extends Controller
 
         try {
             $event->update(['status' => $validated['status']]);
+
             return back()->with('success', 'Status event berhasil diperbarui.');
         } catch (\Exception $e) {
             return $this->redirectError($e, 'Gagal memperbarui status event.');

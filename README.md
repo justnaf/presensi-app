@@ -134,3 +134,54 @@ Sekarang, aplikasi Anda seharusnya sudah bisa diakses di `http://127.0.0.1:8000`
 
 
 
+
+---
+
+## Operasional
+
+### Menjalankan untuk pengembangan
+
+```bash
+composer run dev
+```
+
+Perintah ini menjalankan server Laravel (`--host=0.0.0.0`), queue listener, log viewer (Pail), dan Vite sekaligus. Server dapat diakses dari perangkat lain di jaringan yang sama melalui `http://<IP-komputer>:8000`.
+
+### Check-in QR dari HP peserta
+
+1. Pastikan HP dan komputer berada di jaringan yang sama.
+2. Jalankan server seperti di atas, lalu buka aplikasi admin dari komputer menggunakan **IP LAN**, mis. `http://192.168.1.10:8000` (bukan `localhost`), agar QR yang dicetak mengarah ke alamat yang bisa dijangkau HP.
+3. QR dibuat dari origin yang sedang dibuka, jadi tidak bergantung pada `APP_URL`.
+4. Untuk pemakaian di lapangan, gunakan aset hasil build (`npm run build`), bukan Vite dev server, karena HMR tidak dapat diakses dari HP.
+5. Atur radius check-in lewat `ATTENDANCE_RADIUS_METERS` (default 200 meter).
+
+### Checklist deploy produksi
+
+```bash
+# .env
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://domain-anda.com
+APP_TIMEZONE=Asia/Jakarta
+SESSION_SECURE_COOKIE=true
+SEED_ADMIN_PASSWORD=<password-kuat>
+
+php artisan migrate --force
+php artisan db:seed --force        # hanya jika database masih kosong
+php artisan storage:link
+npm ci && npm run build            # build juga membersihkan public/hot
+php artisan optimize               # config + route + view cache
+```
+
+- Jalankan queue worker: `php artisan queue:work --tries=3`.
+- Jadwalkan cron `* * * * * php /path/artisan schedule:run` bila memakai scheduler.
+- Folder `storage/` dan `bootstrap/cache/` harus writable oleh web server.
+- `public/build` tidak lagi dilacak git; selalu jalankan build saat deploy.
+
+### Pemantauan & pemeliharaan
+
+- Health check: `GET /health` (200 = aplikasi + database OK, 503 = database bermasalah).
+- Log aplikasi: `storage/logs/laravel.log`, atau `php artisan pail` saat pengembangan.
+- Backup database SQLite: salin `database/database.sqlite` saat aplikasi berhenti, atau gunakan `sqlite3 database/database.sqlite ".backup backup.sqlite"`. Untuk event besar dengan banyak check-in bersamaan, gunakan MySQL/MariaDB.
+- Rate limit bawaan: check-in 20/menit, scan tiket 120/menit, registrasi 10/menit.
+- Membersihkan cache setelah deploy: `php artisan optimize:clear`.

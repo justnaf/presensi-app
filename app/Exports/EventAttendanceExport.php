@@ -3,18 +3,31 @@
 namespace App\Exports;
 
 use App\Models\EventAttendance;
-use Maatwebsite\Excel\Concerns\FromCollection;
+use Illuminate\Database\Eloquent\Builder;
+use Maatwebsite\Excel\Concerns\FromQuery;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
+use Maatwebsite\Excel\Concerns\WithChunkReading;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
 
-class EventAttendanceExport implements FromCollection, ShouldAutoSize, WithHeadings, WithMapping
+class EventAttendanceExport implements FromQuery, ShouldAutoSize, WithChunkReading, WithHeadings, WithMapping
 {
     protected int $eventId;
 
     public function __construct(int $eventId)
     {
         $this->eventId = $eventId;
+    }
+
+    /**
+     * Query the data lazily so large attendance lists are not loaded at once.
+     */
+    public function query(): Builder
+    {
+        return EventAttendance::query()
+            ->where('event_id', $this->eventId)
+            ->with(['event:id,name', 'user.institutions:id,name', 'scannedBy:id,name'])
+            ->orderBy('id');
     }
 
     /**
@@ -33,16 +46,6 @@ class EventAttendanceExport implements FromCollection, ShouldAutoSize, WithHeadi
             'Jarak (m)',
             'Petugas',
         ];
-    }
-
-    /**
-     * Mengambil data dari database dengan relasi yang diperlukan.
-     */
-    public function collection()
-    {
-        return EventAttendance::where('event_id', $this->eventId)
-            ->with(['event:id,name', 'user.institutions:id,name', 'scannedBy:id,name'])
-            ->get();
     }
 
     /**
@@ -66,5 +69,10 @@ class EventAttendanceExport implements FromCollection, ShouldAutoSize, WithHeadi
             $attendance->distance_meters,
             $attendance->scannedBy?->name ?? 'Check-in Mandiri',
         ];
+    }
+
+    public function chunkSize(): int
+    {
+        return 500;
     }
 }

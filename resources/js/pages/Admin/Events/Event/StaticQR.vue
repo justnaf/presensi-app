@@ -42,6 +42,10 @@ const form = useForm({ label: '', expires_at: '' });
 const escapeHtml = (value: string): string =>
     value.replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] as string);
 
+// Build the check-in URL from the current origin instead of APP_URL so printed
+// QR codes work when the app is opened through a LAN IP or another domain.
+const checkInUrl = (qr: StaticQr): string => new URL(route('public.checkin.form', { code: qr.code }, false), window.location.origin).toString();
+
 //----------------------------------------------------------------
 // FUNGSI
 //----------------------------------------------------------------
@@ -55,7 +59,7 @@ const submitNewQr = () => {
 
 const generateQr = (qr: StaticQr) => {
     const canvas = document.getElementById(`qr-canvas-${qr.id}`);
-    const url = route('public.checkin.form', { code: qr.code });
+    const url = checkInUrl(qr);
     if (canvas) {
         QRCode.toCanvas(canvas, url, { width: 150, margin: 1, color: { dark: '#111827', light: '#FFFFFF' } });
     }
@@ -92,7 +96,7 @@ const formatExpiry = (qr: StaticQr): string => {
 };
 
 const printQrCode = async (qr: StaticQr, event: EventInfo) => {
-    const qrCodeUrl = await QRCode.toDataURL(route('public.checkin.form', { code: qr.code }), {
+    const qrCodeUrl = await QRCode.toDataURL(checkInUrl(qr), {
         width: 380,
         margin: 2,
         errorCorrectionLevel: 'H',
@@ -123,7 +127,7 @@ const printAllQrCodes = async (qrs: StaticQr[], event: EventInfo) => {
 
     // Generate all QR code data URLs in parallel for better performance
     const qrCodePromises = qrs.map((qr) =>
-        QRCode.toDataURL(route('public.checkin.form', { code: qr.code }), {
+        QRCode.toDataURL(checkInUrl(qr), {
             width: 380,
             margin: 2,
             errorCorrectionLevel: 'H',
