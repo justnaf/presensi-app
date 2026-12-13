@@ -4,21 +4,7 @@ import { useAppearance } from '@/composables/useAppearance';
 import useSweetAlert from '@/composables/useSweetAlert';
 import { type FlashProps } from '@/types';
 import { Link, usePage } from '@inertiajs/vue3';
-import {
-    ArrowRight,
-    Compass,
-    Info,
-    Mail,
-    MapPin,
-    Menu,
-    Monitor,
-    Moon,
-    Phone,
-    QrCode,
-    Sparkles,
-    Sun,
-    X,
-} from 'lucide-vue-next';
+import { ArrowRight, Compass, Info, Mail, MapPin, Menu, Monitor, Moon, Phone, QrCode, Sparkles, Sun, X } from 'lucide-vue-next';
 import { computed, ref, watchEffect } from 'vue';
 
 // State for mobile menu
@@ -79,9 +65,9 @@ const navigationItems = computed(() => [
 </script>
 
 <template>
-    <div class="flex min-h-screen flex-col bg-slate-50 font-sans text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <div class="flex min-h-screen flex-col bg-canvas font-sans text-brand transition-colors duration-200 dark:bg-canvas dark:text-foreground">
         <!-- Sticky Glass Header & Navbar -->
-        <header class="glass-header sticky top-0 z-40 border-b border-slate-200/70 shadow-xs transition-colors dark:border-slate-800/80">
+        <header class="glass-header sticky top-0 z-40 border-b border-line/70 shadow-xs transition-colors dark:border-line/80">
             <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Global">
                 <!-- Brand Logo -->
                 <div class="flex items-center gap-3 lg:flex-1">
@@ -94,7 +80,7 @@ const navigationItems = computed(() => [
                 <div class="flex items-center gap-2 lg:hidden">
                     <button
                         @click="cycleTheme"
-                        class="flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/80 p-2 text-xs font-medium text-slate-700 shadow-xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800"
+                        class="flex items-center gap-1.5 rounded-full border border-line bg-surface/80 p-2 text-xs font-medium text-body shadow-xs transition-colors hover:bg-secondary dark:border-line dark:bg-surface/80 dark:text-muted-foreground dark:hover:bg-secondary"
                         :title="`Mode saat ini: ${currentTheme.label}`"
                         aria-label="Ganti Tema"
                     >
@@ -103,7 +89,7 @@ const navigationItems = computed(() => [
                     <button
                         type="button"
                         @click="isMobileMenuOpen = true"
-                        class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white/80 p-2 text-slate-700 shadow-xs hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:bg-slate-800"
+                        class="inline-flex items-center justify-center rounded-[10px] border border-line bg-surface/80 p-2 text-body shadow-xs hover:bg-secondary dark:border-line dark:bg-surface/80 dark:text-muted-foreground dark:hover:bg-secondary"
                     >
                         <span class="sr-only">Buka menu navigasi</span>
                         <Menu class="h-5 w-5" />
@@ -115,17 +101,17 @@ const navigationItems = computed(() => [
                     <template v-for="item in navigationItems" :key="item.title">
                         <Link
                             :href="item.href"
-                            class="relative rounded-full px-4 py-2 text-sm font-medium transition-all duration-200"
+                            class="ui-transition relative rounded-full px-4 py-2 text-sm font-medium duration-200"
                             :class="[
                                 item.current
-                                    ? 'bg-indigo-50 font-semibold text-indigo-600 shadow-xs dark:bg-indigo-950/60 dark:text-indigo-400'
-                                    : 'text-slate-600 hover:bg-slate-100/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/60 dark:hover:text-white',
+                                    ? 'bg-tint font-semibold text-brand shadow-xs'
+                                    : 'text-body hover:bg-secondary/80 hover:text-brand dark:text-muted-foreground dark:hover:bg-secondary/60 dark:hover:text-white',
                             ]"
                         >
                             {{ item.title }}
                             <span
                                 v-if="item.current"
-                                class="absolute bottom-1.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-indigo-600 dark:bg-indigo-400"
+                                class="absolute bottom-1.5 left-1/2 h-1 w-4 -translate-x-1/2 rounded-full bg-accent-green"
                             ></span>
                         </Link>
                     </template>
@@ -136,9 +122,9 @@ const navigationItems = computed(() => [
                     <!-- Theme Selector Button -->
                     <button
                         @click="cycleTheme"
-                        class="flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition-all hover:border-slate-300 hover:bg-slate-100 focus:outline-none dark:border-slate-800 dark:bg-slate-900/90 dark:text-slate-300 dark:hover:border-slate-700 dark:hover:bg-slate-800"
+                        class="ui-transition flex items-center gap-2 rounded-full border border-line bg-surface/90 px-3 py-1.5 text-xs font-medium text-body shadow-xs hover:border-line hover:bg-secondary focus:outline-none dark:border-line dark:bg-surface/90 dark:text-muted-foreground dark:hover:border-line dark:hover:bg-secondary"
                     >
-                        <component :is="currentTheme.Icon" class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                        <component :is="currentTheme.Icon" class="h-4 w-4 text-institutional dark:text-institutional" />
                         <span>{{ currentTheme.label }}</span>
                     </button>
 
@@ -146,7 +132,7 @@ const navigationItems = computed(() => [
                     <template v-if="$page.props.auth.user">
                         <Link
                             :href="route('dashboard')"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:from-indigo-500 hover:to-indigo-600 hover:shadow-md hover:shadow-indigo-500/20 active:scale-95"
+                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md hover:shadow-brand/20"
                         >
                             <span>Dashboard</span>
                             <ArrowRight class="h-3.5 w-3.5" />
@@ -155,13 +141,13 @@ const navigationItems = computed(() => [
                     <template v-else>
                         <Link
                             :href="route('login')"
-                            class="rounded-full px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                            class="rounded-full px-4 py-2 text-xs font-semibold text-body transition-colors hover:bg-secondary hover:text-brand dark:text-muted-foreground dark:hover:bg-secondary dark:hover:text-white"
                         >
                             Masuk
                         </Link>
                         <Link
                             :href="route('register')"
-                            class="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-indigo-600 to-indigo-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-all hover:from-indigo-500 hover:to-indigo-600 hover:shadow-md hover:shadow-indigo-500/20 active:scale-95"
+                            class="ui-transition ui-press inline-flex items-center gap-1.5 rounded-full bg-accent-green px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-accent-green-hover hover:shadow-md hover:shadow-brand/20"
                         >
                             <span>Daftar Akun</span>
                             <ArrowRight class="h-3.5 w-3.5" />
@@ -172,18 +158,18 @@ const navigationItems = computed(() => [
 
             <!-- Mobile Slide-Over Menu -->
             <div class="lg:hidden" v-if="isMobileMenuOpen">
-                <div class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm transition-opacity" @click="isMobileMenuOpen = false"></div>
+                <div class="fixed inset-0 z-40 bg-surface/50 backdrop-blur-sm transition-opacity" @click="isMobileMenuOpen = false"></div>
                 <div
-                    class="fixed inset-y-0 right-0 z-50 w-full max-w-xs overflow-y-auto border-l border-slate-200 bg-white p-6 shadow-2xl transition-all dark:border-slate-800 dark:bg-slate-950"
+                    class="ui-transition fixed inset-y-0 right-0 z-50 w-full max-w-xs overflow-y-auto border-l border-line bg-surface p-6 shadow-2xl dark:border-line dark:bg-canvas"
                 >
-                    <div class="flex items-center justify-between border-b border-slate-100 pb-4 dark:border-slate-800">
+                    <div class="flex items-center justify-between border-b border-line pb-4 dark:border-line">
                         <Link href="/" class="flex items-center" @click="isMobileMenuOpen = false">
                             <AppLogo />
                         </Link>
                         <button
                             type="button"
                             @click="isMobileMenuOpen = false"
-                            class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
+                            class="rounded-lg p-2 text-muted-foreground hover:bg-secondary dark:text-muted-foreground dark:hover:bg-secondary"
                         >
                             <span class="sr-only">Tutup menu</span>
                             <X class="h-5 w-5" />
@@ -196,26 +182,24 @@ const navigationItems = computed(() => [
                             :key="item.title"
                             :href="item.href"
                             @click="isMobileMenuOpen = false"
-                            class="flex items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition-colors"
+                            class="flex items-center justify-between rounded-[10px] px-4 py-3 text-sm font-semibold transition-colors"
                             :class="[
-                                item.current
-                                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400'
-                                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-900',
+                                item.current ? 'bg-tint text-brand' : 'text-body hover:bg-secondary dark:text-muted-foreground dark:hover:bg-surface',
                             ]"
                         >
                             <span>{{ item.title }}</span>
-                            <span v-if="item.current" class="h-2 w-2 rounded-full bg-indigo-600 dark:bg-indigo-400"></span>
+                            <span v-if="item.current" class="h-2 w-2 rounded-full bg-accent-green"></span>
                         </Link>
                     </div>
 
-                    <div class="mt-8 border-t border-slate-100 pt-6 dark:border-slate-800">
-                        <div class="mb-4 flex items-center justify-between px-2 text-xs text-slate-500">
+                    <div class="mt-8 border-t border-line pt-6 dark:border-line">
+                        <div class="mb-4 flex items-center justify-between px-2 text-xs text-muted-foreground">
                             <span>Tampilan</span>
                             <button
                                 @click="cycleTheme"
-                                class="flex items-center gap-2 rounded-full border border-slate-200 px-3 py-1 font-medium text-slate-700 dark:border-slate-800 dark:text-slate-300"
+                                class="flex items-center gap-2 rounded-full border border-line px-3 py-1 font-medium text-body dark:border-line dark:text-muted-foreground"
                             >
-                                <component :is="currentTheme.Icon" class="h-3.5 w-3.5 text-indigo-600" />
+                                <component :is="currentTheme.Icon" class="h-3.5 w-3.5 text-institutional" />
                                 <span>{{ currentTheme.label }}</span>
                             </button>
                         </div>
@@ -225,7 +209,7 @@ const navigationItems = computed(() => [
                                 <Link
                                     :href="route('dashboard')"
                                     @click="isMobileMenuOpen = false"
-                                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
+                                    class="flex w-full items-center justify-center gap-2 rounded-[10px] bg-accent-green py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                                 >
                                     <span>Buka Dashboard</span>
                                     <ArrowRight class="h-4 w-4" />
@@ -235,14 +219,14 @@ const navigationItems = computed(() => [
                                 <Link
                                     :href="route('login')"
                                     @click="isMobileMenuOpen = false"
-                                    class="flex w-full items-center justify-center rounded-xl border border-slate-200 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-900"
+                                    class="flex w-full items-center justify-center rounded-[10px] border border-line py-2.5 text-sm font-semibold text-body hover:bg-secondary dark:border-line dark:text-foreground dark:hover:bg-surface"
                                 >
                                     Masuk
                                 </Link>
                                 <Link
                                     :href="route('register')"
                                     @click="isMobileMenuOpen = false"
-                                    class="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
+                                    class="flex w-full items-center justify-center gap-2 rounded-[10px] bg-accent-green py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                                 >
                                     <span>Daftar Akun Baru</span>
                                     <ArrowRight class="h-4 w-4" />
@@ -260,9 +244,9 @@ const navigationItems = computed(() => [
         </main>
 
         <!-- Comprehensive Modern Footer -->
-        <footer class="relative mt-auto border-t border-slate-200/80 bg-white dark:border-slate-800/80 dark:bg-slate-950">
+        <footer class="relative mt-auto border-t border-line/80 bg-surface dark:border-line/80 dark:bg-canvas">
             <!-- Subtle gradient decorative line -->
-            <div class="h-1 w-full bg-gradient-to-r from-indigo-500 via-teal-400 to-emerald-500 opacity-80"></div>
+            <div class="h-1 w-full bg-gradient-to-r from-brand via-institutional to-gold opacity-80"></div>
 
             <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
                 <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5">
@@ -271,14 +255,14 @@ const navigationItems = computed(() => [
                         <div class="flex items-center gap-3">
                             <AppLogo />
                         </div>
-                        <p class="max-w-sm text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p class="max-w-sm text-sm leading-relaxed text-body dark:text-muted-foreground">
                             <strong>SINTESA</strong> adalah platform presensi dan manajemen kegiatan digital Pimpinan Daerah Muhammadiyah (PDM) Kota
                             Magelang yang praktis, akurat, dan terintegrasi kode QR.
                         </p>
-                        <div class="flex items-center gap-2 pt-2 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                        <div class="flex items-center gap-2 pt-2 text-xs font-medium text-accent-green dark:text-brand">
                             <span class="relative flex h-2.5 w-2.5">
-                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
-                                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-green opacity-75"></span>
+                                <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-accent-green"></span>
                             </span>
                             <span>Digitalisasi Dakwah Berkemajuan</span>
                         </div>
@@ -286,23 +270,27 @@ const navigationItems = computed(() => [
 
                     <!-- Navigasi Cepat -->
                     <div>
-                        <h3 class="text-sm font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-100">Navigasi</h3>
-                        <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <h3 class="text-sm font-semibold tracking-wider text-brand uppercase dark:text-foreground">Navigasi</h3>
+                        <ul class="mt-4 space-y-2.5 text-sm text-body dark:text-muted-foreground">
                             <li>
-                                <Link :href="route('home')" class="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400">Beranda</Link>
+                                <Link :href="route('home')" class="transition-colors hover:text-institutional dark:hover:text-institutional"
+                                    >Beranda</Link
+                                >
                             </li>
                             <li>
-                                <Link :href="route('kegiatan')" class="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
+                                <Link :href="route('kegiatan')" class="transition-colors hover:text-institutional dark:hover:text-institutional"
                                     >Jadwal Kegiatan</Link
                                 >
                             </li>
                             <li>
-                                <Link :href="route('tentang.kami')" class="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
+                                <Link :href="route('tentang.kami')" class="transition-colors hover:text-institutional dark:hover:text-institutional"
                                     >Tentang Kami & Tim</Link
                                 >
                             </li>
                             <li>
-                                <Link :href="route('public.checkin.form')" class="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
+                                <Link
+                                    :href="route('public.checkin.form')"
+                                    class="transition-colors hover:text-institutional dark:hover:text-institutional"
                                     >Presensi Mandiri</Link
                                 >
                             </li>
@@ -311,22 +299,22 @@ const navigationItems = computed(() => [
 
                     <!-- Fitur Utama -->
                     <div>
-                        <h3 class="text-sm font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-100">Fitur Sistem</h3>
-                        <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+                        <h3 class="text-sm font-semibold tracking-wider text-brand uppercase dark:text-foreground">Fitur Sistem</h3>
+                        <ul class="mt-4 space-y-2.5 text-sm text-body dark:text-muted-foreground">
                             <li class="flex items-center gap-2">
-                                <QrCode class="h-4 w-4 text-indigo-500" />
+                                <QrCode class="h-4 w-4 text-institutional" />
                                 <span>Presensi QR Cepat</span>
                             </li>
                             <li class="flex items-center gap-2">
-                                <Sparkles class="h-4 w-4 text-teal-500" />
+                                <Sparkles class="h-4 w-4 text-accent-green" />
                                 <span>Tiket Elektronik</span>
                             </li>
                             <li class="flex items-center gap-2">
-                                <Compass class="h-4 w-4 text-emerald-500" />
+                                <Compass class="h-4 w-4 text-accent-green" />
                                 <span>Rundown Interaktif</span>
                             </li>
                             <li class="flex items-center gap-2">
-                                <Info class="h-4 w-4 text-blue-500" />
+                                <Info class="h-4 w-4 text-institutional" />
                                 <span>Riwayat Kehadiran</span>
                             </li>
                         </ul>
@@ -334,18 +322,18 @@ const navigationItems = computed(() => [
 
                     <!-- Kontak & Lokasi -->
                     <div>
-                        <h3 class="text-sm font-semibold tracking-wider text-slate-900 uppercase dark:text-slate-100">Kontak PDM</h3>
-                        <ul class="mt-4 space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                        <h3 class="text-sm font-semibold tracking-wider text-brand uppercase dark:text-foreground">Kontak PDM</h3>
+                        <ul class="mt-4 space-y-3 text-xs leading-relaxed text-body dark:text-muted-foreground">
                             <li class="flex items-start gap-2.5">
-                                <MapPin class="mt-0.5 h-4 w-4 flex-shrink-0 text-indigo-500" />
+                                <MapPin class="mt-0.5 h-4 w-4 flex-shrink-0 text-institutional" />
                                 <span>Gedung PDM Kota Magelang, Jl. Tidar No. 21, Magelang</span>
                             </li>
                             <li class="flex items-center gap-2.5">
-                                <Phone class="h-4 w-4 flex-shrink-0 text-indigo-500" />
+                                <Phone class="h-4 w-4 flex-shrink-0 text-institutional" />
                                 <span>(0293) 362454 / CS PDM</span>
                             </li>
                             <li class="flex items-center gap-2.5">
-                                <Mail class="h-4 w-4 flex-shrink-0 text-indigo-500" />
+                                <Mail class="h-4 w-4 flex-shrink-0 text-institutional" />
                                 <span>pdmkotamagelang@gmail.com</span>
                             </li>
                         </ul>
@@ -353,13 +341,11 @@ const navigationItems = computed(() => [
                 </div>
 
                 <!-- Bottom Copyright Bar -->
-                <div
-                    class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-100 pt-8 sm:flex-row dark:border-slate-800"
-                >
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-line pt-8 sm:flex-row dark:border-line">
+                    <p class="text-xs text-muted-foreground dark:text-muted-foreground">
                         &copy; {{ new Date().getFullYear() }} SINTESA & PDM Kota Magelang. Hak cipta dilindungi undang-undang.
                     </p>
-                    <div class="flex items-center gap-6 text-xs text-slate-500 dark:text-slate-400">
+                    <div class="flex items-center gap-6 text-xs text-muted-foreground dark:text-muted-foreground">
                         <span>Aman &amp; Terverifikasi</span>
                         <span>v1.2</span>
                     </div>

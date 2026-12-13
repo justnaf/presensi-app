@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Breadcrumbs from '@/components/Breadcrumbs.vue';
+import BaseButton from '@/components/ui/base/BaseButton.vue';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useAppearance } from '@/composables/useAppearance';
 import type { BreadcrumbItemType } from '@/types';
@@ -9,6 +10,7 @@ import { computed } from 'vue';
 
 withDefaults(
     defineProps<{
+        /** Breadcrumb trail rendered next to the sidebar toggle. */
         breadcrumbs?: BreadcrumbItemType[];
     }>(),
     {
@@ -18,14 +20,13 @@ withDefaults(
 
 type Appearance = 'light' | 'dark' | 'system';
 const tabs = [
-    { value: 'light', Icon: Sun, label: 'Light' },
-    { value: 'dark', Icon: Moon, label: 'Dark' },
-    { value: 'system', Icon: Monitor, label: 'System' },
+    { value: 'light', Icon: Sun, label: 'Terang' },
+    { value: 'dark', Icon: Moon, label: 'Gelap' },
+    { value: 'system', Icon: Monitor, label: 'Sistem' },
 ];
 const { appearance, updateAppearance } = useAppearance();
-const currentTheme = computed(() => {
-    return tabs.find((tab) => tab.value === appearance.value) ?? tabs[2];
-});
+const currentTheme = computed(() => tabs.find((tab) => tab.value === appearance.value) ?? tabs[2]);
+
 function cycleTheme() {
     const currentIndex = tabs.findIndex((tab) => tab.value === appearance.value);
     const nextIndex = (currentIndex + 1) % tabs.length;
@@ -35,35 +36,41 @@ function cycleTheme() {
 
 <template>
     <header
-        class="flex h-16 shrink-0 items-center justify-between border-b border-sidebar-border/70 px-4 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 md:px-6"
+        class="sticky top-0 z-30 flex h-[60px] shrink-0 items-center justify-between gap-3 border-b border-line bg-surface/95 px-4 backdrop-blur-sm md:px-6"
     >
-        <div class="flex items-center gap-2">
-            <SidebarTrigger class="-ml-1" />
-            <template v-if="breadcrumbs && breadcrumbs.length > 0">
-                <Breadcrumbs :breadcrumbs="breadcrumbs" />
-            </template>
+        <div class="flex min-w-0 items-center gap-2">
+            <SidebarTrigger class="-ml-1 shrink-0 text-muted-foreground hover:text-brand" />
+            <Breadcrumbs v-if="breadcrumbs.length > 0" :breadcrumbs="breadcrumbs" />
         </div>
 
-        <div class="flex items-center gap-2.5">
-            <!-- Tautan Lihat Web Publik -->
-            <Link
+        <div class="flex shrink-0 items-center gap-2">
+            <BaseButton
                 href="/"
                 target="_blank"
-                class="hidden items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-3 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 sm:inline-flex"
+                rel="noopener"
+                variant="ghost"
+                size="sm"
+                class="hidden text-muted-foreground sm:inline-flex"
+                aria-label="Buka situs publik di tab baru"
             >
                 <span>Lihat Web</span>
-                <ExternalLink class="h-3.5 w-3.5" />
-            </Link>
+                <ExternalLink class="size-3.5" />
+            </BaseButton>
 
-            <!-- Theme Switcher -->
-            <button
-                @click="cycleTheme"
-                class="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 shadow-2xs transition-colors hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800"
-                :title="`Tema: ${currentTheme.label}`"
-            >
-                <component :is="currentTheme.Icon" class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+            <BaseButton variant="outline" size="sm" :aria-label="`Ganti tema, saat ini ${currentTheme.label}`" @click="cycleTheme">
+                <component :is="currentTheme.Icon" class="size-3.5 text-institutional" />
                 <span class="hidden sm:inline">{{ currentTheme.label }}</span>
-            </button>
+            </BaseButton>
+
+            <Link
+                :href="route('logout')"
+                method="post"
+                as="button"
+                type="button"
+                class="ui-transition hidden rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground hover:bg-red-50 hover:text-red-600 sm:inline-flex dark:hover:bg-red-500/10"
+            >
+                Keluar
+            </Link>
         </div>
     </header>
 </template>

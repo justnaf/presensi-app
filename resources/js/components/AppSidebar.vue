@@ -1,9 +1,19 @@
 <script setup lang="ts">
+import AppLogo from '@/components/AppLogo.vue';
 import NavMain from '@/components/NavMain.vue';
 import NavUser from '@/components/NavUser.vue';
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/vue3';
+import type { SidebarNavItemType } from '@/components/ui/base/types';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+    useSidebar,
+} from '@/components/ui/sidebar';
+import { Link, usePage } from '@inertiajs/vue3';
 import {
     CalendarDays,
     CalendarPlus,
@@ -19,92 +29,75 @@ import {
     UserCheck,
     UsersRound,
 } from 'lucide-vue-next';
-import AppLogo from './AppLogo.vue';
+import { watch } from 'vue';
 
-// All navigation is now in one data structure
-const mainNavItems: NavItem[] = [
+const page = usePage();
+const { setOpenMobile } = useSidebar();
+
+// Close the mobile drawer as soon as Inertia navigates.
+watch(
+    () => page.url,
+    () => setOpenMobile(false),
+);
+
+/** Typed navigation schema for the admin shell. */
+const mainNavItems: SidebarNavItemType[] = [
     {
-        title: 'Dashboard',
+        id: 'dashboard',
+        label: 'Dashboard',
         href: '/admin/dashboard',
         icon: LayoutGrid,
+        section: 'Ringkasan',
     },
     {
-        title: 'Institutions',
+        id: 'institutions',
+        label: 'Institusi',
         href: '/admin/institutions',
         icon: University,
+        section: 'Organisasi',
     },
-    // This is now a dropdown parent item
     {
-        title: 'User Settings',
+        id: 'user-settings',
+        label: 'Pengguna',
         icon: UsersRound,
+        section: 'Organisasi',
         children: [
-            {
-                title: 'Users',
-                href: '/admin/users',
-                icon: User,
-            },
-            {
-                title: 'Roles',
-                href: '/admin/roles',
-                icon: Shield,
-            },
+            { id: 'users', label: 'Daftar Pengguna', href: '/admin/users', icon: User },
+            { id: 'roles', label: 'Peran & Akses', href: '/admin/roles', icon: Shield },
         ],
-        href: '',
     },
     {
-        title: 'Events',
-        href: '',
+        id: 'events',
+        label: 'Kegiatan',
         icon: CalendarDays,
+        section: 'Kegiatan',
         children: [
-            {
-                title: 'Manage Categories',
-                href: '/admin/event-categories',
-                icon: Tag,
-            },
-            {
-                title: 'Manage Events',
-                href: '/admin/events',
-                icon: CalendarPlus,
-            },
-            {
-                title: 'QR Data',
-                href: '/admin/events/static-qrs',
-                icon: QrCode,
-            },
-            {
-                title: 'Ticket Scanner',
-                href: '/admin/events/scanner',
-                icon: ScanLine,
-            },
+            { id: 'categories', label: 'Kategori', href: '/admin/event-categories', icon: Tag },
+            { id: 'manage-events', label: 'Kelola Kegiatan', href: '/admin/events', icon: CalendarPlus },
+            { id: 'static-qrs', label: 'Data QR', href: '/admin/events/static-qrs', icon: QrCode },
+            { id: 'scanner', label: 'Pemindai Tiket', href: '/admin/events/scanner', icon: ScanLine },
         ],
     },
     {
-        title: 'Data Center',
-        href: '',
+        id: 'data-center',
+        label: 'Pusat Data',
         icon: Database,
+        section: 'Kegiatan',
         children: [
-            {
-                title: 'Event Attendees',
-                href: '/admin/data/attendees',
-                icon: Ticket,
-            },
-            {
-                title: 'Event Attendences',
-                href: '/admin/data/attendances',
-                icon: UserCheck,
-            },
+            { id: 'attendees', label: 'Peserta Kegiatan', href: '/admin/data/attendees', icon: Ticket },
+            { id: 'attendance', label: 'Kehadiran Kegiatan', href: '/admin/data/attendances', icon: UserCheck },
         ],
     },
 ];
 </script>
 
 <template>
-    <Sidebar collapsible="icon" variant="inset">
-        <SidebarHeader>
+    <Sidebar collapsible="icon" variant="sidebar" class="border-r border-line">
+        <SidebarHeader class="border-b border-line/70 px-3 py-4">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton size="lg" as-child>
-                        <Link :href="route('dashboard')">
+                    <SidebarMenuButton size="lg" as-child class="hover:bg-canvas">
+                        <Link :href="route('dashboard')" class="flex items-center gap-3">
                             <AppLogo />
                         </Link>
                     </SidebarMenuButton>
@@ -112,12 +105,11 @@ const mainNavItems: NavItem[] = [
             </SidebarMenu>
         </SidebarHeader>
 
-        <SidebarContent>
-            <!-- NavMain now handles the dropdown logic automatically -->
-            <NavMain :items="mainNavItems" label="Main Navigation" />
+        <SidebarContent class="py-2">
+            <NavMain :items="mainNavItems" label="Menu Utama" />
         </SidebarContent>
 
-        <SidebarFooter>
+        <SidebarFooter class="border-t border-line/70 p-2">
             <NavUser />
         </SidebarFooter>
     </Sidebar>

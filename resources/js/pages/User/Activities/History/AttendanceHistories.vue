@@ -55,8 +55,8 @@ const formatDateTime = (dateTimeStr: string) => {
     <MobileLayout>
         <!-- Header Halaman -->
         <div class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Riwayat Kehadiran</h1>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Rekam jejak semua kegiatan yang pernah Anda hadiri.</p>
+            <h1 class="text-2xl font-bold text-brand dark:text-foreground">Riwayat Kehadiran</h1>
+            <p class="mt-1 text-sm text-body dark:text-muted-foreground">Rekam jejak semua kegiatan yang pernah Anda hadiri.</p>
         </div>
 
         <!-- Daftar Riwayat -->
@@ -64,31 +64,31 @@ const formatDateTime = (dateTimeStr: string) => {
             <!-- Pesan jika tidak ada riwayat -->
             <div
                 v-if="history.data.length === 0"
-                class="rounded-lg border-2 border-dashed border-gray-300 bg-white p-12 text-center dark:border-gray-700 dark:bg-gray-800"
+                class="rounded-lg border-2 border-dashed border-line bg-surface p-12 text-center dark:border-line dark:bg-secondary"
             >
-                <History class="mx-auto h-12 w-12 text-gray-400" />
-                <h3 class="mt-2 text-sm font-semibold text-gray-900 dark:text-white">Belum Ada Riwayat</h3>
-                <p class="mt-1 text-sm text-gray-500">Anda belum pernah tercatat hadir di kegiatan mana pun.</p>
+                <History class="mx-auto h-12 w-12 text-muted-foreground" />
+                <h3 class="mt-2 text-sm font-semibold text-brand dark:text-white">Belum Ada Riwayat</h3>
+                <p class="mt-1 text-sm text-muted-foreground">Anda belum pernah tercatat hadir di kegiatan mana pun.</p>
                 <Link
                     :href="route('activities.index')"
-                    class="mt-4 inline-flex items-center rounded-md bg-indigo-600 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500"
+                    class="mt-4 inline-flex items-center rounded-md bg-accent-green px-3 py-2 text-sm font-semibold text-white shadow-sm hover:bg-accent-green-hover"
                 >
                     Cari Kegiatan
                 </Link>
             </div>
 
             <!-- Loop untuk setiap riwayat -->
-            <div v-else v-for="record in history.data" :key="record.id" class="rounded-lg bg-white p-4 shadow dark:bg-gray-800">
-                <p class="text-lg font-semibold text-gray-800 dark:text-gray-200">{{ record.event.name }}</p>
+            <div v-else v-for="record in history.data" :key="record.id" class="rounded-lg bg-surface p-4 shadow dark:bg-secondary">
+                <p class="text-lg font-semibold text-body dark:text-foreground">{{ record.event.name }}</p>
                 <div
-                    class="mt-2 flex flex-col gap-2 border-t border-gray-100 pt-3 text-sm text-gray-600 sm:flex-row sm:items-center sm:gap-6 dark:border-gray-700 dark:text-gray-400"
+                    class="mt-2 flex flex-col gap-2 border-t border-line pt-3 text-sm text-body sm:flex-row sm:items-center sm:gap-6 dark:border-line dark:text-muted-foreground"
                 >
                     <div class="flex items-center gap-2">
-                        <Calendar class="h-4 w-4 text-gray-400" />
+                        <Calendar class="h-4 w-4 text-muted-foreground" />
                         <span>{{ formatDateTime(record.scanned_at).date }}</span>
                     </div>
                     <div class="flex items-center gap-2">
-                        <Clock class="h-4 w-4 text-gray-400" />
+                        <Clock class="h-4 w-4 text-muted-foreground" />
                         <span>Hadir pukul {{ formatDateTime(record.scanned_at).time }}</span>
                     </div>
                 </div>
@@ -99,11 +99,15 @@ const formatDateTime = (dateTimeStr: string) => {
         <div v-if="history.links.length > 3" class="mt-8 flex justify-center">
             <div class="-mb-1 flex flex-wrap">
                 <template v-for="(link, key) in history.links" :key="key">
-                    <div v-if="!link.url" class="mr-1 mb-1 rounded border px-4 py-2 text-sm text-gray-400 dark:border-gray-700" v-html="link.label" />
+                    <div
+                        v-if="!link.url"
+                        class="mr-1 mb-1 rounded border px-4 py-2 text-sm text-muted-foreground dark:border-line"
+                        v-html="link.label"
+                    />
                     <Link
                         v-else
-                        class="mr-1 mb-1 rounded border px-4 py-2 text-sm hover:bg-white focus:border-indigo-500 focus:text-indigo-500 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-700"
-                        :class="{ 'bg-white font-bold dark:bg-gray-700': link.active }"
+                        class="mr-1 mb-1 rounded border px-4 py-2 text-sm hover:bg-surface focus:border-institutional focus:text-institutional dark:border-line dark:text-muted-foreground dark:hover:bg-secondary"
+                        :class="{ 'bg-surface font-bold dark:bg-secondary': link.active }"
                         :href="link.url"
                     >
                         <span v-html="link.label"

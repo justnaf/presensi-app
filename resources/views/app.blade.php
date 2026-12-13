@@ -19,14 +19,18 @@
             })();
         </script>
 
-        {{-- Inline style to set the HTML background color based on our theme in app.css --}}
+        {{-- Paint the canvas before the bundle loads to avoid a flash/shift. --}}
         <style>
             html {
                 background-color: #f8fafc;
             }
 
             html.dark {
-                background-color: #020617;
+                background-color: #0b1210;
+            }
+
+            html.dark #app-splash {
+                background-color: #0b1210 !important;
             }
         </style>
 
@@ -36,14 +40,57 @@
         <link rel="icon" href="/favicon.svg" type="image/svg+xml">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
+        {{-- Self-hosted variable font; preload the single subset. --}}
+        <link
+            rel="preload"
+            href="/fonts/plus-jakarta-sans-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
 
         @routes
         @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         @inertiaHead
     </head>
     <body class="font-sans antialiased">
+        {{-- Instant first paint while the Inertia bundle hydrates (removed on mount). --}}
+        <div
+            id="app-splash"
+            aria-hidden="true"
+            style="
+                position: fixed;
+                inset: 0;
+                z-index: 50;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                gap: 0.75rem;
+                background: #f8fafc;
+                font-family: ui-sans-serif, system-ui, sans-serif;
+            "
+        >
+            <div
+                style="
+                    width: 44px;
+                    height: 44px;
+                    border-radius: 12px;
+                    background: #005a2b;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: #fff;
+                    font-weight: 700;
+                    font-size: 18px;
+                "
+            >
+                S
+            </div>
+            <p style="margin: 0; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #64748b">
+                Presensi PDM
+            </p>
+        </div>
         @inertia
     </body>
 </html>

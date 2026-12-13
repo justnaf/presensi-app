@@ -98,34 +98,37 @@ const breadcrumbs: BreadcrumbItem[] = [
 <template>
     <Head title="Scanner Kehadiran" />
     <AppLayout :breadcrumbs="breadcrumbs">
-        <div class="flex flex-col gap-6 p-4 sm:p-6 md:p-8">
+        <div class="flex flex-col gap-6">
             <div class="mx-auto w-full max-w-2xl">
-                <div class="rounded-3xl border border-slate-200/80 bg-white p-6 text-center shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+                <div class="rounded-[10px] border border-line/80 bg-surface p-6 text-center shadow-sm sm:p-8 dark:border-line dark:bg-surface">
                     <!-- Badge & Heading -->
-                    <div class="inline-flex items-center gap-2 rounded-full bg-indigo-50 px-3.5 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                    <div
+                        class="inline-flex items-center gap-2 rounded-full bg-tint px-3.5 py-1 text-xs font-semibold text-institutional dark:bg-tint dark:text-institutional"
+                    >
                         <span class="relative flex h-2 w-2">
-                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-indigo-400 opacity-75"></span>
-                            <span class="relative inline-flex h-2 w-2 rounded-full bg-indigo-500"></span>
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-institutional opacity-75"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-institutional"></span>
                         </span>
                         Scanner Aktif
                     </div>
 
-                    <h1 class="mt-3 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                        Scanner Kehadiran Event
-                    </h1>
-                    <p class="mx-auto mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
+                    <h1 class="mt-3 text-2xl font-bold tracking-tight text-brand dark:text-white">Scanner Kehadiran Event</h1>
+                    <p class="mx-auto mt-1 max-w-md text-sm text-muted-foreground dark:text-muted-foreground">
                         Pindai barcode atau QR Code tiket peserta secara langsung menggunakan kamera perangkat Anda.
                     </p>
 
                     <!-- Event Selector -->
                     <div class="mx-auto mt-6 max-w-md text-left">
-                        <label for="event-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                        <label
+                            for="event-select"
+                            class="block text-xs font-semibold tracking-wider text-muted-foreground uppercase dark:text-muted-foreground"
+                        >
                             Pilih Event untuk Dipindai
                         </label>
                         <select
                             v-model="selectedEvent"
                             id="event-select"
-                            class="mt-2 block w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-800 dark:text-white dark:focus:border-indigo-400"
+                            class="mt-2 block w-full rounded-[10px] border border-line bg-canvas px-3.5 py-2.5 text-sm text-brand transition focus:border-institutional focus:bg-surface focus:ring-2 focus:ring-institutional/20 focus:outline-none dark:border-line dark:bg-secondary dark:text-white dark:focus:border-institutional"
                         >
                             <option :value="null">-- Silakan Pilih Event --</option>
                             <option v-for="event in events" :key="event.id" :value="event">{{ event.name }}</option>
@@ -134,8 +137,10 @@ const breadcrumbs: BreadcrumbItem[] = [
 
                     <!-- Scanner Viewport -->
                     <div v-if="selectedEvent" class="mt-8">
-                        <div class="relative mx-auto max-w-md overflow-hidden rounded-2xl border-2 border-slate-200/80 bg-slate-50 p-2 shadow-inner dark:border-slate-700 dark:bg-slate-800/50">
-                            <div id="qr-reader" class="w-full overflow-hidden rounded-xl"></div>
+                        <div
+                            class="relative mx-auto max-w-md overflow-hidden rounded-[10px] border-2 border-line/80 bg-canvas p-2 shadow-inner dark:border-line dark:bg-secondary/50"
+                        >
+                            <div id="qr-reader" class="w-full overflow-hidden rounded-[10px]"></div>
                         </div>
 
                         <!-- Feedback Alerts -->
@@ -147,26 +152,26 @@ const breadcrumbs: BreadcrumbItem[] = [
                             >
                                 <div
                                     v-if="scanResult.success"
-                                    class="flex flex-col items-center justify-center rounded-2xl border border-emerald-200/80 bg-emerald-50/80 p-4 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300"
+                                    class="border-accent-green/30/80 flex flex-col items-center justify-center rounded-[10px] border bg-tint/80 p-4 text-brand dark:border-accent-green/20 dark:bg-tint dark:text-brand"
                                 >
-                                    <CheckCircle class="h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+                                    <CheckCircle class="h-10 w-10 text-accent-green dark:text-brand" />
                                     <p class="mt-2 text-sm font-semibold">{{ scanResult.message }}</p>
-                                    <p class="text-base font-bold text-slate-900 dark:text-white">{{ scanResult.name }}</p>
+                                    <p class="text-base font-bold text-brand dark:text-white">{{ scanResult.name }}</p>
                                 </div>
                                 <div
                                     v-else-if="scanResult.error"
-                                    class="flex flex-col items-center justify-center rounded-2xl border border-rose-200/80 bg-rose-50/80 p-4 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300"
+                                    class="flex flex-col items-center justify-center rounded-[10px] border border-red-200/80 bg-red-50/80 p-4 text-red-700 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300"
                                 >
-                                    <XCircle class="h-10 w-10 text-rose-600 dark:text-rose-400" />
+                                    <XCircle class="h-10 w-10 text-red-600 dark:text-red-400" />
                                     <p class="mt-2 text-sm font-semibold">{{ scanResult.message }}</p>
-                                    <p v-if="scanResult.name" class="text-base font-bold text-slate-900 dark:text-white">{{ scanResult.name }}</p>
+                                    <p v-if="scanResult.name" class="text-base font-bold text-brand dark:text-white">{{ scanResult.name }}</p>
                                 </div>
                                 <div
                                     v-else
-                                    class="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-4 text-slate-400 dark:border-slate-800 dark:bg-slate-800/30"
+                                    class="flex flex-col items-center justify-center rounded-[10px] border border-dashed border-line bg-canvas/50 p-4 text-muted-foreground dark:border-line dark:bg-secondary/30"
                                 >
-                                    <CameraOff class="h-8 w-8 text-slate-400" />
-                                    <p class="mt-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                                    <CameraOff class="h-8 w-8 text-muted-foreground" />
+                                    <p class="mt-2 text-xs font-medium text-muted-foreground dark:text-muted-foreground">
                                         Arahkan kamera ke barcode atau QR Code tiket peserta
                                     </p>
                                 </div>
@@ -177,13 +182,15 @@ const breadcrumbs: BreadcrumbItem[] = [
                     <!-- Placeholder when no event is selected -->
                     <div
                         v-else
-                        class="mt-8 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/50 p-10 text-center dark:border-slate-800 dark:bg-slate-900/40"
+                        class="mt-8 flex flex-col items-center justify-center rounded-[10px] border border-dashed border-line bg-canvas/50 p-10 text-center dark:border-line dark:bg-surface/40"
                     >
-                        <div class="flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
+                        <div
+                            class="flex h-14 w-14 items-center justify-center rounded-[10px] bg-tint text-institutional dark:bg-tint dark:text-institutional"
+                        >
                             <Users class="h-7 w-7" />
                         </div>
-                        <h3 class="mt-3 text-base font-semibold text-slate-900 dark:text-white">Pilih Event untuk Memulai</h3>
-                        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                        <h3 class="mt-3 text-base font-semibold text-brand dark:text-white">Pilih Event untuk Memulai</h3>
+                        <p class="mt-1 text-xs text-muted-foreground dark:text-muted-foreground">
                             Kamera scanner akan otomatis aktif setelah Anda memilih salah satu event di atas.
                         </p>
                     </div>

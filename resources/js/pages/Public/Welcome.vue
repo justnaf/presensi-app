@@ -56,15 +56,15 @@ const statusBadge = computed(() => (status: EventStatus) => {
         case 'ongoing':
             return {
                 text: 'Sedang Berlangsung',
-                class: 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/30',
-                dotClass: 'bg-emerald-500',
+                class: 'bg-accent-green/15 text-brand dark:text-brand border-accent-green/30',
+                dotClass: 'bg-accent-green',
             };
         case 'registration':
         default:
             return {
                 text: 'Pendaftaran Dibuka',
-                class: 'bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30',
-                dotClass: 'bg-indigo-500',
+                class: 'bg-institutional/15 text-institutional dark:text-brand border-institutional/30',
+                dotClass: 'bg-institutional',
             };
     }
 });
@@ -74,29 +74,29 @@ const features = [
         title: 'Pendaftaran Cepat & Praktis',
         desc: 'Daftar kegiatan hanya dalam hitungan detik. Dapatkan e-tiket instan dengan kode identifikasi unik.',
         icon: Ticket,
-        gradient: 'from-blue-600 to-indigo-600',
-        bgGlow: 'group-hover:shadow-indigo-500/20',
+        gradient: 'from-institutional to-brand',
+        bgGlow: 'group-hover:shadow-brand/20',
     },
     {
         title: 'Presensi QR Code Instan',
         desc: 'Absensi super cepat di lokasi acara tanpa antre panjang. Cukup tunjukkan atau scan kode QR langsung.',
         icon: QrCode,
-        gradient: 'from-indigo-600 to-teal-500',
-        bgGlow: 'group-hover:shadow-teal-500/20',
+        gradient: 'from-brand to-accent-green',
+        bgGlow: 'group-hover:shadow-accent-green/20',
     },
     {
         title: 'Jadwal & Rundown Terpusat',
         desc: 'Pantau agenda kegiatan dakwah, kajian, dan musyawarah PDM Kota Magelang dalam satu tempat terpadu.',
         icon: CalendarDays,
-        gradient: 'from-teal-500 to-emerald-600',
-        bgGlow: 'group-hover:shadow-emerald-500/20',
+        gradient: 'from-institutional to-accent-green',
+        bgGlow: 'group-hover:shadow-accent-green/20',
     },
     {
         title: 'Riwayat Kehadiran Akurat',
         desc: 'Rekam jejak kehadiran tercatat rapi secara real-time untuk transparansi dan tertib administrasi.',
         icon: ShieldCheck,
-        gradient: 'from-amber-500 to-orange-600',
-        bgGlow: 'group-hover:shadow-amber-500/20',
+        gradient: 'from-gold to-gold-ink',
+        bgGlow: 'group-hover:shadow-gold/20',
     },
 ];
 
@@ -120,7 +120,7 @@ const stats = [
                 aria-hidden="true"
             >
                 <div
-                    class="h-full w-full bg-gradient-to-tr from-indigo-500/30 via-teal-400/20 to-indigo-600/30 [clip-path:polygon(74.1%_44.1%,100%_61.6%,97.5%_26.9%,85.5%_0.1%,80.7%_2%,72.5%_32.5%,60.2%_62.4%,52.4%_68.1%,47.5%_58.3%,45.2%_34.5%,27.5%_76.7%,0.1%_64.9%,17.9%_100%,27.6%_76.8%,76.1%_97.7%,74.1%_44.1%)]"
+                    class="h-full w-full bg-gradient-to-tr from-brand/30 via-accent-green/20 to-brand/30 [clip-path:polygon(74.1%_44.1%,100%_61.6%,97.5%_26.9%,85.5%_0.1%,80.7%_2%,72.5%_32.5%,60.2%_62.4%,52.4%_68.1%,47.5%_58.3%,45.2%_34.5%,27.5%_76.7%,0.1%_64.9%,17.9%_100%,27.6%_76.8%,76.1%_97.7%,74.1%_44.1%)]"
                 ></div>
             </div>
 
@@ -129,22 +129,26 @@ const stats = [
                     <!-- Left Column: Copy & CTAs -->
                     <div class="text-center lg:col-span-7 lg:text-left">
                         <!-- Pill Badge -->
-                        <div class="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs backdrop-blur-md dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-300">
-                            <Sparkles class="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
+                        <div
+                            class="inline-flex items-center gap-2 rounded-full border border-line/80 bg-surface/80 px-3.5 py-1.5 text-xs font-semibold text-institutional shadow-xs backdrop-blur-md dark:border-institutional/30 dark:bg-tint dark:text-brand"
+                        >
+                            <Sparkles class="h-3.5 w-3.5 text-institutional dark:text-institutional" />
                             <span>Digitalisasi Kegiatan PDM Kota Magelang</span>
                         </div>
 
                         <!-- Main Headline -->
-                        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+                        <h1 class="mt-6 text-4xl font-extrabold tracking-tight text-brand sm:text-5xl lg:text-6xl dark:text-white">
                             Satu Akses untuk
-                            <span class="bg-gradient-to-r from-indigo-600 via-indigo-500 to-teal-500 bg-clip-text text-transparent dark:from-indigo-400 dark:via-teal-300 dark:to-emerald-400">
+                            <span
+                                class="bg-gradient-to-r from-brand via-institutional to-accent-green bg-clip-text text-transparent dark:from-institutional dark:via-accent-green dark:to-accent-green"
+                            >
                                 Kegiatan & Presensi
                             </span>
                             Digital.
                         </h1>
 
                         <!-- Subtitle -->
-                        <p class="mt-6 text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+                        <p class="mt-6 text-base leading-relaxed text-body sm:text-lg dark:text-muted-foreground">
                             Nikmati kemudahan pendaftaran acara, e-tiket otomatis, dan presensi cepat berbasis kode QR. Dirancang untuk mewujudkan
                             pengelolaan kegiatan yang rapi, transparan, dan terorganisir.
                         </p>
@@ -153,7 +157,7 @@ const stats = [
                         <div class="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
                             <Link
                                 :href="route('kegiatan')"
-                                class="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all duration-200 hover:from-indigo-500 hover:to-indigo-600 hover:shadow-xl hover:shadow-indigo-500/35 active:scale-95"
+                                class="ui-transition ui-press inline-flex items-center justify-center gap-2 rounded-[10px] bg-accent-green px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-accent-green/25 duration-200 hover:bg-accent-green-hover hover:shadow-xl hover:shadow-accent-green/35"
                             >
                                 <span>Jelajahi Kegiatan</span>
                                 <ArrowRight class="h-4 w-4" />
@@ -161,21 +165,23 @@ const stats = [
 
                             <Link
                                 :href="route('public.checkin.form')"
-                                class="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white/90 px-6 py-3.5 text-sm font-semibold text-slate-800 shadow-xs backdrop-blur-sm transition-all duration-200 hover:border-slate-400 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:bg-slate-800 active:scale-95"
+                                class="ui-transition ui-press inline-flex items-center justify-center gap-2 rounded-[10px] border border-line bg-surface/90 px-6 py-3.5 text-sm font-semibold text-body shadow-xs backdrop-blur-sm duration-200 hover:border-line hover:bg-canvas dark:border-line dark:bg-surface/80 dark:text-foreground dark:hover:bg-secondary"
                             >
-                                <QrCode class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                                <QrCode class="h-4 w-4 text-institutional dark:text-institutional" />
                                 <span>Check-in Mandiri</span>
                             </Link>
                         </div>
 
                         <!-- Trust Signal -->
-                        <div class="mt-10 flex items-center justify-center gap-6 text-xs text-slate-500 sm:gap-8 lg:justify-start dark:text-slate-400">
+                        <div
+                            class="mt-10 flex items-center justify-center gap-6 text-xs text-muted-foreground sm:gap-8 lg:justify-start dark:text-muted-foreground"
+                        >
                             <div class="flex items-center gap-2">
-                                <CheckCircle2 class="h-4 w-4 text-emerald-500" />
+                                <CheckCircle2 class="h-4 w-4 text-accent-green" />
                                 <span>E-Tiket Langsung Terbit</span>
                             </div>
                             <div class="flex items-center gap-2">
-                                <CheckCircle2 class="h-4 w-4 text-emerald-500" />
+                                <CheckCircle2 class="h-4 w-4 text-accent-green" />
                                 <span>Scan Barcode / QR Cepat</span>
                             </div>
                         </div>
@@ -184,52 +190,68 @@ const stats = [
                     <!-- Right Column: High-Tech Interactive Preview Card -->
                     <div class="relative mx-auto w-full max-w-lg lg:col-span-5">
                         <!-- Card Glow Backdrop -->
-                        <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-r from-indigo-500 to-teal-500 opacity-30 blur-xl transition-all group-hover:opacity-60"></div>
+                        <div
+                            class="ui-transition absolute -inset-1.5 rounded-[10px] bg-gradient-to-r from-brand to-accent-green opacity-30 blur-xl group-hover:opacity-60"
+                        ></div>
 
                         <!-- Main Mockup Pass -->
-                        <div class="glass-card relative overflow-hidden rounded-3xl p-6 shadow-2xl transition-all sm:p-8">
+                        <div class="ui-transition relative overflow-hidden rounded-[10px] border border-line bg-surface p-6 shadow-2xl sm:p-8">
                             <!-- Card Header -->
-                            <div class="flex items-center justify-between border-b border-slate-200/60 pb-5 dark:border-slate-800/80">
+                            <div class="flex items-center justify-between border-b border-line/60 pb-5 dark:border-line/80">
                                 <div>
-                                    <span class="text-xs font-semibold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">E-Pass Kegiatan</span>
-                                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">SINTESA Digital</h3>
+                                    <span class="text-xs font-semibold tracking-wider text-institutional uppercase dark:text-institutional"
+                                        >E-Pass Kegiatan</span
+                                    >
+                                    <h3 class="text-lg font-bold text-brand dark:text-white">SINTESA Digital</h3>
                                 </div>
-                                <div class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                                    <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-500"></span>
+                                <div
+                                    class="inline-flex items-center gap-1.5 rounded-full border border-accent-green/30 bg-accent-green/10 px-3 py-1 text-xs font-semibold text-accent-green dark:text-brand"
+                                >
+                                    <span class="h-2 w-2 animate-pulse rounded-full bg-accent-green"></span>
                                     <span>Aktif</span>
                                 </div>
                             </div>
 
                             <!-- Interactive Ticket Preview Visual -->
-                            <div class="mt-6 flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300/80 bg-slate-50/70 p-6 text-center dark:border-slate-700/80 dark:bg-slate-900/50">
-                                <div class="relative mb-3 flex h-32 w-32 items-center justify-center rounded-2xl bg-white p-3 shadow-md dark:bg-slate-800">
-                                    <QrCode class="h-full w-full text-slate-900 dark:text-slate-100" />
+                            <div
+                                class="mt-6 flex flex-col items-center justify-center rounded-[10px] border border-dashed border-line/80 bg-canvas/70 p-6 text-center dark:border-line/80 dark:bg-surface/50"
+                            >
+                                <div
+                                    class="relative mb-3 flex h-32 w-32 items-center justify-center rounded-[10px] bg-surface p-3 shadow-md dark:bg-secondary"
+                                >
+                                    <QrCode class="h-full w-full text-brand dark:text-foreground" />
                                     <!-- Animated Scan Laser Beam -->
-                                    <div class="absolute inset-x-2 top-0 h-1 rounded-full bg-gradient-to-r from-transparent via-indigo-500 to-transparent shadow-xs animate-pulse"></div>
+                                    <div
+                                        class="absolute inset-x-2 top-0 h-1 animate-pulse rounded-full bg-gradient-to-r from-transparent via-institutional to-transparent shadow-xs"
+                                    ></div>
                                 </div>
-                                <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">ID Tiket: #PDM-2026-LIVE</p>
-                                <p class="mt-1 text-sm font-medium text-slate-800 dark:text-slate-200">Kajian &amp; Musyawarah PDM Kota Magelang</p>
+                                <p class="text-xs font-semibold tracking-wider text-muted-foreground uppercase dark:text-muted-foreground">
+                                    ID Tiket: #PDM-2026-LIVE
+                                </p>
+                                <p class="mt-1 text-sm font-medium text-body dark:text-foreground">Kajian &amp; Musyawarah PDM Kota Magelang</p>
                             </div>
 
                             <!-- Info Grid Inside Ticket -->
                             <div class="mt-6 grid grid-cols-2 gap-3 text-left">
-                                <div class="rounded-xl bg-white/60 p-3 shadow-2xs dark:bg-slate-800/50">
-                                    <span class="block text-[11px] text-slate-500 dark:text-slate-400">Waktu Pelaksanaan</span>
-                                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">08:00 - Selesai WIB</span>
+                                <div class="rounded-[10px] bg-surface/60 p-3 shadow-2xs dark:bg-secondary/50">
+                                    <span class="block text-[11px] text-muted-foreground dark:text-muted-foreground">Waktu Pelaksanaan</span>
+                                    <span class="text-xs font-semibold text-body dark:text-foreground">08:00 - Selesai WIB</span>
                                 </div>
-                                <div class="rounded-xl bg-white/60 p-3 shadow-2xs dark:bg-slate-800/50">
-                                    <span class="block text-[11px] text-slate-500 dark:text-slate-400">Lokasi Acara</span>
-                                    <span class="text-xs font-semibold text-slate-800 dark:text-slate-200">Gedung PDM Magelang</span>
+                                <div class="rounded-[10px] bg-surface/60 p-3 shadow-2xs dark:bg-secondary/50">
+                                    <span class="block text-[11px] text-muted-foreground dark:text-muted-foreground">Lokasi Acara</span>
+                                    <span class="text-xs font-semibold text-body dark:text-foreground">Gedung PDM Magelang</span>
                                 </div>
                             </div>
 
                             <!-- Floating Badge Pill -->
-                            <div class="mt-5 flex items-center justify-between rounded-xl bg-gradient-to-r from-indigo-500/10 to-teal-500/10 px-4 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-300">
+                            <div
+                                class="mt-5 flex items-center justify-between rounded-[10px] bg-gradient-to-r from-tint to-tint px-4 py-2.5 text-xs font-medium text-body dark:text-muted-foreground"
+                            >
                                 <span class="flex items-center gap-1.5">
-                                    <CheckCircle2 class="h-4 w-4 text-teal-600 dark:text-teal-400" />
+                                    <CheckCircle2 class="h-4 w-4 text-accent-green dark:text-brand" />
                                     Presensi tervalidasi otomatis
                                 </span>
-                                <span class="font-bold text-indigo-600 dark:text-indigo-400">100% Valid</span>
+                                <span class="font-bold text-institutional dark:text-institutional">100% Valid</span>
                             </div>
                         </div>
                     </div>
@@ -239,15 +261,19 @@ const stats = [
         <!-- END: HERO SECTION -->
 
         <!-- START: STATS / METRICS STRIP -->
-        <section class="relative z-10 -mt-8 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200/80 bg-white/90 p-4 shadow-xl backdrop-blur-md sm:grid-cols-4 sm:p-6 dark:border-slate-800 dark:bg-slate-900/90">
+        <section class="relative z-10 mx-auto -mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div
+                class="grid grid-cols-2 gap-4 rounded-[10px] border border-line/80 bg-surface/90 p-4 shadow-xl backdrop-blur-md sm:grid-cols-4 sm:p-6 dark:border-line dark:bg-surface/90"
+            >
                 <div v-for="stat in stats" :key="stat.label" class="flex items-center gap-3.5 p-2 sm:p-3">
-                    <div class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+                    <div
+                        class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-[10px] bg-tint text-institutional dark:bg-tint dark:text-institutional"
+                    >
                         <component :is="stat.icon" class="h-5 w-5" />
                     </div>
                     <div>
-                        <div class="text-base font-bold text-slate-900 sm:text-lg dark:text-white">{{ stat.value }}</div>
-                        <div class="text-xs text-slate-500 dark:text-slate-400">{{ stat.label }}</div>
+                        <div class="text-base font-bold text-brand sm:text-lg dark:text-white">{{ stat.value }}</div>
+                        <div class="text-xs text-muted-foreground dark:text-muted-foreground">{{ stat.label }}</div>
                     </div>
                 </div>
             </div>
@@ -259,14 +285,14 @@ const stats = [
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <!-- Section Header -->
                 <div class="mx-auto max-w-2xl text-center">
-                    <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+                    <span
+                        class="inline-flex items-center gap-1.5 rounded-full bg-tint px-3 py-1 text-xs font-semibold text-institutional dark:bg-tint dark:text-institutional"
+                    >
                         <Flame class="h-3.5 w-3.5" />
                         Semua Jadi Lebih Mudah
                     </span>
-                    <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                        Keunggulan Sistem SINTESA
-                    </h2>
-                    <p class="mt-3 text-base text-slate-600 dark:text-slate-400">
+                    <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-brand sm:text-4xl dark:text-white">Keunggulan Sistem SINTESA</h2>
+                    <p class="mt-3 text-base text-body dark:text-muted-foreground">
                         Dibuat khusus untuk menyederhanakan siklus kegiatan organisasi dari sebelum, saat acara, hingga pelaporan kehadiran.
                     </p>
                 </div>
@@ -276,20 +302,20 @@ const stats = [
                     <div
                         v-for="feature in features"
                         :key="feature.title"
-                        class="group glass-card relative rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                        class="group ui-transition relative rounded-[10px] border border-line bg-surface p-7 duration-300 hover:-translate-y-1.5 hover:shadow-xl"
                     >
                         <!-- Top Icon Box -->
                         <div
-                            class="mb-6 inline-flex h-13 w-13 items-center justify-center rounded-xl bg-gradient-to-tr text-white shadow-md transition-transform duration-300 group-hover:scale-110"
+                            class="mb-6 inline-flex h-13 w-13 items-center justify-center rounded-[10px] bg-gradient-to-tr text-white shadow-md transition-transform duration-300 group-hover:scale-110"
                             :class="feature.gradient"
                         >
                             <component :is="feature.icon" class="h-6 w-6" />
                         </div>
 
-                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                        <h3 class="text-lg font-bold text-brand dark:text-white">
                             {{ feature.title }}
                         </h3>
-                        <p class="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                        <p class="mt-2.5 text-sm leading-relaxed text-body dark:text-muted-foreground">
                             {{ feature.desc }}
                         </p>
                     </div>
@@ -299,23 +325,21 @@ const stats = [
         <!-- END: KEUNGGULAN APLIKASI -->
 
         <!-- START: KEGIATAN TERBARU SECTION -->
-        <section class="border-t border-slate-200/60 bg-slate-100/60 py-20 sm:py-28 dark:border-slate-800/80 dark:bg-slate-900/40">
+        <section class="border-t border-line/60 bg-secondary/60 py-20 sm:py-28 dark:border-line/80 dark:bg-surface/40">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <!-- Section Header with Link to All -->
                 <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
                     <div>
-                        <span class="text-xs font-bold tracking-wider text-indigo-600 uppercase dark:text-indigo-400">Agenda Terkini</span>
-                        <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-                            Kegiatan PDM Terbaru
-                        </h2>
-                        <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">
+                        <span class="text-xs font-bold tracking-wider text-institutional uppercase dark:text-institutional">Agenda Terkini</span>
+                        <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-brand sm:text-4xl dark:text-white">Kegiatan PDM Terbaru</h2>
+                        <p class="mt-2 text-sm text-body dark:text-muted-foreground">
                             Temukan kegiatan dakwah, pelatihan, dan musyawarah yang sedang atau akan segera dibuka.
                         </p>
                     </div>
 
                     <Link
                         :href="route('kegiatan')"
-                        class="group inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+                        class="group inline-flex items-center gap-1.5 text-sm font-semibold text-institutional transition-colors hover:text-institutional dark:text-institutional dark:hover:text-brand"
                     >
                         <span>Lihat Semua Kegiatan</span>
                         <ChevronRight class="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -327,26 +351,31 @@ const stats = [
                     <article
                         v-for="event in events"
                         :key="event.id"
-                        class="group overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900"
+                        class="group ui-transition overflow-hidden rounded-[10px] border border-line/80 bg-surface shadow-sm duration-300 hover:-translate-y-1.5 hover:shadow-xl dark:border-line dark:bg-surface"
                     >
                         <Link :href="route('kegiatan.show', { kegiatan: event.id })" class="flex h-full flex-col">
                             <!-- Poster / Image Container -->
-                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
+                            <div class="relative aspect-[16/10] w-full overflow-hidden bg-secondary dark:bg-secondary">
                                 <img
+                                    loading="lazy"
+                                    decoding="async"
                                     v-if="event.poster_image"
                                     :src="`/storage/${event.poster_image}`"
                                     :alt="event.name"
                                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                 />
-                                <div v-else class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-tr from-slate-200 to-indigo-100 p-6 text-slate-400 dark:from-slate-800 dark:to-slate-900">
-                                    <Calendar class="h-12 w-12 text-slate-400" />
+                                <div
+                                    v-else
+                                    class="flex h-full w-full flex-col items-center justify-center bg-gradient-to-tr from-canvas to-canvas p-6 text-muted-foreground dark:from-brand dark:to-brand"
+                                >
+                                    <Calendar class="h-12 w-12 text-muted-foreground" />
                                     <span class="mt-2 text-xs font-medium">Poster Kegiatan</span>
                                 </div>
 
                                 <!-- Floating Status Badge -->
                                 <div class="absolute top-3.5 right-3.5">
                                     <span
-                                        class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold backdrop-blur-md shadow-xs"
+                                        class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold shadow-xs backdrop-blur-md"
                                         :class="statusBadge(event.status).class"
                                     >
                                         <span class="h-1.5 w-1.5 rounded-full" :class="statusBadge(event.status).dotClass"></span>
@@ -359,25 +388,29 @@ const stats = [
                             <div class="flex flex-1 flex-col justify-between p-6">
                                 <div>
                                     <!-- Date Pill -->
-                                    <div class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                                        <Clock class="h-3.5 w-3.5 text-indigo-500" />
+                                    <div class="flex items-center gap-2 text-xs font-medium text-muted-foreground dark:text-muted-foreground">
+                                        <Clock class="h-3.5 w-3.5 text-institutional" />
                                         <time :datetime="event.start_date">
                                             {{ formatEventDate(event.start_date, event.end_date) }}
                                         </time>
                                     </div>
 
                                     <!-- Event Title -->
-                                    <h3 class="mt-3 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
+                                    <h3
+                                        class="mt-3 text-lg leading-snug font-bold text-brand transition-colors group-hover:text-institutional dark:text-white dark:group-hover:text-institutional"
+                                    >
                                         {{ event.name }}
                                     </h3>
                                 </div>
 
                                 <!-- Card Footer Action -->
-                                <div class="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
-                                    <span class="text-xs font-semibold text-indigo-600 group-hover:underline dark:text-indigo-400">
+                                <div class="mt-6 flex items-center justify-between border-t border-line pt-4 dark:border-line">
+                                    <span class="text-xs font-semibold text-institutional group-hover:underline dark:text-institutional">
                                         Detail &amp; Pendaftaran
                                     </span>
-                                    <div class="flex h-7 w-7 items-center justify-center rounded-full bg-slate-100 text-slate-600 transition-colors group-hover:bg-indigo-600 group-hover:text-white dark:bg-slate-800 dark:text-slate-300">
+                                    <div
+                                        class="flex h-7 w-7 items-center justify-center rounded-full bg-secondary text-body transition-colors group-hover:bg-accent-green group-hover:text-white dark:bg-secondary dark:text-muted-foreground"
+                                    >
                                         <ArrowRight class="h-3.5 w-3.5" />
                                     </div>
                                 </div>
@@ -387,12 +420,17 @@ const stats = [
                 </div>
 
                 <!-- Empty State if no events -->
-                <div v-else class="mt-12 rounded-3xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-800 dark:bg-slate-900">
-                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                <div
+                    v-else
+                    class="mt-12 rounded-[10px] border border-dashed border-line bg-surface p-12 text-center dark:border-line dark:bg-surface"
+                >
+                    <div
+                        class="mx-auto flex h-14 w-14 items-center justify-center rounded-[10px] bg-tint text-institutional dark:bg-tint dark:text-institutional"
+                    >
                         <Calendar class="h-7 w-7" />
                     </div>
-                    <h3 class="mt-4 text-base font-bold text-slate-900 dark:text-white">Belum Ada Kegiatan Aktif</h3>
-                    <p class="mx-auto mt-2 max-w-sm text-sm text-slate-500 dark:text-slate-400">
+                    <h3 class="mt-4 text-base font-bold text-brand dark:text-white">Belum Ada Kegiatan Aktif</h3>
+                    <p class="mx-auto mt-2 max-w-sm text-sm text-muted-foreground dark:text-muted-foreground">
                         Saat ini belum ada kegiatan yang sedang membuka pendaftaran. Silakan periksa kembali nanti.
                     </p>
                 </div>
@@ -403,31 +441,32 @@ const stats = [
         <!-- START: CALL TO ACTION BANNER -->
         <section class="relative overflow-hidden py-16 sm:py-20">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 px-6 py-12 shadow-2xl sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between">
+                <div
+                    class="relative overflow-hidden rounded-[10px] bg-gradient-to-r from-brand via-brand to-brand px-6 py-12 shadow-2xl sm:px-12 sm:py-16 lg:flex lg:items-center lg:justify-between"
+                >
                     <!-- Subtle Glow -->
-                    <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-teal-500/20 blur-3xl"></div>
-                    <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-indigo-500/30 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-accent-green/20 blur-3xl"></div>
+                    <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-institutional/30 blur-3xl"></div>
 
                     <div class="relative z-10 max-w-xl">
-                        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
-                            Siap Ikuti Kegiatan Dakwah PDM?
-                        </h2>
-                        <p class="mt-4 text-sm leading-relaxed text-indigo-100 sm:text-base">
-                            Buat akun sekarang untuk mendapatkan kemudahan mendaftar kajian, mengunduh tiket elektronik, dan melakukan presensi kilat via QR code.
+                        <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">Siap Ikuti Kegiatan Dakwah PDM?</h2>
+                        <p class="mt-4 text-sm leading-relaxed text-white/80 sm:text-base">
+                            Buat akun sekarang untuk mendapatkan kemudahan mendaftar kajian, mengunduh tiket elektronik, dan melakukan presensi kilat
+                            via QR code.
                         </p>
                     </div>
 
                     <div class="relative z-10 mt-8 flex flex-wrap items-center gap-4 lg:mt-0 lg:flex-shrink-0">
                         <Link
                             :href="route('register')"
-                            class="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-indigo-900 shadow-md transition-all hover:bg-indigo-50 hover:shadow-lg active:scale-95"
+                            class="ui-transition ui-press inline-flex items-center gap-2 rounded-[10px] bg-surface px-6 py-3.5 text-sm font-bold text-brand shadow-md hover:bg-tint hover:shadow-lg"
                         >
                             <span>Daftar Akun Sekarang</span>
                             <ArrowRight class="h-4 w-4" />
                         </Link>
                         <Link
                             :href="route('tentang.kami')"
-                            class="inline-flex items-center gap-2 rounded-xl border border-indigo-400/40 px-6 py-3.5 text-sm font-semibold text-white transition-all hover:bg-white/10"
+                            class="ui-transition inline-flex items-center gap-2 rounded-[10px] border border-institutional/40 px-6 py-3.5 text-sm font-semibold text-white hover:bg-surface/10"
                         >
                             <span>Pelajari SINTESA</span>
                         </Link>

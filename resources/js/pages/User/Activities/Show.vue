@@ -85,8 +85,8 @@ const joinEvent = () => {
         text: `Anda akan mendaftar untuk event "${props.event.name}". Lanjutkan?`,
         icon: 'question',
         showCancelButton: true,
-        confirmButtonColor: '#4f46e5', // Warna Indigo
-        cancelButtonColor: '#6b7280', // Warna Abu-abu
+        confirmButtonColor: '#04A54F', // Hijau Muhammadiyah
+        cancelButtonColor: '#64748B',
         confirmButtonText: 'Ya, Daftar!',
         cancelButtonText: 'Batal',
     }).then((result) => {
@@ -147,11 +147,18 @@ onMounted(() => {
     <MobileLayout>
         <!-- Poster Event -->
         <div class="relative -mx-4 -mt-4">
-            <img v-if="event.poster_image" :src="`/storage/${event.poster_image}`" :alt="event.name" class="h-60 w-full object-cover" />
-            <div v-else class="flex h-60 w-full items-center justify-center bg-gray-200 dark:bg-gray-700">
-                <img src="https://placehold.co/600x400/e2e8f0/a0aec0?text=Event" alt="Placeholder" class="h-full w-full object-cover opacity-50" />
+            <img
+                loading="lazy"
+                decoding="async"
+                v-if="event.poster_image"
+                :src="`/storage/${event.poster_image}`"
+                :alt="event.name"
+                class="h-60 w-full object-cover"
+            />
+            <div v-else class="flex h-60 w-full items-center justify-center bg-canvas text-muted-foreground">
+                <Calendar class="size-10" aria-hidden="true" />
             </div>
-            <div class="absolute inset-0 bg-gradient-to-t from-gray-100 via-gray-100/50 to-transparent dark:from-gray-900 dark:via-gray-900/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent dark:from-surface dark:via-surface/60"></div>
         </div>
 
         <!-- Konten Utama -->
@@ -160,64 +167,64 @@ onMounted(() => {
             <div class="relative -mt-12">
                 <span
                     v-if="event.category"
-                    class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800 dark:bg-indigo-900 dark:text-indigo-300"
+                    class="rounded-full bg-tint px-3 py-1 text-xs font-semibold text-institutional dark:bg-tint dark:text-brand"
                 >
                     {{ event.category.name }}
                 </span>
-                <h1 class="mt-2 text-2xl font-bold text-gray-900 dark:text-gray-100">{{ event.name }}</h1>
-                <p class="mt-1 text-gray-600 dark:text-gray-400">{{ event.description }}</p>
+                <h1 class="mt-2 text-2xl font-bold text-brand dark:text-foreground">{{ event.name }}</h1>
+                <p class="mt-1 text-body dark:text-muted-foreground">{{ event.description }}</p>
             </div>
 
             <!-- Detail Info -->
-            <div class="mt-6 space-y-4 rounded-lg border border-gray-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-800">
+            <div class="mt-6 space-y-4 rounded-lg border border-line bg-surface p-4 dark:border-line dark:bg-secondary">
                 <div class="flex items-center gap-4">
-                    <Calendar class="h-5 w-5 flex-shrink-0 text-indigo-500" />
-                    <span class="text-sm text-gray-700 dark:text-gray-300">{{ formatFullDate(event.start_date) }}</span>
+                    <Calendar class="h-5 w-5 flex-shrink-0 text-institutional" />
+                    <span class="text-sm text-body dark:text-muted-foreground">{{ formatFullDate(event.start_date) }}</span>
                 </div>
                 <div v-if="event.location_name" class="flex items-start gap-4">
-                    <MapPin class="h-5 w-5 flex-shrink-0 text-indigo-500" />
+                    <MapPin class="h-5 w-5 flex-shrink-0 text-institutional" />
                     <!-- Tautan Lokasi -->
                     <a
                         v-if="event.location_url"
                         :href="event.location_url"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="group text-sm text-gray-700 dark:text-gray-300"
+                        class="group text-sm text-body dark:text-muted-foreground"
                     >
                         {{ event.location_name }}
-                        <ExternalLink class="inline-block h-3 w-3 text-gray-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                        <ExternalLink class="inline-block h-3 w-3 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100" />
                     </a>
-                    <span v-else class="text-sm text-gray-700 dark:text-gray-300">{{ event.location_name }}</span>
+                    <span v-else class="text-sm text-body dark:text-muted-foreground">{{ event.location_name }}</span>
                 </div>
                 <div v-if="event.speaker" class="flex items-center gap-4">
-                    <User class="h-5 w-5 flex-shrink-0 text-indigo-500" />
-                    <span class="text-sm text-gray-700 dark:text-gray-300">{{ event.speaker }}</span>
+                    <User class="h-5 w-5 flex-shrink-0 text-institutional" />
+                    <span class="text-sm text-body dark:text-muted-foreground">{{ event.speaker }}</span>
                 </div>
             </div>
 
             <!-- Peta Lokasi (hanya tampil jika ada koordinat) -->
             <div v-if="event.latitude && event.longitude" class="mt-8">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Lokasi di Peta</h2>
+                <h2 class="text-lg font-bold text-brand dark:text-foreground">Lokasi di Peta</h2>
                 <div id="map-container" class="z-0 mt-2 h-64 w-full rounded-lg shadow-md"></div>
             </div>
 
             <!-- Tentang Event -->
             <div v-if="event.about" class="mt-8">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Tentang Event</h2>
-                <div class="prose prose-sm mt-2 max-w-none text-gray-600 dark:text-gray-400" v-html="event.about"></div>
+                <h2 class="text-lg font-bold text-brand dark:text-foreground">Tentang Event</h2>
+                <div class="prose prose-sm mt-2 max-w-none text-body dark:text-muted-foreground" v-html="event.about"></div>
             </div>
 
             <!-- Rundown Acara -->
             <div v-if="event.rundowns.length > 0" class="mt-8">
-                <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100">Jadwal Acara</h2>
+                <h2 class="text-lg font-bold text-brand dark:text-foreground">Jadwal Acara</h2>
                 <ul role="list" class="mt-4 space-y-4">
                     <li v-for="(item, index) in event.rundowns" :key="index" class="flex gap-x-3">
-                        <div class="flex-none text-right text-sm leading-6 font-semibold text-indigo-600 dark:text-indigo-400">
+                        <div class="flex-none text-right text-sm leading-6 font-semibold text-institutional dark:text-institutional">
                             {{ formatTime(item.start_time) }}
                         </div>
-                        <div class="flex-auto rounded-md border-l-2 border-indigo-600 p-2 dark:border-indigo-400">
-                            <div class="font-semibold text-gray-900 dark:text-gray-100">{{ item.title }}</div>
-                            <div v-if="item.description" class="mt-1 text-gray-500">{{ item.description }}</div>
+                        <div class="flex-auto rounded-md border-l-2 border-institutional p-2 dark:border-institutional">
+                            <div class="font-semibold text-brand dark:text-foreground">{{ item.title }}</div>
+                            <div v-if="item.description" class="mt-1 text-muted-foreground">{{ item.description }}</div>
                         </div>
                     </li>
                 </ul>
@@ -240,7 +247,7 @@ onMounted(() => {
                 <button
                     v-else-if="event.status === 'registration' && event.attendance_mode === 'ticketing'"
                     @click="joinEvent"
-                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500"
+                    class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-accent-green px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-green-hover"
                 >
                     <Ticket class="h-5 w-5" />
                     Daftar Sekarang
@@ -249,7 +256,7 @@ onMounted(() => {
                 <!-- Status 3: Kondisi Lain (Pendaftaran ditutup, event selesai, dll) -->
                 <div
                     v-else
-                    class="flex items-center justify-center gap-2 rounded-lg bg-gray-100 px-4 py-3 text-sm font-semibold text-gray-500 dark:bg-gray-700 dark:text-gray-400"
+                    class="flex items-center justify-center gap-2 rounded-lg bg-secondary px-4 py-3 text-sm font-semibold text-muted-foreground dark:bg-secondary dark:text-muted-foreground"
                 >
                     <XCircle class="h-5 w-5" />
                     Pendaftaran Ditutup

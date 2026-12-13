@@ -21,7 +21,7 @@ const page = usePage();
                         <!-- 2. If the link is external, render a standard <a> tag -->
                         <SidebarMenuButton
                             v-if="item.external"
-                            class="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                            class="text-body hover:text-body dark:text-muted-foreground dark:hover:text-foreground"
                             as-child
                         >
                             <a :href="item.href" target="_blank" rel="noopener noreferrer">
@@ -33,7 +33,7 @@ const page = usePage();
                         <!-- 3. Otherwise (if internal), render Inertia's <Link> component -->
                         <SidebarMenuButton
                             v-else
-                            class="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
+                            class="text-body hover:text-body dark:text-muted-foreground dark:hover:text-foreground"
                             as-child
                             :is-active="item.href === page.url"
                         >

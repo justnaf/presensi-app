@@ -17,9 +17,12 @@ createInertiaApp({
             .use(plugin)
             .use(ZiggyVue)
             .mount(el);
+
+        // Remove the static first-paint splash once Vue owns the page.
+        document.getElementById('app-splash')?.remove();
     },
     progress: {
-        color: '#4B5563',
+        color: '#04A54F',
     },
 });
 

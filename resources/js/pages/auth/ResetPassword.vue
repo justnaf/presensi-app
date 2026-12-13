@@ -37,11 +37,9 @@ const submit = () => {
         <form @submit.prevent="submit" class="space-y-4">
             <!-- Email (Readonly) -->
             <div class="space-y-1.5">
-                <Label for="email" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    Alamat Email
-                </Label>
+                <Label for="email" class="text-xs font-semibold text-body dark:text-foreground"> Alamat Email </Label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
                         <Mail class="h-4 w-4" />
                     </div>
                     <Input
@@ -51,7 +49,7 @@ const submit = () => {
                         autocomplete="email"
                         v-model="form.email"
                         readonly
-                        class="h-10.5 rounded-xl bg-slate-50 pl-9.5 text-sm dark:bg-slate-800"
+                        class="h-10.5 rounded-[10px] bg-canvas pl-9.5 text-sm dark:bg-secondary"
                     />
                 </div>
                 <InputError :message="form.errors.email" />
@@ -59,11 +57,9 @@ const submit = () => {
 
             <!-- Password Baru -->
             <div class="space-y-1.5">
-                <Label for="password" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    Password Baru
-                </Label>
+                <Label for="password" class="text-xs font-semibold text-body dark:text-foreground"> Password Baru </Label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
                         <Lock class="h-4 w-4" />
                     </div>
                     <Input
@@ -74,7 +70,7 @@ const submit = () => {
                         v-model="form.password"
                         autofocus
                         placeholder="Minimal 8 karakter"
-                        class="h-10.5 rounded-xl pl-9.5 text-sm"
+                        class="h-10.5 rounded-[10px] pl-9.5 text-sm"
                     />
                 </div>
                 <InputError :message="form.errors.password" />
@@ -82,11 +78,9 @@ const submit = () => {
 
             <!-- Konfirmasi Password Baru -->
             <div class="space-y-1.5">
-                <Label for="password_confirmation" class="text-xs font-semibold text-slate-700 dark:text-slate-200">
-                    Konfirmasi Password Baru
-                </Label>
+                <Label for="password_confirmation" class="text-xs font-semibold text-body dark:text-foreground"> Konfirmasi Password Baru </Label>
                 <div class="relative">
-                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                    <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-muted-foreground">
                         <KeyRound class="h-4 w-4" />
                     </div>
                     <Input
@@ -96,7 +90,7 @@ const submit = () => {
                         autocomplete="new-password"
                         v-model="form.password_confirmation"
                         placeholder="Ulangi password baru"
-                        class="h-10.5 rounded-xl pl-9.5 text-sm"
+                        class="h-10.5 rounded-[10px] pl-9.5 text-sm"
                     />
                 </div>
                 <InputError :message="form.errors.password_confirmation" />
@@ -105,7 +99,7 @@ const submit = () => {
             <!-- Submit Button -->
             <Button
                 type="submit"
-                class="mt-2 h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-500 hover:to-indigo-600 active:scale-[0.99]"
+                class="ui-transition ui-press mt-2 h-11 w-full gap-2 rounded-[10px] bg-accent-green font-semibold text-white shadow-md shadow-brand/20 hover:bg-accent-green-hover"
                 :disabled="form.processing"
             >
                 <LoaderCircle v-if="form.processing" class="h-4 w-4 animate-spin" />

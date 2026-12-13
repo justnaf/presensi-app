@@ -1,7 +1,10 @@
 <script setup lang="ts">
+import BaseButton from '@/components/ui/base/BaseButton.vue';
+import BaseInput from '@/components/ui/base/BaseInput.vue';
+import BaseSelect from '@/components/ui/base/BaseSelect.vue';
 import useSweetAlert from '@/composables/useSweetAlert'; // Import your composable
 import { Head, useForm, usePage } from '@inertiajs/vue3';
-import { Building, LocateFixed, LogIn, User } from 'lucide-vue-next';
+import { LocateFixed, LogIn } from 'lucide-vue-next';
 import { computed, onMounted, ref } from 'vue';
 
 //================================================================
@@ -106,13 +109,13 @@ const isSubmitDisabled = computed(() => {
 
 <template>
     <Head title="Konfirmasi Kehadiran" />
-    <div class="flex min-h-screen items-center justify-center bg-gray-100 p-4 font-sans dark:bg-gray-900">
+    <div class="flex min-h-screen items-center justify-center bg-secondary p-4 font-sans dark:bg-surface">
         <div class="w-full max-w-md">
-            <div class="space-y-6 rounded-2xl bg-white p-8 shadow-2xl dark:bg-gray-800">
+            <div class="space-y-6 rounded-[10px] bg-surface p-8 shadow-2xl dark:bg-secondary">
                 <!-- Header -->
                 <div class="text-center">
-                    <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Konfirmasi Kehadiran</h1>
-                    <p class="mt-1 text-gray-600 dark:text-gray-400">
+                    <h1 class="text-2xl font-bold text-brand dark:text-foreground">Konfirmasi Kehadiran</h1>
+                    <p class="mt-1 text-body dark:text-muted-foreground">
                         untuk event: <span class="font-semibold">{{ event.name }}</span>
                     </p>
                 </div>
@@ -136,59 +139,41 @@ const isSubmitDisabled = computed(() => {
                 </div>
 
                 <!-- Tampilan jika pengguna sudah login -->
-                <div v-if="user && !isGuest" class="rounded-lg bg-indigo-50 p-4 text-center dark:bg-indigo-900/50">
-                    <p class="text-sm text-indigo-800 dark:text-indigo-300">Anda akan check-in sebagai:</p>
-                    <p class="text-lg font-semibold text-indigo-900 dark:text-indigo-200">{{ user.name }}</p>
-                    <p class="mt-1 text-xs text-indigo-600 dark:text-indigo-400">Identitas mengikuti akun yang sedang login.</p>
+                <div v-if="user && !isGuest" class="rounded-lg bg-tint p-4 text-center dark:bg-tint">
+                    <p class="text-sm text-institutional dark:text-brand">Anda akan check-in sebagai:</p>
+                    <p class="text-lg font-semibold text-brand dark:text-brand">{{ user.name }}</p>
+                    <p class="mt-1 text-xs text-institutional dark:text-institutional">Identitas mengikuti akun yang sedang login.</p>
                 </div>
 
                 <form @submit.prevent="submit" class="space-y-6">
                     <!-- Form untuk tamu -->
                     <div v-if="isGuest" class="space-y-4">
-                        <div>
-                            <label for="name" class="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
-                                ><User class="h-4 w-4" />Nama Lengkap</label
-                            >
-                            <input
-                                v-model="form.name"
-                                id="name"
-                                type="text"
-                                required
-                                class="mt-1 block w-full rounded-md border-gray-300 p-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300"
-                                placeholder="Masukkan nama Anda"
-                            />
-                            <p v-if="form.errors.name" class="mt-2 text-sm text-red-500">{{ form.errors.name }}</p>
-                        </div>
-                        <div>
-                            <label for="institution_id" class="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300"
-                                ><Building class="h-4 w-4" />Asal Instansi/Lembaga</label
-                            >
-                            <select
-                                v-model="form.institution_id"
-                                id="institution_id"
-                                class="mt-1 block w-full rounded-md border-gray-300 p-2 text-gray-900 shadow-sm focus:border-indigo-500 focus:ring-indigo-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300"
-                            >
-                                <option :value="null">-- Pilih Instansi (Opsional) --</option>
-                                <option v-for="institution in institutions" :key="institution.id" :value="institution.id">
-                                    {{ institution.name }}
-                                </option>
-                            </select>
-                            <p v-if="form.errors.institution_id" class="mt-2 text-sm text-red-500">{{ form.errors.institution_id }}</p>
-                        </div>
-                        <button v-if="user" @click="isGuest = false" class="mt-2 text-xs text-indigo-600 hover:underline dark:text-indigo-400">
+                        <BaseInput v-model="form.name" label="Nama Lengkap" placeholder="Masukkan nama Anda" required :error="form.errors.name" />
+
+                        <BaseSelect
+                            :model-value="form.institution_id"
+                            label="Asal Instansi/Lembaga"
+                            placeholder="-- Pilih Instansi (Opsional) --"
+                            :options="institutions.map((institution) => ({ value: institution.id, label: institution.name }))"
+                            :error="form.errors.institution_id"
+                            @update:model-value="form.institution_id = $event ? Number($event) : null"
+                        />
+
+                        <button
+                            v-if="user"
+                            type="button"
+                            class="ui-transition mt-2 text-xs text-institutional hover:underline"
+                            @click="isGuest = false"
+                        >
                             Kembali untuk check-in sebagai {{ user.name }}.
                         </button>
                     </div>
 
                     <div>
-                        <button
-                            type="submit"
-                            :disabled="isSubmitDisabled"
-                            class="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:bg-indigo-400 dark:disabled:bg-indigo-800"
-                        >
-                            <LogIn class="h-5 w-5" />
+                        <BaseButton type="submit" block size="lg" :loading="form.processing" :disabled="isSubmitDisabled">
+                            <template #icon><LogIn class="size-5" /></template>
                             Konfirmasi Kehadiran
-                        </button>
+                        </BaseButton>
                     </div>
                 </form>
             </div>

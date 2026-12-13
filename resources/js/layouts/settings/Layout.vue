@@ -1,55 +1,43 @@
 <script setup lang="ts">
 import Heading from '@/components/Heading.vue';
-import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { type NavItem } from '@/types';
+import type { SidebarNavItemType } from '@/components/ui/base/types';
 import { Link, usePage } from '@inertiajs/vue3';
+import { computed } from 'vue';
 
-const sidebarNavItems: NavItem[] = [
-    {
-        title: 'Profile',
-        href: route('profile.edit'),
-    },
-    {
-        title: 'Password',
-        href: route('password.edit'),
-    },
-    {
-        title: 'Appearance',
-        href: route('appearance'),
-    },
+const sidebarNavItems: SidebarNavItemType[] = [
+    { id: 'profile', label: 'Profil', href: route('profile.edit') },
+    { id: 'password', label: 'Kata Sandi', href: route('password.edit') },
+    { id: 'appearance', label: 'Tampilan', href: route('appearance') },
 ];
 
 const page = usePage();
-
-const currentPath = page.props.ziggy?.location ? new URL(page.props.ziggy.location).pathname : '';
+const currentPath = computed(() => page.url.split('?')[0]);
 </script>
 
 <template>
-    <div class="px-4 py-6">
-        <Heading title="Settings" description="Manage your profile and account settings" />
+    <div class="flex flex-col gap-6">
+        <Heading title="Pengaturan" description="Kelola profil dan preferensi akun Anda." />
 
-        <div class="flex flex-col space-y-8 md:space-y-0 lg:flex-row lg:space-y-0 lg:space-x-12">
-            <aside class="w-full max-w-xl lg:w-48">
-                <nav class="flex flex-col space-y-1 space-x-0">
-                    <Button
+        <div class="flex flex-col gap-8 lg:flex-row lg:gap-10">
+            <aside class="w-full lg:w-48">
+                <nav class="flex gap-1 overflow-x-auto lg:flex-col" aria-label="Pengaturan akun">
+                    <Link
                         v-for="item in sidebarNavItems"
-                        :key="item.href"
-                        variant="ghost"
-                        :class="['w-full justify-start', { 'bg-muted': currentPath === item.href }]"
-                        as-child
+                        :key="item.id"
+                        :href="item.href ?? '#'"
+                        :aria-current="currentPath === item.href ? 'page' : undefined"
+                        class="ui-transition shrink-0 rounded-lg px-3 py-2 text-sm"
+                        :class="
+                            currentPath === item.href ? 'bg-tint font-semibold text-brand' : 'text-muted-foreground hover:bg-canvas hover:text-brand'
+                        "
                     >
-                        <Link :href="item.href">
-                            {{ item.title }}
-                        </Link>
-                    </Button>
+                        {{ item.label }}
+                    </Link>
                 </nav>
             </aside>
 
-            <Separator class="my-6 md:hidden" />
-
-            <div class="flex-1 md:max-w-2xl">
-                <section class="max-w-xl space-y-12">
+            <div class="min-w-0 flex-1">
+                <section class="max-w-xl space-y-10">
                     <slot />
                 </section>
             </div>

@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
-
 @import 'tailwindcss';
 
 @import 'tw-animate-css';
@@ -9,8 +7,33 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ---------------------------------------------------------------------------
+ * Typography — self-hosted Plus Jakarta Sans (Latin, variable 400-700).
+ * Metrics for the fallback are matched to minimise layout shift while the
+ * font is loading (CLS guard).
+ * ------------------------------------------------------------------------- */
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: 'Plus Jakarta Sans Fallback';
+    src: local('Arial');
+    size-adjust: 105%;
+    ascent-override: 96%;
+    descent-override: 24%;
+    line-gap-override: 0%;
+}
+
 @theme inline {
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Plus Jakarta Sans Fallback', ui-sans-serif, system-ui, sans-serif;
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
@@ -58,15 +81,28 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* -----------------------------------------------------------------
+     * Muhammadiyah brand tokens (60-30-10)
+     * ----------------------------------------------------------------- */
+    --color-surface: var(--surface);
+    --color-canvas: var(--canvas);
+    --color-line: var(--line);
+    --color-brand: var(--brand);
+    --color-institutional: var(--institutional);
+    --color-tint: var(--tint);
+    --color-body: var(--body);
+    --color-accent-green: var(--accent-green);
+    --color-accent-green-hover: var(--accent-green-hover);
+    --color-gold: var(--gold);
+    --color-gold-surface: var(--gold-surface);
+    --color-gold-ink: var(--gold-ink);
 }
 
 /*
   The default border color has changed to `currentColor` in Tailwind CSS v4,
   so we've added these compatibility styles to make sure everything still
   looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
 */
 @layer base {
     *,
@@ -74,137 +110,240 @@
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentColor);
+        border-color: var(--line, currentColor);
     }
 }
 
 @layer utilities {
     body,
     html {
-        --font-sans:
-            'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     }
 
-    .glass-card {
-        background-color: rgba(255, 255, 255, 0.75);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.4);
+    /* Smooth, compositor-only UI motion. */
+    .ui-transition {
+        transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+        transition-duration: 150ms;
+        transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
     }
-    .dark .glass-card {
-        background-color: rgba(15, 23, 42, 0.65);
-        border: 1px solid rgba(255, 255, 255, 0.08);
+
+    .ui-transition-slow {
+        transition-property: transform, opacity, background-color, border-color, color, box-shadow;
+        transition-duration: 200ms;
+        transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .ui-press:active {
+        transform: scale(0.98);
+    }
+
+    .ui-enter {
+        animation: ui-fade-up 150ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .ui-fade {
+        animation: ui-fade 150ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    .ui-elevate {
+        transition-property: transform, box-shadow, border-color, background-color;
+        transition-duration: 200ms;
+        transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    @media (hover: hover) {
+        .ui-elevate:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px -16px rgb(15 23 42 / 0.35);
+        }
+    }
+
+    .page-shell {
+        margin-inline: auto;
+        width: 100%;
+        max-width: 90rem;
+        padding: 1.5rem;
+    }
+
+    .tabular {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Legacy helpers kept until every public view is migrated. */
+    .glass-card {
+        background-color: var(--surface);
+        border: 1px solid var(--line);
     }
 
     .glass-header {
-        background-color: rgba(255, 255, 255, 0.85);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-    }
-    .dark .glass-header {
-        background-color: rgba(10, 15, 29, 0.85);
+        background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
     }
 
     .mesh-gradient-hero {
-        background-color: #f8fafc;
-        background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.18) 0%, transparent 40%),
-                          radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.15) 0%, transparent 45%),
-                          radial-gradient(circle at 50% 80%, rgba(79, 70, 229, 0.12) 0%, transparent 50%),
-                          linear-gradient(180deg, rgba(15, 23, 42, 0.02) 0%, rgba(15, 23, 42, 0.06) 100%);
-    }
-    .dark .mesh-gradient-hero {
-        background-color: #0b0f19;
-        background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.22) 0%, transparent 40%),
-                          radial-gradient(circle at 90% 10%, rgba(20, 184, 166, 0.18) 0%, transparent 45%),
-                          radial-gradient(circle at 50% 80%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
-                          linear-gradient(180deg, #0b0f19 0%, #0f172a 100%);
+        background-color: var(--canvas);
+        background-image:
+            radial-gradient(circle at 12% 18%, var(--tint) 0%, transparent 42%),
+            radial-gradient(circle at 88% 8%, color-mix(in srgb, var(--institutional) 10%, transparent) 0%, transparent 40%);
     }
 }
 
-/*
-  Design tokens aligned with the app's slate + indigo palette.
-  Body/inset uses slate-50, cards stay white so the shell, sidebar and page
-  content read as one consistent surface instead of the Breeze grayscale defaults.
-*/
+@keyframes ui-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ui-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Light — 60% white/neutral, 30% green+institutional, 10% accent. */
 :root {
-    --background: hsl(210 40% 98%); /* slate-50  */
-    --foreground: hsl(222 47% 11%); /* slate-900 */
-    --card: hsl(0 0% 100%);
-    --card-foreground: hsl(222 47% 11%);
-    --popover: hsl(0 0% 100%);
-    --popover-foreground: hsl(222 47% 11%);
-    --primary: hsl(243 75% 59%); /* indigo-600 */
-    --primary-foreground: hsl(0 0% 100%);
-    --secondary: hsl(210 40% 96%); /* slate-100 */
-    --secondary-foreground: hsl(222 47% 11%);
-    --muted: hsl(210 40% 96%);
-    --muted-foreground: hsl(215 16% 47%); /* slate-500 */
-    --accent: hsl(226 100% 97%); /* indigo-50 */
-    --accent-foreground: hsl(243 75% 59%);
-    --destructive: hsl(347 77% 50%); /* rose-600 */
-    --destructive-foreground: hsl(0 0% 100%);
-    --border: hsl(214 32% 91%); /* slate-200 */
-    --input: hsl(214 32% 91%);
-    --ring: hsl(239 84% 67%); /* indigo-500 */
-    --chart-1: hsl(243 75% 59%);
-    --chart-2: hsl(173 58% 39%);
-    --chart-3: hsl(197 37% 24%);
-    --chart-4: hsl(43 74% 66%);
-    --chart-5: hsl(27 87% 67%);
-    --radius: 0.5rem;
-    --sidebar-background: hsl(0 0% 100%);
-    --sidebar-foreground: hsl(215 25% 27%); /* slate-700 */
-    --sidebar-primary: hsl(243 75% 59%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(210 40% 96%); /* slate-100 */
-    --sidebar-accent-foreground: hsl(222 47% 11%);
-    --sidebar-border: hsl(214 32% 91%);
-    --sidebar-ring: hsl(239 84% 67%);
-    --sidebar: hsl(0 0% 100%);
+    --surface: #ffffff;
+    --canvas: #f8fafc;
+    --line: #e2e8f0;
+    --brand: #005a2b;
+    --institutional: #2c368b;
+    --tint: rgb(4 165 79 / 0.08);
+    --body: #334155;
+    --accent-green: #04a54f;
+    --accent-green-hover: #038b42;
+    --gold: #fdb813;
+    --gold-surface: rgb(253 184 19 / 0.14);
+    --gold-ink: #92400e;
+
+    --background: var(--canvas);
+    --foreground: var(--body);
+    --card: var(--surface);
+    --card-foreground: var(--body);
+    --popover: var(--surface);
+    --popover-foreground: var(--body);
+    --primary: var(--accent-green);
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: var(--body);
+    --muted: #f1f5f9;
+    --muted-foreground: #64748b;
+    --accent: var(--tint);
+    --accent-foreground: var(--brand);
+    --destructive: #dc2626;
+    --destructive-foreground: #ffffff;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--institutional);
+    --chart-1: #04a54f;
+    --chart-2: #2c368b;
+    --chart-3: #005a2b;
+    --chart-4: #fdb813;
+    --chart-5: #64748b;
+    --radius: 0.625rem;
+    --sidebar-background: var(--surface);
+    --sidebar-foreground: var(--body);
+    --sidebar-primary: var(--accent-green);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: var(--canvas);
+    --sidebar-accent-foreground: var(--brand);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--institutional);
+    --sidebar: var(--surface);
 }
 
+/* Dark — green/blue-tinted neutrals with accessible brand tints. */
 .dark {
-    --background: hsl(222 47% 5%); /* slate-950 */
-    --foreground: hsl(210 40% 96%); /* slate-100 */
-    --card: hsl(222 47% 11%); /* slate-900 */
-    --card-foreground: hsl(210 40% 96%);
-    --popover: hsl(222 47% 11%);
-    --popover-foreground: hsl(210 40% 96%);
-    --primary: hsl(239 84% 67%); /* indigo-500 */
-    --primary-foreground: hsl(0 0% 100%);
-    --secondary: hsl(217 33% 17%); /* slate-800 */
-    --secondary-foreground: hsl(210 40% 96%);
-    --muted: hsl(217 33% 17%);
-    --muted-foreground: hsl(215 20% 65%); /* slate-400 */
-    --accent: hsl(217 33% 17%);
-    --accent-foreground: hsl(210 40% 96%);
-    --destructive: hsl(347 77% 50%);
-    --destructive-foreground: hsl(0 0% 100%);
-    --border: hsl(217 33% 17%);
-    --input: hsl(217 33% 17%);
-    --ring: hsl(239 84% 67%);
-    --chart-1: hsl(239 84% 67%);
-    --chart-2: hsl(160 60% 45%);
-    --chart-3: hsl(30 80% 55%);
-    --chart-4: hsl(280 65% 60%);
-    --chart-5: hsl(340 75% 55%);
-    --sidebar-background: hsl(222 47% 8%);
-    --sidebar-foreground: hsl(210 40% 96%);
-    --sidebar-primary: hsl(239 84% 67%);
-    --sidebar-primary-foreground: hsl(0 0% 100%);
-    --sidebar-accent: hsl(217 33% 17%);
-    --sidebar-accent-foreground: hsl(0 0% 100%);
-    --sidebar-border: hsl(217 33% 17%);
-    --sidebar-ring: hsl(239 84% 67%);
-    --sidebar: hsl(222 47% 8%);
+    --surface: #111a16;
+    --canvas: #0b1210;
+    --line: #1f2b25;
+    --brand: #6ee7a8;
+    --institutional: #8b94ee;
+    --tint: rgb(4 165 79 / 0.16);
+    --body: #e2e8f0;
+    --accent-green: #04a54f;
+    --accent-green-hover: #038b42;
+    --gold: #fdb813;
+    --gold-surface: rgb(253 184 19 / 0.16);
+    --gold-ink: #fcd34d;
+
+    --background: var(--canvas);
+    --foreground: var(--body);
+    --card: var(--surface);
+    --card-foreground: var(--body);
+    --popover: var(--surface);
+    --popover-foreground: var(--body);
+    --primary: var(--accent-green);
+    --primary-foreground: #ffffff;
+    --secondary: #182420;
+    --secondary-foreground: var(--body);
+    --muted: #182420;
+    --muted-foreground: #94a3b8;
+    --accent: var(--tint);
+    --accent-foreground: var(--brand);
+    --destructive: #f87171;
+    --destructive-foreground: #1f1311;
+    --border: var(--line);
+    --input: var(--line);
+    --ring: var(--institutional);
+    --chart-1: #04a54f;
+    --chart-2: #8b94ee;
+    --chart-3: #6ee7a8;
+    --chart-4: #fdb813;
+    --chart-5: #94a3b8;
+    --sidebar-background: var(--surface);
+    --sidebar-foreground: var(--body);
+    --sidebar-primary: var(--accent-green);
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #182420;
+    --sidebar-accent-foreground: var(--brand);
+    --sidebar-border: var(--line);
+    --sidebar-ring: var(--institutional);
+    --sidebar: var(--surface);
 }
 
 @layer base {
     * {
         @apply border-border outline-ring/50;
     }
+
+    html {
+        background-color: var(--canvas);
+        scroll-behavior: smooth;
+    }
+
     body {
         @apply bg-background text-foreground;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+        background-color: var(--tint);
+        color: var(--brand);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--institutional);
+        outline-offset: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

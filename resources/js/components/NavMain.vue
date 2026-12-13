@@ -1,65 +1,55 @@
 <script setup lang="ts">
-import { SidebarGroup, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { type NavItem } from '@/types';
-import { Link, usePage } from '@inertiajs/vue3';
-import { ChevronDown } from 'lucide-vue-next';
-import { ref } from 'vue';
+import SidebarNavItem from '@/components/SidebarNavItem.vue';
+import type { SidebarNavItemType } from '@/components/ui/base/types';
+import { SidebarGroup, SidebarGroupLabel, SidebarMenu } from '@/components/ui/sidebar';
+import { computed } from 'vue';
 
-defineProps<{
-    items: NavItem[];
+/**
+ * Renders a typed navigation schema, grouping entries by their optional
+ * `section` field. Section headers use the compact 11px uppercase style.
+ */
+interface Props {
+    /** Navigation entries. */
+    items: SidebarNavItemType[];
+    /** Optional label for an ungrouped list. */
     label?: string;
+    /** Extra classes on the group wrapper. */
     customClass?: string;
-}>();
-
-const page = usePage();
-const openDropdowns = ref<Record<string, boolean>>({});
-
-function toggleDropdown(title: string) {
-    openDropdowns.value[title] = !openDropdowns.value[title];
 }
+
+const props = defineProps<Props>();
+
+const groups = computed(() => {
+    const map = new Map<string, SidebarNavItemType[]>();
+
+    for (const item of props.items) {
+        const section = item.section ?? '';
+        const bucket = map.get(section);
+        if (bucket) {
+            bucket.push(item);
+        } else {
+            map.set(section, [item]);
+        }
+    }
+
+    return Array.from(map, ([section, items]) => ({ section, items }));
+});
 </script>
 
 <template>
-    <SidebarGroup class="px-2 py-0" :class="customClass">
-        <SidebarGroupLabel v-if="label">{{ label }}</SidebarGroupLabel>
-        <SidebarMenu>
-            <template v-for="item in items" :key="item.title">
-                <!-- If item has children, render a dropdown -->
-                <SidebarMenuItem v-if="item.children">
-                    <SidebarMenuButton
-                        @click="toggleDropdown(item.title)"
-                        class="text-neutral-600 hover:text-neutral-800 dark:text-neutral-300 dark:hover:text-neutral-100"
-                    >
-                        <component :is="item.icon" />
-                        <span>{{ item.title }}</span>
-                        <ChevronDown class="ml-auto h-5 w-5 transition-transform" :class="{ 'rotate-180': openDropdowns[item.title] }" />
-                    </SidebarMenuButton>
+    <SidebarGroup class="px-2 py-1" :class="customClass">
+        <SidebarGroupLabel v-if="label" class="h-7 px-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+            {{ label }}
+        </SidebarGroupLabel>
 
-                    <transition
-                        enter-active-class="transition-all duration-200 ease-out"
-                        leave-active-class="transition-all duration-200 ease-in"
-                        enter-from-class="max-h-0 opacity-0"
-                        enter-to-class="max-h-screen opacity-100"
-                        leave-from-class="max-h-screen opacity-100"
-                        leave-to-class="max-h-0 opacity-0"
-                    >
-                        <div v-if="openDropdowns[item.title]" class="overflow-hidden">
-                            <!-- Recursively use NavMain for sub-items -->
-                            <NavMain :items="item.children" class="pt-2 pl-4" />
-                        </div>
-                    </transition>
-                </SidebarMenuItem>
+        <template v-for="group in groups" :key="group.section || 'default'">
+            <SidebarGroupLabel v-if="group.section" class="mt-3 h-6 px-2 text-[11px] font-semibold tracking-[0.08em] text-muted-foreground uppercase">
+                {{ group.section }}
+            </SidebarGroupLabel>
 
-                <!-- Otherwise, render a regular link -->
-                <SidebarMenuItem v-else>
-                    <SidebarMenuButton as-child :is-active="item.href === page.url" :tooltip="item.title">
-                        <Link :href="item.href!">
-                            <component :is="item.icon" />
-                            <span>{{ item.title }}</span>
-                        </Link>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-            </template>
-        </SidebarMenu>
+            <SidebarMenu class="gap-0.5">
+                <SidebarNavItem v-for="item in group.items" :key="item.id" :item="item" />
+            </SidebarMenu>
+        </template>
     </SidebarGroup>
 </template>

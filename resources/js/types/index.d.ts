@@ -39,9 +39,9 @@ export interface User {
 }
 export interface FlashProps {
     flash?: {
-      success?: string
-      error?: string
-    }
-  }
+        success?: string;
+        error?: string;
+    };
+}
 
 export type BreadcrumbItemType = BreadcrumbItem;

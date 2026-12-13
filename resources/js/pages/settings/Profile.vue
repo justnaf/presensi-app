@@ -3,10 +3,9 @@ import { Head, Link, useForm, usePage } from '@inertiajs/vue3';
 
 import DeleteUser from '@/components/DeleteUser.vue';
 import HeadingSmall from '@/components/HeadingSmall.vue';
-import InputError from '@/components/InputError.vue';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import BaseButton from '@/components/ui/base/BaseButton.vue';
+import BaseCard from '@/components/ui/base/BaseCard.vue';
+import BaseInput from '@/components/ui/base/BaseInput.vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { type BreadcrumbItem, type User } from '@/types';
@@ -43,77 +42,69 @@ const submit = () => {
 
 <template>
     <AppLayout :breadcrumbs="breadcrumbs">
-        <Head title="Profile settings" />
+        <Head title="Pengaturan Profil" />
 
         <SettingsLayout>
-            <div class="flex flex-col space-y-6">
-                <HeadingSmall title="Profile information" description="Update your profile information" />
+            <div class="flex flex-col gap-6">
+                <HeadingSmall title="Informasi profil" description="Perbarui nama, username, dan email akun Anda." />
 
-                <form @submit.prevent="submit" class="space-y-6">
-                    <div class="grid gap-2">
-                        <Label for="name">Name</Label>
-                        <Input id="name" class="mt-1 block w-full" v-model="form.name" required autocomplete="name" placeholder="Full name" />
-                        <InputError class="mt-2" :message="form.errors.name" />
-                    </div>
-
-                    <div class="grid gap-2">
-                        <Label for="username">Username</Label>
-                        <Input
-                            id="username"
-                            class="mt-1 block w-full"
-                            v-model="form.username"
+                <BaseCard padding="lg">
+                    <form class="space-y-5" @submit.prevent="submit">
+                        <BaseInput
+                            v-model="form.name"
+                            label="Nama lengkap"
+                            autocomplete="name"
+                            placeholder="Nama lengkap"
                             required
+                            :error="form.errors.name"
+                        />
+
+                        <BaseInput
+                            v-model="form.username"
+                            label="Username"
                             autocomplete="username"
                             placeholder="Username"
-                        />
-                        <InputError class="mt-2" :message="form.errors.username" />
-                    </div>
-
-                    <div class="grid gap-2">
-                        <Label for="email">Email address</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            class="mt-1 block w-full"
-                            v-model="form.email"
                             required
-                            autocomplete="email"
-                            placeholder="Email address"
+                            :error="form.errors.username"
                         />
-                        <InputError class="mt-2" :message="form.errors.email" />
-                    </div>
 
-                    <div v-if="mustVerifyEmail && !user.email_verified_at">
-                        <p class="-mt-4 text-sm text-muted-foreground">
-                            Your email address is unverified.
-                            <Link
-                                :href="route('verification.send')"
-                                method="post"
-                                as="button"
-                                class="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                            >
-                                Click here to resend the verification email.
-                            </Link>
-                        </p>
+                        <BaseInput
+                            v-model="form.email"
+                            label="Email"
+                            type="email"
+                            autocomplete="email"
+                            placeholder="Alamat email"
+                            required
+                            :error="form.errors.email"
+                        />
 
-                        <div v-if="status === 'verification-link-sent'" class="mt-2 text-sm font-medium text-green-600">
-                            A new verification link has been sent to your email address.
+                        <div v-if="mustVerifyEmail && !user.email_verified_at" class="space-y-2 text-sm text-muted-foreground">
+                            <p>
+                                Email Anda belum diverifikasi.
+                                <Link
+                                    :href="route('verification.send')"
+                                    method="post"
+                                    as="button"
+                                    class="font-medium text-institutional underline underline-offset-4 hover:text-brand"
+                                >
+                                    Kirim ulang email verifikasi.
+                                </Link>
+                            </p>
+
+                            <p v-if="status === 'verification-link-sent'" class="text-sm font-medium text-brand">
+                                Tautan verifikasi baru telah dikirim ke email Anda.
+                            </p>
                         </div>
-                    </div>
 
-                    <div class="flex items-center gap-4">
-                        <Button :disabled="form.processing">Save</Button>
+                        <div class="flex items-center gap-4">
+                            <BaseButton type="submit" :loading="form.processing">Simpan</BaseButton>
 
-                        <Transition
-                            enter-active-class="transition ease-in-out"
-                            enter-from-class="opacity-0"
-                            leave-active-class="transition ease-in-out"
-                            leave-to-class="opacity-0"
-                        >
-                            <p v-if="form.recentlySuccessful" class="text-sm text-neutral-600">Saved.</p>
-                        </Transition>
-                    </div>
-                </form>
+                            <Transition enter-active-class="ui-enter" leave-active-class="transition-opacity duration-150" leave-to-class="opacity-0">
+                                <p v-if="form.recentlySuccessful" class="text-sm text-muted-foreground">Tersimpan.</p>
+                            </Transition>
+                        </div>
+                    </form>
+                </BaseCard>
             </div>
 
             <DeleteUser />

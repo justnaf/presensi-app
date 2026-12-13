@@ -75,19 +75,19 @@ onUnmounted(() => {
     <MobileLayout>
         <!-- Header Halaman -->
         <div class="mb-6 text-center">
-            <h1 class="text-2xl font-bold text-gray-900 dark:text-gray-100">Pindai Kode Kehadiran</h1>
-            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">Arahkan kamera Anda ke QR Code yang tersedia di lokasi event.</p>
+            <h1 class="text-2xl font-bold text-brand dark:text-foreground">Pindai Kode Kehadiran</h1>
+            <p class="mt-1 text-sm text-body dark:text-muted-foreground">Arahkan kamera Anda ke QR Code yang tersedia di lokasi event.</p>
         </div>
 
         <!-- Scanner Container -->
-        <div class="relative mx-auto w-full max-w-sm overflow-hidden rounded-xl border-4 border-white bg-black shadow-lg dark:border-gray-800">
+        <div class="relative mx-auto w-full max-w-sm overflow-hidden rounded-[10px] border-4 border-white bg-black shadow-lg dark:border-line">
             <div id="qr-reader"></div>
             <!-- Animated Scan Line -->
             <div class="scan-line absolute top-0 h-1 w-full bg-red-500/80 shadow-[0_0_10px_theme(colors.red.500)]"></div>
         </div>
 
         <!-- Status Message -->
-        <div class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+        <div class="mt-6 text-center text-sm text-muted-foreground dark:text-muted-foreground">
             <div v-if="scanError" class="flex items-center justify-center gap-2 text-yellow-600 dark:text-yellow-400">
                 <XCircle class="h-5 w-5" />
                 <span>{{ scanError }}</span>
