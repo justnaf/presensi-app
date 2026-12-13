@@ -4,6 +4,7 @@ import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, onMounted, ref } from 'vue';
 
 // Layout & Composables
+import BaseButton from '@/components/ui/base/BaseButton.vue';
 import PublicLayout from '@/layouts/PublicLayout.vue';
 import Swal from 'sweetalert2'; // Import Swal untuk dialog kustom
 
@@ -15,7 +16,7 @@ import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import 'leaflet/dist/leaflet.css';
 
 // Icon Imports
-import { Calendar, CheckCircle, ExternalLink, MapPin, Ticket, User, XCircle } from 'lucide-vue-next';
+import { Calendar, CheckCircle, ExternalLink, MapPin, Ticket, User } from 'lucide-vue-next';
 
 //================================================================
 // TYPE DEFINITIONS
@@ -235,6 +236,28 @@ onMounted(() => initMap());
                                 </div>
                             </div>
                         </div>
+
+                        <div v-if="isRegistered" class="mt-5 flex items-center gap-2 text-sm font-medium text-brand">
+                            <CheckCircle class="size-4" aria-hidden="true" />
+                            Anda sudah terdaftar pada kegiatan ini
+                        </div>
+
+                        <div
+                            v-else-if="event.status === 'registration' && event.attendance_mode === 'ticketing'"
+                            class="mt-5 flex flex-col gap-3 rounded-[10px] border border-line bg-surface p-4 sm:flex-row sm:items-center sm:justify-between"
+                        >
+                            <div>
+                                <p class="text-sm font-semibold text-body">Pendaftaran dibuka</p>
+                                <p class="text-xs text-muted-foreground">Daftar untuk mendapatkan e-tiket kegiatan.</p>
+                            </div>
+                            <BaseButton @click="joinEvent">
+                                <template #icon><Ticket class="size-4" /></template>
+                                Daftar Sekarang
+                            </BaseButton>
+                        </div>
+
+                        <p v-else class="mt-5 text-sm text-muted-foreground">Pendaftaran untuk kegiatan ini telah ditutup.</p>
+
                         <div v-if="event.latitude && event.longitude" class="mt-8">
                             <h2 class="text-lg font-bold text-brand dark:text-foreground">Lokasi di Peta</h2>
                             <div id="map-container" class="z-0 mt-4 h-80 w-full rounded-lg shadow-sm"></div>
@@ -325,32 +348,5 @@ onMounted(() => initMap());
                 </div>
             </div>
         </div>
-
-        <footer class="sticky bottom-0 z-10 border-t border-line bg-surface/80 p-4 dark:border-line dark:bg-secondary/80">
-            <div class="mx-auto flex max-w-7xl items-center justify-end">
-                <div
-                    v-if="isRegistered"
-                    class="flex items-center gap-2 rounded-lg bg-green-100 px-4 py-2.5 text-sm font-semibold text-green-800 dark:bg-green-900 dark:text-green-300"
-                >
-                    <CheckCircle class="h-5 w-5" />
-                    Anda Sudah Terdaftar
-                </div>
-                <button
-                    v-else-if="event.status === 'registration' && event.attendance_mode === 'ticketing'"
-                    @click="joinEvent"
-                    class="inline-flex items-center justify-center gap-2 rounded-lg bg-accent-green px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent-green-hover"
-                >
-                    <Ticket class="h-5 w-5" />
-                    Daftar Sekarang
-                </button>
-                <div
-                    v-else
-                    class="flex items-center justify-center gap-2 rounded-lg bg-secondary px-4 py-3 text-sm font-semibold text-muted-foreground dark:bg-secondary dark:text-muted-foreground"
-                >
-                    <XCircle class="h-5 w-5" />
-                    Pendaftaran Ditutup
-                </div>
-            </div>
-        </footer>
     </PublicLayout>
 </template>
