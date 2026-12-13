@@ -190,7 +190,7 @@ php artisan optimize               # config + route + view cache
 
 ## Deployment dengan Docker
 
-Produksi menjalankan image aplikasi (Nginx + PHP-FPM) yang **di-build oleh GitHub Actions** dan disimpan di GitHub Container Registry (GHCR). VPS hanya menarik image jadi (tidak perlu Node, Composer, atau RAM besar untuk build). Host hanya menjalankan reverse proxy Nginx yang menangani TLS/Cloudflare, lalu meneruskan ke container di `127.0.0.1:8080`.
+Produksi menjalankan image aplikasi (Nginx + PHP-FPM) yang **di-build oleh GitHub Actions** dan disimpan di GitHub Container Registry (GHCR). VPS hanya menarik image jadi (tidak perlu Node, Composer, atau RAM besar untuk build). Host hanya menjalankan reverse proxy Nginx yang menangani TLS/Cloudflare, lalu meneruskan ke container di `127.0.0.1:8888` (port host bisa diubah lewat `APP_PORT`; container tetap listen di 8080).
 
 Service yang tersedia:
 
@@ -200,6 +200,8 @@ Service yang tersedia:
 | `queue` | `php artisan queue:work` |
 | `scheduler` | `php artisan schedule:work` |
 | `db` | MariaDB 11, hanya aktif lewat profile `database` (fase 2) |
+
+Port host default untuk aplikasi adalah **8888** (`127.0.0.1:8888` → container `8080`), bisa diubah lewat `APP_PORT` di `.env`. Port ini tidak bentrok dengan stack statkes yang ada di `127.0.0.1:8082`.
 
 ### 1. Build image di GitHub Actions
 
@@ -278,7 +280,7 @@ Ambil `APP_KEY` dari `.env` produksi lama bila ingin cookie/session lama tetap v
 6. Ubah server block Nginx host agar meneruskan ke container:
    ```nginx
    location / {
-       proxy_pass http://127.0.0.1:8080;
+       proxy_pass http://127.0.0.1:8888;
        proxy_set_header Host $host;
        proxy_set_header X-Forwarded-Proto $scheme;
        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
