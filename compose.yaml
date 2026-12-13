@@ -43,6 +43,10 @@ services:
         command:
             ['php', 'artisan', 'queue:work', '--tries=3', '--sleep=3', '--max-time=3600', '--no-interaction']
         stop_grace_period: 30s
+        # The image healthcheck probes the HTTP server, which this worker does
+        # not run, so it would always report "unhealthy".
+        healthcheck:
+            disable: true
         depends_on:
             app:
                 condition: service_healthy
@@ -50,6 +54,8 @@ services:
     scheduler:
         <<: *app
         command: ['php', 'artisan', 'schedule:work', '--no-interaction']
+        healthcheck:
+            disable: true
         depends_on:
             app:
                 condition: service_healthy

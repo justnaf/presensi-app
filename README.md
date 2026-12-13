@@ -277,18 +277,26 @@ Ambil `APP_KEY` dari `.env` produksi lama bila ingin cookie/session lama tetap v
    docker compose exec app php artisan storage:link
    docker compose exec app php artisan optimize
    ```
-6. Ubah server block Nginx host agar meneruskan ke container:
+6. Ganti server block Nginx host agar meneruskan ke container. Template lengkap
+   ada di `docker/host-nginx.example.conf`; inti perubahannya:
    ```nginx
    location / {
        proxy_pass http://127.0.0.1:8888;
+       proxy_http_version 1.1;
+       proxy_set_header Connection '';
        proxy_set_header Host $host;
        proxy_set_header X-Forwarded-Proto $scheme;
        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
        proxy_set_header X-Real-IP $remote_addr;
+       proxy_set_header X-Forwarded-Host $host;
+       proxy_set_header X-Forwarded-Port 443;
        client_max_body_size 10m;
    }
    ```
-   Pastikan Cloudflare memakai SSL mode **Full (strict)** dengan origin certificate di Nginx host.
+   Hapus `root`, `try_files`, dan `fastcgi_pass` ke PHP-FPM dari server block lama —
+   container yang melayani PHP dan file statis. Contoh lengkap memakai Cloudflare
+   Origin Certificate (mode **Full (strict)**) ada di
+   `docker/host-nginx.example.conf`.
 7. Uji: login, upload avatar, buat event, check-in dari HP, scanner, cetak QR, dan export Excel.
 
 **Rollback fase 1:** `docker compose down`, kembalikan server block Nginx ke konfigurasi lama, host app berjalan lagi. Data tidak tersentuh.
